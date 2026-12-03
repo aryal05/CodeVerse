@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Mail, Phone, MapPin, Send, Clock, CheckCircle,
-  Linkedin, Twitter, Instagram, Github, MessageCircle, UserRound,
+  MessageCircle, UserRound,
   Building2, Layers3, WalletCards, MessageSquareText
 } from 'lucide-react';
 import PageHeader from '@/components/ui/PageHeader';
@@ -22,7 +22,6 @@ const ContactPage = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [showMaintenancePopup, setShowMaintenancePopup] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -102,19 +101,13 @@ const ContactPage = () => {
     }
   ];
 
-  const socialLinks = [
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-    { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
-    { icon: Github, href: 'https://github.com', label: 'GitHub' },
-  ];
 
   return (
     <div className="contact-page min-h-screen bg-white dark:bg-gray-950">
       <PageHeader
         badge="Contact Us"
-        title="Let's Build Something"
-        titleHighlight="Amazing Together"
+        title="Let's talk about"
+        titleHighlight="your next project."
         description="Have a project in mind? We'd love to hear about it. Get in touch and let's discuss how we can help bring your vision to life."
       />
 
@@ -142,7 +135,7 @@ const ContactPage = () => {
                   {contactInfo.map((info, index) => (
                     <motion.a
                       key={index}
-                      href={info.link}
+                      href={info.link === '#' ? undefined : info.link}
                       target={info.link.startsWith('http') ? '_blank' : undefined}
                       rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                       onClick={info.title === 'WhatsApp' ? announceWhatsAppOpen : undefined}
@@ -194,25 +187,6 @@ const ContactPage = () => {
                   </div>
                 </div>
 
-                {/* Social Links */}
-                <div>
-                  <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
-                    Follow Us
-                  </h3>
-                  <div className="contact-socials flex gap-3">
-                    {socialLinks.map((social, index) => (
-                      <motion.button
-                        key={index}
-                        onClick={() => setShowMaintenancePopup(true)}
-                        whileHover={{ scale: 1.1, y: -2 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition-all"
-                      >
-                        <social.icon className="w-5 h-5" />
-                      </motion.button>
-                    ))}
-                  </div>
-                </div>
               </motion.div>
             </div>
 
@@ -422,29 +396,7 @@ const ContactPage = () => {
         </div>
       </section>
 
-      {/* Maintenance Popup */}
-      {showMaintenancePopup && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full"
-          >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-              Under Maintenance
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Our social media pages are currently under maintenance. They will be available soon. Please check back later!
-            </p>
-            <button
-              onClick={() => setShowMaintenancePopup(false)}
-              className="w-full px-6 py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors font-medium"
-            >
-              Got it
-            </button>
-          </motion.div>
-        </div>
-      )}
+
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import './globals.css';
+import './public-theme.css';
 import ClientLayout from '@/components/layout/ClientLayout';
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 

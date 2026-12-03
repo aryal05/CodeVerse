@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  ArrowUpRight,
   BadgeDollarSign,
   Briefcase,
   Building2,
@@ -18,7 +17,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 const links = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About", icon: Building2 },
-  { href: "/services", label: "Expertise", icon: Layers3 },
+  { href: "/services", label: "Services", icon: Layers3 },
   { href: "/portfolio", label: "Work", icon: Briefcase },
   { href: "/pricing", label: "Pricing", icon: BadgeDollarSign },
   { href: "/contact", label: "Contact", icon: PhoneCall },
@@ -61,7 +60,7 @@ export default function Navbar() {
 
           <nav className="site-nav__links" aria-label="Main navigation">
             {links.map(({ href, label }) => (
-              <Link key={href} href={href} className={isCurrentRoute(pathname, href) ? "active" : ""}>
+              <Link key={href} href={href} aria-current={isCurrentRoute(pathname, href) ? "page" : undefined} className={isCurrentRoute(pathname, href) ? "active" : ""}>
                 {label}
               </Link>
             ))}
@@ -70,7 +69,7 @@ export default function Navbar() {
           <div className="site-nav__actions">
             <ThemeToggle />
             <Link href="/contact" className="nav-cta">
-              Let&apos;s talk <ArrowUpRight size={16} />
+              Start a project
             </Link>
             <a href="tel:+9779828556757" className="mobile-call-button" aria-label="Call CodeVerse at 9828556757">
               <span className="mobile-call-button__ring" aria-hidden="true" />

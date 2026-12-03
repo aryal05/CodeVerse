@@ -75,7 +75,7 @@ Name:
 NEXT_PUBLIC_SITE_URL
 
 Value:
-https://codeverse-ebon.vercel.app
+https://codeversebuild.com
 
 ============================================================
 AFTER ADDING ALL VARIABLES:

@@ -169,8 +169,8 @@ const PortfolioPage = ({ projects = [], loadError = null }) => {
     <div className="min-h-screen bg-white dark:bg-gray-950">
       <PageHeader
         badge="Our Portfolio"
-        title="Projects That"
-        titleHighlight="Speak for Themselves"
+        title="Ideas brought to life."
+        titleHighlight="Explore our work."
         description="Explore our collection of successful projects built for ambitious companies."
       />
 
@@ -219,7 +219,7 @@ const PortfolioPage = ({ projects = [], loadError = null }) => {
               <p>
                 {loadError ||
                   (projects.length === 0
-                    ? "No projects yet. Add some from the admin panel!"
+                    ? "Project details are being updated. Contact us to see relevant examples."
                     : "No projects in this category.")}
               </p>
             </div>

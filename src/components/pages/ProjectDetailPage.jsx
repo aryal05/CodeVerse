@@ -153,6 +153,15 @@ const ProjectDetail = ({ project }) => {
         <div className="container mx-auto px-6 lg:px-8">
           <div
             className={`h-[400px] lg:h-[500px] ${project.image ? "bg-gray-100 dark:bg-gray-800" : `bg-gradient-to-br ${color}`} rounded-2xl overflow-hidden flex items-center justify-center relative group cursor-pointer animate-fade-in`}
+            role={project.image ? "button" : undefined}
+            tabIndex={project.image ? 0 : undefined}
+            aria-label={project.image ? `Enlarge ${project.title} project image` : undefined}
+            onKeyDown={(event) => {
+              if (project.image && (event.key === "Enter" || event.key === " ")) {
+                event.preventDefault();
+                openLightbox(0);
+              }
+            }}
             onClick={() => project.image && openLightbox(0)}
           >
             {project.image ? (
@@ -181,6 +190,15 @@ const ProjectDetail = ({ project }) => {
         </div>
       </section>
 
+      {project.fullDescription?.trim() && (
+        <section className="project-overview">
+          <div className="container-custom project-overview__layout">
+            <div><p className="studio-eyebrow">Behind the build</p><h2>Project overview</h2></div>
+            <div className="project-overview__copy">{project.fullDescription.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+          </div>
+        </section>
+      )}
+
       {project.gallery && project.gallery.length > 0 && (
         <section className="py-12">
           <div className="container mx-auto px-6 lg:px-8">
@@ -191,6 +209,15 @@ const ProjectDetail = ({ project }) => {
               {project.gallery.map((imageUrl, index) => (
                 <div
                   key={index}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Enlarge ${project.title} image ${index + 1}`}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      openLightbox(project.image ? index + 1 : index);
+                    }
+                  }}
                   className="h-64 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center relative group cursor-pointer hover:shadow-lg transition-shadow"
                   onClick={() =>
                     openLightbox(project.image ? index + 1 : index)

@@ -1,7 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
-import Portfolio from "@/components/sections/Portfolio";
+import ProjectShowcase from "@/components/sections/ProjectShowcase";
 import Pricing from "@/components/sections/Pricing";
 import Process from "@/components/sections/Process";
 import Testimonials from "@/components/sections/Testimonials";
@@ -17,13 +17,13 @@ export default async function Home() {
 
   return (
     <>
-      <Hero />
-      <About />
+      <Hero project={projects.find((project) => project.image && project.slug)} />
+      <ProjectShowcase projects={projects} />
       <Services services={services} />
-      <Portfolio projects={projects} />
-      <Pricing plans={pricing} />
+      <About />
       <Process />
       <Testimonials testimonials={testimonials} />
+      <Pricing plans={pricing} />
       <CTA />
     </>
   );

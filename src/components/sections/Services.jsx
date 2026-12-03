@@ -2,19 +2,9 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Code2, Palette, Rocket, Server, ShoppingBag, Smartphone, Sparkles } from "lucide-react";
+import { getServiceIcon } from "@/lib/service-icons";
+import { ArrowRight, Sparkles } from "lucide-react";
 
-const iconMap = {
-  code: Code2,
-  smartphone: Smartphone,
-  palette: Palette,
-  "shopping-bag": ShoppingBag,
-  "shopping-cart": ShoppingBag,
-  server: Server,
-  rocket: Rocket,
-  database: Server,
-  sparkles: Rocket,
-};
 
 const accents = ["56, 189, 248", "167, 139, 250", "244, 114, 182"];
 
@@ -66,7 +56,7 @@ export default function Services({ services = [] }) {
             className="home-services__grid"
           >
             {featuredServices.map((service, index) => {
-              const Icon = iconMap[service.icon] || Code2;
+              const Icon = getServiceIcon(service.icon, service.title);
               return (
                 <motion.article
                   key={service.id || service.slug || index}

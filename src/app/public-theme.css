@@ -1,0 +1,80 @@
+/* Neutral public-site palette. Admin screens retain their own theme. */
+.public-site-main {
+  --studio-canvas:#fff;
+  --studio-surface:#f5f5f7;
+  --studio-card:#fff;
+  --studio-ink:#17171b;
+  --studio-muted:#61616c;
+  --studio-line:#e4e4e9;
+  --studio-icon:#41414c;
+  --color-bg:var(--studio-canvas);
+  --color-bg-secondary:var(--studio-surface);
+  --color-border:var(--studio-line);
+  --color-text:var(--studio-ink);
+  --color-text-secondary:var(--studio-muted);
+}
+.dark .public-site-main {
+  --studio-canvas:#151517;
+  --studio-surface:#1c1c20;
+  --studio-card:#242429;
+  --studio-ink:#f4f4f5;
+  --studio-muted:#b4b4bf;
+  --studio-line:#38383f;
+  --studio-icon:#d4d4dc;
+}
+.public-site-main :is(.studio-hero,.home-about,.services-catalog,.about-direction,.portfolio-gallery,.premium-section--light) { background:var(--studio-canvas); }
+.public-site-main :is(.studio-page-header,.project-showcase,.home-services,.process-showcase,.about-values,.pricing-showcase,.pricing-faq,.contact-workspace,.conversion-stage,.page-closing-cta,.premium-section--tint,.detail-hero) { background:var(--studio-surface); color:var(--studio-ink); }
+.public-site-main :is(.home-services__glow,.home-about__wash,.process-showcase__glow,.about-values__glow,.conversion-panel__grid,.conversion-panel__beam,.conversion-panel__orb,.contact-input-glow,.page-closing-cta__glow) { display:none; }
+.public-site-main :is(.home-services,.home-about,.process-showcase,.home-service-card,.service-modern-card,.about-direction-card,.about-value-card,.process-step,.pricing-showcase,.pricing-faq,.contact-workspace,.contact-info-panel,.page-closing-cta__panel,.premium-section)::before,
+.public-site-main :is(.home-service-card,.service-modern-card,.about-direction-card,.about-value-card,.process-step,.contact-info-panel)::after { display:none; }
+.public-site-main :is(.home-service-card,.home-service-card--featured,.service-modern-card,.about-direction-card,.about-values .about-value-card,.home-about__principles,.process-step,.conversion-panel,.conversion-brief,.page-closing-cta__panel,.contact-info-panel,.contact-form-card,.portfolio-case-study,.premium-testimonial) {
+  color:var(--studio-ink); background:var(--studio-card); border:1px solid var(--studio-line); border-radius:24px; box-shadow:0 8px 28px #00000004;
+}
+.public-site-main :is(.home-service-card,.service-modern-card,.process-step,.about-value-card):hover { background:var(--studio-card); border-color:#bcbcc7; box-shadow:0 12px 30px #00000008; }
+
+.public-site-main :is(.home-service-card__body h3,.home-service-card__action,.home-about-principle h3,.home-about__principles-head strong,.process-showcase h2,.process-showcase h3,.process-step__outcome strong,.about-direction-card h3,.about-values h2,.about-value-card h3,.conversion-panel h2,.conversion-panel h3,.conversion-brief li strong,.page-closing-cta__panel h2) { color:var(--studio-ink); }
+.public-site-main :is(.home-service-card__body p,.home-about__copy p,.home-about-principle p,.process-step>p,.process-showcase__intro p,.about-direction-card>p,.about-value-card p,.about-values__header>p,.conversion-panel__copy>p,.conversion-brief li p,.page-closing-cta__copy>p) { color:var(--studio-muted); font-size:1rem; line-height:1.7; }
+.public-site-main :is(.home-services__header,.home-about__story,.process-showcase__header,.about-values__header,.about-direction__intro,.conversion-panel__copy,.page-closing-cta__panel,.pricing-faq__intro) h2 em { color:inherit; font-family:inherit; font-style:normal; font-weight:inherit; }
+.public-site-main :is(.home-service-card__top i,.service-modern-card__icon,.home-about-principle i,.process-step__icon,.process-step__number,.about-direction-card i,.about-value-card__top i,.contact-input-icon,.contact-info-item>div:first-child) {
+  color:var(--studio-icon); background:var(--studio-surface); border:1px solid var(--studio-line); box-shadow:none; border-radius:14px;
+}
+.public-site-main :is(.home-service-card__top i,.service-modern-card__icon,.home-about-principle i,.process-step__icon,.about-direction-card i,.about-value-card__top i) svg { width:22px; height:22px; stroke-width:1.7; }
+.public-site-main :is(.home-service-card__top>span,.service-modern-card__index,.home-about__principles-head span,.home-about-principle__number,.process-step__phase,.process-showcase__intro>span,.about-direction-card>div>span,.about-value-card__top>span,.conversion-brief__header span,.conversion-brief li>span,.portfolio-case-study__eyebrow) { color:var(--studio-muted); }
+.public-site-main :is(.home-service-card__action svg,.service-modern-card__action svg,.service-modern-card__details li svg,.conversion-brief__header>svg,.conversion-panel__contact svg,.pricing-feature-list svg,.pricing-trust-row svg) { color:var(--studio-icon); stroke-width:1.8; }
+.public-site-main :is(.home-services__eyebrow,.home-about__eyebrow,.process-showcase__eyebrow,.about-values__header>div>span,.conversion-panel__eyebrow,.page-closing-cta__eyebrow,.pricing-eyebrow,.pricing-custom-quote>div>span) { color:var(--studio-muted); background:transparent; box-shadow:none; border-color:var(--studio-line); }
+.public-site-main :is(.home-about-principle,.home-service-card__action,.process-step__outcome,.conversion-brief li,.conversion-panel__contact,.conversion-panel__contact>*+*,.page-closing-cta__proof) { border-color:var(--studio-line); }
+.public-site-main .home-about-principle:hover { background:var(--studio-surface); }
+.public-site-main .conversion-brief__availability { background:var(--studio-surface); color:var(--studio-muted); font-size:.8rem; }
+.public-site-main .conversion-panel__contact :is(a,div) { color:var(--studio-muted); font-size:.8rem; }
+.public-site-main .conversion-panel__contact span { white-space:normal; overflow-wrap:anywhere; }
+.public-site-main :is(.conversion-panel__secondary,.page-closing-cta__secondary) { color:var(--studio-ink); border-color:var(--studio-line); background:var(--studio-card); }
+.public-site-main :is(.conversion-panel__primary,.page-closing-cta__primary,.contact-form-card form>button) { color:white; background:#414fbd; box-shadow:none; }
+.public-site-main .conversion-panel__copy h2,.public-site-main .process-showcase__header h2 { font-size:clamp(2.2rem,4.5vw,4rem); line-height:1.1; }
+.public-site-main .process-step { min-height:380px; }
+.public-site-main .home-about-principle p { font-size:.875rem; }
+.public-site-main .process-step__outcome { flex-wrap:wrap; gap:8px; }
+.public-site-main .process-step__outcome strong { white-space:normal; font-size:.8rem; }
+.public-site-main .pricing-reference-card--featured { background:#202024; box-shadow:0 16px 35px #00000012; }
+.public-site-main .pricing-reference-card--featured :is(.pricing-feature-list svg,.pricing-card-title-row span) { color:#dddde5; }
+.public-site-main .pricing-card-title-row span { color:var(--studio-muted); }
+.public-site-main .contact-input-shell,.public-site-main .contact-input-shell:hover,.public-site-main .contact-input-shell:focus-within { box-shadow:none; background:var(--studio-card); border-color:var(--studio-line); }
+.public-site-main .contact-input-shell:focus-within { border-color:#6673ce; box-shadow:0 0 0 3px #6673ce20; }
+.public-site-main .contact-input-control { background:var(--studio-card); color:var(--studio-ink); }
+.public-site-main .contact-info-item>div:last-child>div:last-child { white-space:normal; overflow-wrap:anywhere; font-size:.875rem; }
+.public-site-main .contact-form-card__header h2 { font-size:clamp(2rem,3.5vw,3.2rem); line-height:1.15; }
+.public-site-main .contact-form-card label { font-size:.875rem; }
+.public-site-main .pricing-faq__intro h2 { font-size:clamp(2.2rem,4vw,3.5rem); line-height:1.12; }
+.public-site-main .service-modern-card__tech span { background:var(--studio-surface); border-color:var(--studio-line); color:var(--studio-muted); }
+.public-site-main .portfolio-case-study__content::before { display:none; }
+@media(max-width:767px) { .public-site-main .process-step { min-height:0; } .public-site-main .process-step__outcome { margin-top:24px; } }
+
+/* Preserve the original motion while using the neutral visual theme. */
+.public-site-main .studio-hero__copy,.public-site-main .studio-feature { animation:none; }
+.studio-hero__layout { perspective:1200px; }
+.studio-feature__image { transform-style:preserve-3d; }
+.public-site-main .pricing-shader-slot { filter:grayscale(1); }
+
+.public-site-main :is(.studio-hero,.studio-page-header) { position:relative; isolation:isolate; overflow:hidden; }
+.public-site-main :is(.studio-hero,.studio-page-header) > .container-custom { position:relative; z-index:1; }
+.public-site-main :is(.studio-hero,.studio-page-header) .animated-grid { display:block; filter:grayscale(1); opacity:.4; }
+.public-site-main .studio-hero .hero-wave-field { filter:grayscale(1); opacity:.45; }

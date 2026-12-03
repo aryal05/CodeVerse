@@ -14,9 +14,7 @@ import {
   X,
 } from "lucide-react";
 
-const PricingShader = dynamic(() => import("@/components/ui/PricingShader"), {
-  ssr: false,
-});
+const PricingShader = dynamic(() => import("@/components/ui/PricingShader"), { ssr: false });
 
 const Pricing = ({ plans = [] }) => {
   if (plans.length === 0) return null;
@@ -63,11 +61,7 @@ const Pricing = ({ plans = [] }) => {
                 key={plan.id}
                 className={`pricing-reference-card ${featured ? "pricing-reference-card--featured" : ""}`}
               >
-                {featured && (
-                  <div className="pricing-shader-slot" aria-hidden="true">
-                    <PricingShader />
-                  </div>
-                )}
+                {featured && <div className="pricing-shader-slot" aria-hidden="true"><PricingShader /></div>}
                 <div className="pricing-card-ring" aria-hidden="true" />
 
                 <div className="pricing-card-content">
@@ -96,22 +90,31 @@ const Pricing = ({ plans = [] }) => {
                         <span>{feature}</span>
                       </li>
                     ))}
-                    {(plan.features || []).length > 7 && (
-                      <li className="pricing-feature-more">
-                        + {plan.features.length - 7} more features
-                      </li>
-                    )}
                   </ul>
 
+                  {(plan.features || []).length > 7 && (
+                    <details className="pricing-plan-details">
+                      <summary>View {plan.features.length - 7} more included {plan.features.length === 8 ? 'feature' : 'features'}</summary>
+                      <ul className="pricing-feature-list">
+                        {plan.features.slice(7).map((feature, index) => (
+                          <li key={index}><Check aria-hidden="true" /><span>{feature}</span></li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+
                   {plan.not_included?.length > 0 && (
+                    <div className="pricing-plan-exclusions">
+                    <p>Not included</p>
                     <ul className="pricing-feature-list pricing-feature-list--muted" role="list">
-                      {plan.not_included.slice(0, 2).map((feature, featureIndex) => (
+                      {plan.not_included.map((feature, featureIndex) => (
                         <li key={featureIndex}>
                           <X aria-hidden="true" />
                           <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
+                    </div>
                   )}
                 </div>
 
@@ -126,6 +129,8 @@ const Pricing = ({ plans = [] }) => {
             );
           })}
         </motion.div>
+
+        <p className="pricing-cost-note">Prices are in Nepalese rupees for a one-time project. Domain and hosting fees are billed separately. Support follows the period listed in your plan; ongoing maintenance is optional. <Link href="/pricing#pricing-questions">Read the pricing FAQs</Link>.</p>
 
         <div className="pricing-trust-row">
           <span><Shield /> Secure payment</span>

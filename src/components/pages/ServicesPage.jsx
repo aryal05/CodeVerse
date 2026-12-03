@@ -3,16 +3,8 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import {
-  Code2,
-  Smartphone,
-  Palette,
-  ShoppingBag,
-  Server,
-  Rocket,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
+import { getServiceIcon } from "@/lib/service-icons";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import PremiumPageCTA from "@/components/ui/PremiumPageCTA";
@@ -42,14 +34,6 @@ const ServicesPage = ({ initialServices = null }) => {
   }, [hasInitialSnapshot]);
 
   // Icon mapping
-  const iconMap = {
-    code: Code2,
-    smartphone: Smartphone,
-    palette: Palette,
-    "shopping-bag": ShoppingBag,
-    server: Server,
-    rocket: Rocket,
-  };
 
   const accents = [
     "56, 189, 248",
@@ -81,9 +65,9 @@ const ServicesPage = ({ initialServices = null }) => {
     <div className="min-h-screen bg-white dark:bg-gray-950">
       <PageHeader
         badge="Our Services"
-        title="Everything You Need to"
-        titleHighlight="Succeed Online"
-        description="From concept to launch, we provide end-to-end digital solutions tailored to your business goals. Our expert team delivers excellence at every stage."
+        title="From your first idea"
+        titleHighlight="to a working product."
+        description="From concept to launch, we provide end-to-end digital solutions tailored to your business goals. Explore what each service includes and find the right starting point."
       />
 
       <section className="services-catalog">
@@ -98,7 +82,7 @@ const ServicesPage = ({ initialServices = null }) => {
           ) : services.length === 0 ? (
             <div className="text-center py-20">
               <p className="text-gray-600 dark:text-gray-400 text-lg">
-                No services available yet. Add some from the admin panel!
+                Our service details are being updated. Contact us to discuss your project.
               </p>
             </div>
           ) : (
@@ -117,7 +101,7 @@ const ServicesPage = ({ initialServices = null }) => {
                 className="services-catalog__grid"
               >
                 {services.map((service, index) => {
-                  const IconComponent = iconMap[service.icon] || Code2;
+                  const IconComponent = getServiceIcon(service.icon, service.title);
                   const accent = accents[index % accents.length];
                   const featuresArray = Array.isArray(service.features)
                     ? service.features

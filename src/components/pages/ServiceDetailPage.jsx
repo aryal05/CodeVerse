@@ -3,17 +3,9 @@
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { getServiceIcon } from "@/lib/service-icons";
 import Image from "next/image";
-import {
-  ArrowLeft,
-  CheckCircle,
-  Code,
-  Smartphone,
-  Palette,
-  ShoppingCart,
-  Database,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle } from "lucide-react";
 import PremiumPageCTA from "@/components/ui/PremiumPageCTA";
 import { useState, useEffect } from "react";
 
@@ -79,18 +71,9 @@ const ServiceDetail = ({ initialService }) => {
   const serviceDescription = service.description || "";
   const serviceTagline = service.tagline || null;
 
-  const iconMap = {
-    Code,
-    Smartphone,
-    Palette,
-    ShoppingCart,
-    Database,
-    Sparkles,
-  };
 
   // Handle icon - it might be an object or string
-  const iconKey = typeof service.icon === "string" ? service.icon : "Code";
-  const ServiceIcon = iconMap[iconKey] || iconMap.Code;
+  const ServiceIcon = getServiceIcon(service.icon, serviceName);
 
   const colors = [
     "from-blue-500 to-cyan-500",

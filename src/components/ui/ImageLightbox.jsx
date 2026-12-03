@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 
@@ -12,6 +13,8 @@ export default function ImageLightbox({
 }) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [zoom, setZoom] = useState(1);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
 
   useEffect(() => {
     setCurrentIndex(initialIndex);
@@ -23,22 +26,33 @@ export default function ImageLightbox({
       if (!isOpen) return;
 
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") handlePrevious();
-      if (e.key === "ArrowRight") handleNext();
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        setCurrentIndex((index) => (index + (e.key === "ArrowRight" ? 1 : -1) + images.length) % images.length);
+        setZoom(1);
+      }
+      if (e.key === "Tab") {
+        const buttons = [...(dialogRef.current?.querySelectorAll('button:not(:disabled)') || [])];
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, currentIndex]);
+  }, [isOpen, images.length, onClose]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isOpen) return undefined;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
     };
   }, [isOpen]);
 
@@ -62,18 +76,24 @@ export default function ImageLightbox({
 
   if (!images || images.length === 0) return null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Project image gallery"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+          className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
           onClick={onClose}
         >
           {/* Close Button */}
           <button
+            ref={closeRef}
+            aria-label="Close image gallery"
             onClick={onClose}
             className="absolute top-4 right-4 z-50 w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-colors"
           >
@@ -90,6 +110,7 @@ export default function ImageLightbox({
           {/* Zoom Controls */}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full p-2">
             <button
+              aria-label="Zoom out"
               onClick={(e) => {
                 e.stopPropagation();
                 handleZoomOut();
@@ -103,6 +124,7 @@ export default function ImageLightbox({
               {Math.round(zoom * 100)}%
             </span>
             <button
+              aria-label="Zoom in"
               onClick={(e) => {
                 e.stopPropagation();
                 handleZoomIn();
@@ -118,6 +140,7 @@ export default function ImageLightbox({
           {images.length > 1 && (
             <>
               <button
+                aria-label="Previous image"
                 onClick={(e) => {
                   e.stopPropagation();
                   handlePrevious();
@@ -127,6 +150,7 @@ export default function ImageLightbox({
                 <ChevronLeft size={24} />
               </button>
               <button
+                aria-label="Next image"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleNext();
@@ -162,6 +186,6 @@ export default function ImageLightbox({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>, document.body
   );
 }

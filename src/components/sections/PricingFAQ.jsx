@@ -30,7 +30,7 @@ const faqs = [
 
 export default function PricingFAQ() {
   return (
-    <section className="pricing-faq">
+    <section id="pricing-questions" className="pricing-faq">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="pricing-faq__layout">
           <div className="pricing-faq__intro">

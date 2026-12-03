@@ -13,13 +13,6 @@ const values = [
   { icon: Trophy, title: "Excellence Always", description: "We never settle for good enough. Every detail must earn its place and meet our standard.", accent: "45, 212, 191" },
 ];
 
-const stats = [
-  { value: "15+", label: "Successful projects" },
-  { value: "50+", label: "Happy clients" },
-  { value: "9+", label: "Years of experience" },
-  { value: "15+", label: "Team members" },
-];
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.09 } },
@@ -38,24 +31,10 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white dark:bg-gray-950">
       <PageHeader
         badge="About CodeVerse"
-        title="We're on a Mission to"
-        titleHighlight="Transform Digital Nepal"
-        description="Founded in 2015, CodeVerse has grown from a small team of passionate developers into Nepal's leading digital agency. We combine creativity with technology to deliver exceptional digital experiences."
+        title="A digital studio."
+        titleHighlight="Built around your business."
+        description="We bring strategy, design, and development together to build websites, apps, and digital brands around your business needs."
       />
-
-      <section className="about-metrics" aria-label="CodeVerse at a glance">
-        <div className="container-custom">
-          <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="about-metrics__grid">
-            {stats.map((stat, index) => (
-              <motion.div key={stat.label} variants={itemVariants} className="about-metric">
-                <span>0{index + 1}</span>
-                <strong>{stat.value}</strong>
-                <p>{stat.label}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
 
       <section ref={missionRef} className="about-direction">
         <div className="container-custom about-direction__layout">

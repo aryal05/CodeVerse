@@ -5,13 +5,6 @@ import { motion, useInView } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight, Award, Sparkles, Target, Users, Zap } from 'lucide-react';
 
-const stats = [
-  { value: '9+', label: 'Years of experience' },
-  { value: '15+', label: 'Successful projects' },
-  { value: '50+', label: 'Happy clients' },
-  { value: '99%', label: 'Client satisfaction' },
-];
-
 const principles = [
   { icon: Award, title: 'Quality first', description: 'Craft that holds up beyond launch.', accent: '96, 165, 250' },
   { icon: Users, title: 'Client focused', description: 'Your goals guide every decision.', accent: '167, 139, 250' },
@@ -50,7 +43,7 @@ export default function About() {
               transition={{ duration: 0.58, delay: 0.14 }}
               className="home-about__copy"
             >
-              <p>Founded in 2015, CodeVerse grew from a small group of passionate developers into a multidisciplinary digital team in Nepal.</p>
+              <p>CodeVerse brings design and development together for businesses in Nepal and beyond.</p>
               <p>We connect strategic thinking, expressive design, and dependable engineering to create work that delivers real business value.</p>
             </motion.div>
             <motion.div
@@ -87,17 +80,6 @@ export default function About() {
           </motion.aside>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, delay: 0.32 }}
-          className="home-about__stats"
-          aria-label="Company highlights"
-        >
-          {stats.map((stat, index) => (
-            <div key={stat.label}><span>0{index + 1}</span><strong>{stat.value}</strong><p>{stat.label}</p></div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );

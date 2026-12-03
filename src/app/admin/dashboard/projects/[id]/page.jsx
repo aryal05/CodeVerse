@@ -16,6 +16,7 @@ export default function EditProjectPage() {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
+    fullDescription: '',
     category: '',
     client: '',
     technologies: '',
@@ -42,6 +43,7 @@ export default function EditProjectPage() {
           setFormData({
             title: data.title || '',
             description: data.description || '',
+            fullDescription: data.fullDescription || data.full_description || '',
             category: data.category || '',
             client: data.client || '',
             technologies: Array.isArray(data.technologies) ? data.technologies.join(', ') : (data.technologies || ''),
@@ -69,6 +71,7 @@ export default function EditProjectPage() {
         body: JSON.stringify({
           title: formData.title,
           description: formData.description,
+          fullDescription: formData.fullDescription,
           category: formData.category,
           client: formData.client,
           link: formData.liveUrl,
@@ -132,6 +135,12 @@ export default function EditProjectPage() {
                     required
                   />
                 </div>
+                  <div>
+                    <label htmlFor="project-overview" className="block text-sm font-medium text-gray-400 mb-2">Project overview</label>
+                    <textarea id="project-overview" value={formData.fullDescription} onChange={(e) => setFormData({ ...formData, fullDescription: e.target.value })} rows={7} aria-describedby="project-overview-help" className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:outline-none" />
+                    <p id="project-overview-help" className="text-sm text-gray-400 mt-2">Describe the client need, what you built, and any confirmed results. Separate paragraphs with a blank line.</p>
+                  </div>
+
 
                 {/* Main Image */}
                 <ImageUrlInput
