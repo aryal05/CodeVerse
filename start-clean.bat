@@ -1,38 +1,20 @@
 @echo off
-echo ========================================
-echo Starting Fresh Dev Server
-echo ========================================
+setlocal
+cd /d "%~dp0"
+
+echo Starting the CodeVerse development server...
 echo.
 
-echo [1/4] Killing old Node processes...
-taskkill /F /IM node.exe >nul 2>&1
-timeout /t 1 /nobreak >nul
+rem Stop only Next.js processes launched from this workspace.
+rem Other Node applications and production build output are left untouched.
+set "CODEVERSE_ROOT=%CD%"
+powershell -NoProfile -Command "$nodeProcesses = Get-CimInstance Win32_Process -Filter 'name = ''node.exe'''; foreach ($nodeProcess in $nodeProcesses) { if ($nodeProcess.CommandLine -and $nodeProcess.CommandLine.Contains($env:CODEVERSE_ROOT) -and $nodeProcess.CommandLine -match 'next|postcss') { Stop-Process -Id $nodeProcess.ProcessId -Force -ErrorAction SilentlyContinue } }"
 
-echo [2/4] Cleaning .next folder...
-if exist .next (
-    takeown /F .next /R /D Y >nul 2>&1
-    icacls .next /grant Everyone:F /T >nul 2>&1
-    rmdir /s /q .next >nul 2>&1
-)
-echo     ✓ Clean
+rem Isolate this preview from other Next.js development and production builds.
+set "NEXT_DIST_DIR=.next-dev-codeverse-3000"
+echo Preview: http://localhost:3000
+echo Build cache: %NEXT_DIST_DIR%
+echo.
+call .\node_modules\.bin\next.cmd dev --turbopack --hostname 127.0.0.1 --port 3000
 
-echo [3/4] Creating .next with permissions...
-mkdir .next >nul 2>&1
-icacls .next /grant Everyone:F >nul 2>&1
-echo     ✓ Ready
-
-echo [4/4] Starting dev server...
-echo.
-echo ========================================
-echo Server will start on http://localhost:3000
-echo ========================================
-echo.
-echo AFTER SERVER STARTS:
-echo 1. Clear browser cache (Ctrl+Shift+Delete)
-echo 2. Hard refresh (Ctrl+Shift+R)
-echo 3. Or use Incognito (Ctrl+Shift+N)
-echo.
-echo ========================================
-echo.
-
-npm run dev
+endlocal

@@ -2540,7 +2540,7 @@ a.premium-footer__contact-row:hover { border-color: rgba(23,23,23,.25); backgrou
   .pricing-shader-slot::after { animation: none; will-change: auto; }
 }
 
-/* Process journey: a graphite focus panel and scroll-driven card stack. */
+/* Process journey: a light glass focus panel and scroll-driven card stack. */
 .process-showcase { overflow: clip; }
 .process-showcase > .container-custom { animation: none !important; transform: none !important; }
 .process-showcase { background: #f5f5f2; }
@@ -2568,22 +2568,23 @@ a.premium-footer__contact-row:hover { border-color: rgba(23,23,23,.25); backgrou
   min-height: 520px;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #393937;
+  border: 1px solid rgba(255,255,255,.92);
   border-radius: 30px;
   padding: clamp(1.7rem, 3vw, 2.8rem);
-  color: #f6f6f3;
-  background: radial-gradient(circle at 90% 85%, rgba(255,255,255,.08), transparent 50%), linear-gradient(145deg, #30302e, #171716 72%);
-  box-shadow: 0 30px 80px rgba(24,24,22,.19), inset 0 1px rgba(255,255,255,.1);
+  color: #171b24;
+  background: radial-gradient(circle at 100% 0%, rgba(224,233,255,.52), transparent 45%), linear-gradient(145deg, rgba(255,255,255,.97), rgba(248,249,252,.9));
+  box-shadow: 0 24px 70px rgba(28,36,56,.1), 0 2px 12px rgba(28,36,56,.04), inset 0 1px rgba(255,255,255,1);
+  backdrop-filter: blur(14px);
 }
 .process-journey__focus::before {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: .22;
+  opacity: .5;
   pointer-events: none;
-  background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(93,110,149,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(93,110,149,.055) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: linear-gradient(120deg, transparent 25%, black 100%);
+  mask-image: linear-gradient(120deg, transparent 30%, black 100%);
 }
 .process-journey__focus-top,
 .process-journey__focus-body,
@@ -2591,24 +2592,24 @@ a.premium-footer__contact-row:hover { border-color: rgba(23,23,23,.25); backgrou
 .process-journey__focus-top {
   display: flex;
   justify-content: space-between;
-  color: #c9c9c3;
+  color: #596273;
   font: 700 .7rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
 .process-journey__focus-body { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 2rem 0; }
-.process-journey__focus-icon { display: grid; width: 66px; height: 66px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 19px; color: #f3f3ef; background: rgba(255,255,255,.07); }
+.process-journey__focus-icon { display: grid; width: 66px; height: 66px; place-items: center; border: 1px solid #dbe3f4; border-radius: 19px; color: #3154ae; background: linear-gradient(145deg, #fff, #edf2ff); box-shadow: 0 8px 22px rgba(56,83,150,.09), inset 0 1px #fff; }
 .process-journey__focus-icon svg { width: 30px; height: 30px; stroke-width: 1.6; }
-.process-journey__focus-phase { margin-top: 2.4rem; color: #c9c9c3; font: 700 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; }
-.process-journey__focus h3 { margin-top: .65rem; color: #fff; font-size: clamp(2.6rem, 4vw, 4.6rem); line-height: .98; letter-spacing: -.065em; }
-.process-journey__focus-body > p { max-width: 32rem; margin-top: 1.35rem; color: #cecec8; font-size: clamp(.96rem, 1.2vw, 1.1rem); line-height: 1.75; }
-.process-journey__focus-outcome { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,.16); padding-top: 1.25rem; }
-.process-journey__focus-outcome > span { color: #aaaaa4; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-.process-journey__focus-outcome strong { display: inline-flex; align-items: center; gap: .35rem; color: #f6f6f3; font-size: .9rem; text-align: right; }
+.process-journey__focus-phase { margin-top: 2.4rem; color: #3154ae; font: 750 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.process-journey__focus h3 { margin-top: .65rem; color: #171b24; font-size: clamp(2.6rem, 4vw, 4.6rem); font-weight: 800; line-height: 1.02; letter-spacing: -.06em; }
+.process-journey__focus-body > p { max-width: 32rem; margin-top: 1.35rem; color: #465062; font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 500; line-height: 1.7; }
+.process-journey__focus-outcome { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; border-top: 1px solid #dce2ec; padding-top: 1.25rem; }
+.process-journey__focus-outcome > span { color: #626c7d; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.process-journey__focus-outcome strong { display: inline-flex; align-items: center; gap: .35rem; color: #171b24; font-size: .95rem; font-weight: 750; text-align: right; }
 .process-journey__focus-outcome svg { width: 16px; height: 16px; }
 .process-journey__progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; }
-.process-journey__progress span { height: 3px; border-radius: 999px; background: rgba(255,255,255,.18); transition: background .35s ease, box-shadow .35s ease; }
-.process-journey__progress .is-complete { background: #f4f4ef; box-shadow: none; }
+.process-journey__progress span { height: 4px; border-radius: 999px; background: #dfe4ee; transition: background .35s ease, box-shadow .35s ease; }
+.process-journey__progress .is-complete { background: #3154ae; box-shadow: 0 2px 8px rgba(49,84,174,.2); }
 .process-journey__steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .process-journey__step {
   position: sticky;

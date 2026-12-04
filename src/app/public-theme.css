@@ -33,6 +33,7 @@
 .public-site-main :is(.home-service-card,.service-modern-card,.process-step,.about-value-card):hover { background:var(--studio-card); border-color:#bcbcc7; box-shadow:0 12px 30px #00000008; }
 
 .public-site-main :is(.home-service-card__body h3,.home-service-card__action,.home-about-principle h3,.home-about__principles-head strong,.process-showcase h2,.process-showcase h3,.process-step__outcome strong,.about-direction-card h3,.about-values h2,.about-value-card h3,.conversion-panel h2,.conversion-panel h3,.conversion-brief li strong,.page-closing-cta__panel h2) { color:var(--studio-ink); }
+.public-site-main .process-journey__focus h3 { color:#171b24; }
 .public-site-main :is(.home-service-card__body p,.home-about__copy p,.home-about-principle p,.process-step>p,.process-showcase__intro p,.about-direction-card>p,.about-value-card p,.about-values__header>p,.conversion-panel__copy>p,.conversion-brief li p,.page-closing-cta__copy>p) { color:var(--studio-muted); font-size:1rem; line-height:1.7; }
 .public-site-main :is(.home-services__header,.home-about__story,.process-showcase__header,.about-values__header,.about-direction__intro,.conversion-panel__copy,.page-closing-cta__panel,.pricing-faq__intro) h2 em { color:inherit; font-family:inherit; font-style:normal; font-weight:inherit; }
 .public-site-main :is(.home-service-card__top i,.service-modern-card__icon,.home-about-principle i,.process-step__icon,.process-step__number,.about-direction-card i,.about-value-card__top i,.contact-input-icon,.contact-info-item>div:first-child) {
