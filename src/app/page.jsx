@@ -8,7 +8,10 @@ import Testimonials from "@/components/sections/Testimonials";
 import CTA from "@/components/sections/CTA";
 import { getHomepageData } from "@/lib/public-data";
 
-export const revalidate = 300;
+// Homepage content is managed from the admin database and must not be served
+// from a stale prerendered snapshot after a project is created or edited.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function Home() {
   let data = { projects: [], services: [], testimonials: [], pricing: [] };
@@ -17,7 +20,7 @@ export default async function Home() {
 
   return (
     <>
-      <Hero project={projects.find((project) => project.image && project.slug)} />
+      <Hero projects={projects} />
       <ProjectShowcase projects={projects} />
       <Services services={services} />
       <About />

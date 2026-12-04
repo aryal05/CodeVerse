@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { Shader, LinearGradient, Heatmap } from "shaders/react";
 
 const heatStops = [
-  { color: "#02010f", position: 0 },
-  { color: "#2a0a8a", position: 0.2 },
-  { color: "#491ca4", position: 0.45 },
-  { color: "#e8632b", position: 0.7 },
-  { color: "#f9e25f", position: 0.9 },
+  { color: "#020b24", position: 0 },
+  { color: "#0d2d78", position: 0.2 },
+  { color: "#2563eb", position: 0.45 },
+  { color: "#60a5fa", position: 0.7 },
+  { color: "#bfdbfe", position: 0.9 },
   { color: "#ffffff", position: 1 },
 ];
 
@@ -34,8 +34,8 @@ export default function PricingShader() {
         start={{ x: 0.5, y: 1 }}
         end={{ x: 0.5, y: 0 }}
         stops={[
-          { color: "#1a1c38", position: 0 },
-          { color: "#080912", position: 1 },
+          { color: "#0b2a74", position: 0 },
+          { color: "#050b1f", position: 1 },
         ]}
       />
       <Heatmap

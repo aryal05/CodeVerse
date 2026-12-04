@@ -1,8 +1,10 @@
 import PortfolioPage from "@/components/pages/PortfolioPage";
 import { getProjects } from "@/lib/public-data";
 
-// Revalidate every 60 seconds - balances freshness with fast navigation
-export const revalidate = 600;
+// This page is backed by admin-managed project records. Render it dynamically
+// so newly published projects are visible without waiting for an ISR cache.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata = {
   title: "Web & App Development Portfolio",

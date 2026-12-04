@@ -45,37 +45,27 @@ let _adminClient = null;
 // large base64 image payloads causing ECONNRESET retry loops.
 const FETCH_TIMEOUT_MS = 30_000;
 
-// Some Windows DNS filters reject Supabase through getaddrinfo even though a
-// direct DNS query succeeds. Keep the normal system resolver first, then use
-// an IPv4 DNS query as a narrow server-side fallback.
+// Some Windows/network sandboxes reject Supabase's IPv6 connection through
+// getaddrinfo even though the endpoint is reachable over IPv4. Resolve IPv4
+// explicitly so server components do not fail with a generic fetch error.
 const supabaseDispatcher = new Agent({
   connect: {
+    family: 4,
     lookup(hostname, options, callback) {
-      dns.lookup(hostname, options, (lookupError, address, family) => {
-        if (!lookupError) {
-          callback(null, address, family);
-          return;
-        }
-
-        dns.resolve4(hostname, (resolveError, addresses) => {
-          if (resolveError || !addresses?.length) {
-            callback(lookupError);
-            return;
-          }
-
+      dns.resolve4(hostname, (resolveError, addresses) => {
+        if (!resolveError && addresses?.length) {
           if (options?.all) {
             callback(
               null,
-              addresses.map((resolvedAddress) => ({
-                address: resolvedAddress,
-                family: 4,
-              })),
+              addresses.map((address) => ({ address, family: 4 })),
             );
-            return;
+          } else {
+            callback(null, addresses[0], 4);
           }
+          return;
+        }
 
-          callback(null, addresses[0], 4);
-        });
+        dns.lookup(hostname, { ...options, family: 4 }, callback);
       });
     },
   },
@@ -87,7 +77,9 @@ function fetchWithTimeout(url, options = {}) {
 
   return fetch(url, {
     ...options,
-    signal: controller.signal,
+    signal: options.signal
+      ? AbortSignal.any([controller.signal, options.signal])
+      : controller.signal,
     dispatcher: supabaseDispatcher,
   }).finally(() => clearTimeout(timeoutId));
 }

@@ -4,20 +4,26 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowUpRight,
+  Check,
   Mail,
   MapPin,
   Phone,
 } from "lucide-react";
 
 const footerLinks = {
-  company: [
-    { label: "About us", href: "/about" },
-    { label: "Contact", href: "/contact" },
+  explore: [
+    { label: "Our work", href: "/portfolio" },
+    { label: "Services", href: "/services" },
+    { label: "Pricing", href: "/pricing" },
   ],
   services: [
-    { label: "Our services", href: "/services" },
-    { label: "Selected work", href: "/portfolio" },
-    { label: "Pricing", href: "/pricing" },
+    { label: "Web development", href: "/services/web-development" },
+    { label: "E-commerce", href: "/services/ecommerce" },
+    { label: "UI/UX design", href: "/services/ui-ux-design" },
+  ],
+  company: [
+    { label: "About CodeVerse", href: "/about" },
+    { label: "Start a project", href: "/contact" },
   ],
 };
 
@@ -57,6 +63,15 @@ export default function Footer() {
       />
 
       <div className="container-custom premium-footer__inner">
+        <section className="premium-footer__cta" aria-labelledby="footer-cta-title">
+          <div>
+            <span className="premium-footer__eyebrow"><Check aria-hidden="true" /> Have a project in mind?</span>
+            <h2 id="footer-cta-title">Let&apos;s make the next version of your business unmistakable.</h2>
+            <p>Tell us what you&apos;re building. We&apos;ll bring the right strategy, design, and engineering to move it forward.</p>
+          </div>
+          <Link href="/contact" className="premium-footer__cta-button">Start a conversation <ArrowUpRight aria-hidden="true" /></Link>
+        </section>
+
         <div className="premium-footer__grid">
           <div className="premium-footer__brand">
             <Link
@@ -68,7 +83,7 @@ export default function Footer() {
                 <Image src="/logo_company.png" alt="" width={568} height={439} sizes="72px" />
               </span>
               <span>
-                Code<strong>verse</strong>
+                Codeverse <strong>Build</strong>
               </span>
             </Link>
             <p>
@@ -136,12 +151,16 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="premium-footer__wordmark" aria-hidden="true">
+          <span>CODEVERSE</span><strong>BUILD</strong>
+        </div>
+
         <div className="premium-footer__bottom">
           <p suppressHydrationWarning>
             &copy; {new Date().getFullYear()} CodeVerse. All rights reserved.
           </p>
-          <p>Design. Develop. Deliver.</p>
-          <Link href="/contact">Start a project</Link>
+          <p>Built with intention in Kathmandu</p>
+          <Link href="/contact">Start a project <ArrowUpRight aria-hidden="true" /></Link>
         </div>
       </div>
 
