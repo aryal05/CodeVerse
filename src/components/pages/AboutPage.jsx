@@ -28,7 +28,7 @@ export default function AboutPage() {
   const isMissionInView = useInView(missionRef, { once: true, margin: "-100px" });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white">
       <PageHeader
         badge="About CodeVerse"
         title="A digital studio."

@@ -166,7 +166,7 @@ const PortfolioPage = ({ projects = [], loadError = null }) => {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white">
       <PageHeader
         badge="Our Portfolio"
         title="Ideas brought to life."

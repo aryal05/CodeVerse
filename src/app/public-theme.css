@@ -13,15 +13,6 @@
   --color-text:var(--studio-ink);
   --color-text-secondary:var(--studio-muted);
 }
-.dark .public-site-main {
-  --studio-canvas:#151517;
-  --studio-surface:#1c1c20;
-  --studio-card:#242429;
-  --studio-ink:#f4f4f5;
-  --studio-muted:#b4b4bf;
-  --studio-line:#38383f;
-  --studio-icon:#d4d4dc;
-}
 .public-site-main :is(.studio-hero,.home-about,.services-catalog,.about-direction,.portfolio-gallery,.premium-section--light) { background:var(--studio-canvas); }
 .public-site-main :is(.studio-page-header,.project-showcase,.home-services,.process-showcase,.about-values,.pricing-showcase,.pricing-faq,.contact-workspace,.conversion-stage,.page-closing-cta,.premium-section--tint,.detail-hero) { background:var(--studio-surface); color:var(--studio-ink); }
 .public-site-main :is(.home-services__glow,.home-about__wash,.process-showcase__glow,.about-values__glow,.conversion-panel__grid,.conversion-panel__beam,.conversion-panel__orb,.contact-input-glow,.page-closing-cta__glow) { display:none; }

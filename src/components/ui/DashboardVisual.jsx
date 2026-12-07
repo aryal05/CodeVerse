@@ -82,7 +82,7 @@ const DashboardVisual = () => {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative bg-gray-900 dark:bg-gray-950 rounded-2xl border border-gray-800 p-6 shadow-2xl"
+        className="relative bg-gray-900 rounded-2xl border border-gray-800 p-6 shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-6">

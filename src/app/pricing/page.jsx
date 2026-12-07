@@ -25,7 +25,7 @@ export default async function PricingPage() {
   try { plans = await getPricingPlans(); } catch {}
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white">
       <PageHeader
         badge="Pricing"
         title="Transparent"

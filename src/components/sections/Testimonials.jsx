@@ -38,7 +38,7 @@ const Testimonials = ({ testimonials = [] }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900"
           >
             What Our Clients Say
           </motion.h2>
@@ -73,7 +73,7 @@ const Testimonials = ({ testimonials = [] }) => {
                   ))}
                 </div>
 
-                <p className="text-xl lg:text-2xl text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+                <p className="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-8">
                   &ldquo;{testimonials[current].content}&rdquo;
                 </p>
 
@@ -82,10 +82,10 @@ const Testimonials = ({ testimonials = [] }) => {
                     {testimonials[current].name.charAt(0)}
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900 dark:text-white">
+                    <div className="font-semibold text-gray-900">
                       {testimonials[current].name}
                     </div>
-                    <div className="text-gray-500 dark:text-gray-400 text-sm">
+                    <div className="text-gray-500 text-sm">
                       {testimonials[current].role},{" "}
                       {testimonials[current].company}
                     </div>

@@ -62,7 +62,7 @@ const ServicesPage = ({ initialServices = null }) => {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white">
       <PageHeader
         badge="Our Services"
         title="From your first idea"
@@ -75,13 +75,13 @@ const ServicesPage = ({ initialServices = null }) => {
           {loading ? (
             <div className="text-center py-20">
               <div className="inline-block w-12 h-12 border-4 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
-              <p className="mt-4 text-gray-600 dark:text-gray-400">
+              <p className="mt-4 text-gray-600">
                 Loading services...
               </p>
             </div>
           ) : services.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-gray-600 dark:text-gray-400 text-lg">
+              <p className="text-gray-600 text-lg">
                 Our service details are being updated. Contact us to discuss your project.
               </p>
             </div>

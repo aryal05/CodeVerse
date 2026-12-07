@@ -37,10 +37,10 @@ const ServiceDetail = ({ initialService }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
           <div className="inline-block w-12 h-12 border-4 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400">
+          <p className="mt-4 text-gray-600">
             Loading service...
           </p>
         </div>
@@ -50,9 +50,9 @@ const ServiceDetail = ({ initialService }) => {
 
   if (!service) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">
             Service Not Found
           </h2>
           <Link
@@ -88,14 +88,14 @@ const ServiceDetail = ({ initialService }) => {
   const color = service.color || colors[colorIndex];
 
   return (
-    <div className="detail-page detail-page--service min-h-screen bg-white dark:bg-gray-950">
+    <div className="detail-page detail-page--service min-h-screen bg-white">
       {/* Hero Section */}
       <section className="detail-hero detail-hero--service">
 
         <div className="container mx-auto px-6 lg:px-8 relative z-10">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors mb-8"
           >
             <ArrowLeft size={20} />
             <span>Back to Services</span>
@@ -126,7 +126,7 @@ const ServiceDetail = ({ initialService }) => {
                 <ServiceIcon className="text-white" size={40} />
               </div>
             )}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
               {serviceName}
             </h1>
             {serviceTagline && (
@@ -134,7 +134,7 @@ const ServiceDetail = ({ initialService }) => {
                 {serviceTagline}
               </p>
             )}
-            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p className="text-lg text-gray-600 leading-relaxed">
               {serviceDescription}
             </p>
           </motion.div>
@@ -143,9 +143,9 @@ const ServiceDetail = ({ initialService }) => {
 
       {/* What's Included */}
       {service.features && service.features.length > 0 && (
-        <section className="py-20 bg-gray-50 dark:bg-gray-900">
+        <section className="py-20 bg-gray-50">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
               What&apos;s Included
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
@@ -161,13 +161,13 @@ const ServiceDetail = ({ initialService }) => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    className="flex items-center gap-3 p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-gray-100"
                   >
                     <CheckCircle
                       className="text-primary-500 flex-shrink-0"
                       size={20}
                     />
-                    <span className="text-gray-700 dark:text-gray-300 text-sm">
+                    <span className="text-gray-700 text-sm">
                       {featureText}
                     </span>
                   </motion.div>
@@ -180,9 +180,9 @@ const ServiceDetail = ({ initialService }) => {
 
       {/* Process */}
       {service.process && service.process.length > 0 && (
-        <section className="py-20 bg-white dark:bg-gray-950">
+        <section className="py-20 bg-white">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
               Our Process
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -193,17 +193,17 @@ const ServiceDetail = ({ initialService }) => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800"
+                  className="p-6 bg-gray-50 rounded-2xl border border-gray-100"
                 >
                   <div
                     className={`text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r ${color} mb-3`}
                   >
                     {String(index + 1).padStart(2, "0")}
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
                     {step.step}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  <p className="text-gray-600 text-sm">
                     {step.description}
                   </p>
                 </motion.div>
@@ -215,9 +215,9 @@ const ServiceDetail = ({ initialService }) => {
 
       {/* Technologies */}
       {service.technologies && service.technologies.length > 0 && (
-        <section className="py-20 bg-gray-50 dark:bg-gray-900">
+        <section className="py-20 bg-gray-50">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
               Technologies We Use
             </h2>
             <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
@@ -228,7 +228,7 @@ const ServiceDetail = ({ initialService }) => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className="px-5 py-2.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full border border-gray-200 dark:border-gray-700 font-medium text-sm"
+                  className="px-5 py-2.5 bg-white text-gray-700 rounded-full border border-gray-200 font-medium text-sm"
                 >
                   {tech}
                 </motion.span>

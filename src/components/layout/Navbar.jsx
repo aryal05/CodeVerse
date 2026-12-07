@@ -12,7 +12,6 @@ import {
   Layers3,
   PhoneCall,
 } from "lucide-react";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const links = [
   { href: "/", label: "Home", icon: Home },
@@ -67,7 +66,6 @@ export default function Navbar() {
           </nav>
 
           <div className="site-nav__actions">
-            <ThemeToggle />
             <Link href="/contact" className="nav-cta">
               Start a project
             </Link>

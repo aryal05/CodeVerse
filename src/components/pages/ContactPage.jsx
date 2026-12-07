@@ -103,7 +103,7 @@ const ContactPage = () => {
 
 
   return (
-    <div className="contact-page min-h-screen bg-white dark:bg-gray-950">
+    <div className="contact-page min-h-screen bg-white">
       <PageHeader
         badge="Contact Us"
         title="Let's talk about"
@@ -112,7 +112,7 @@ const ContactPage = () => {
       />
 
       {/* Contact Section */}
-      <section className="contact-workspace py-16 lg:py-24 bg-gray-50 dark:bg-gray-900">
+      <section className="contact-workspace py-16 lg:py-24 bg-gray-50">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="contact-workspace__grid grid lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Contact Info */}
@@ -123,10 +123,10 @@ const ContactPage = () => {
                 transition={{ duration: 0.6 }}
                 className="contact-info-panel"
               >
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">
                   Get in Touch
                 </h2>
-                <p className="text-gray-600 dark:text-gray-400 mb-8">
+                <p className="text-gray-600 mb-8">
                   We&apos;re here to help and answer any questions you might have. 
                   We look forward to hearing from you.
                 </p>
@@ -144,12 +144,12 @@ const ContactPage = () => {
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="contact-info-item flex items-start gap-4 group"
                     >
-                      <div className="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center group-hover:bg-primary-100 dark:group-hover:bg-primary-900/50 transition-colors">
+                      <div className="w-12 h-12 bg-primary-50 rounded-xl flex items-center justify-center group-hover:bg-primary-100 transition-colors">
                         <info.icon className="w-5 h-5 text-primary-600" />
                       </div>
                       <div>
-                        <div className="text-sm text-gray-500 dark:text-gray-400">{info.title}</div>
-                        <div className="text-gray-900 dark:text-white font-medium group-hover:text-primary-600 transition-colors">
+                        <div className="text-sm text-gray-500">{info.title}</div>
+                        <div className="text-gray-900 font-medium group-hover:text-primary-600 transition-colors">
                           {info.value}
                         </div>
                       </div>
@@ -159,7 +159,7 @@ const ContactPage = () => {
 
                 {/* Quick Actions - Call & WhatsApp */}
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
+                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">
                     Quick Contact
                   </h3>
                   <div className="contact-quick-actions flex gap-3 mb-8">
@@ -197,7 +197,7 @@ const ContactPage = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="lg:col-span-3"
             >
-              <div className="contact-form-card bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-8 lg:p-10">
+              <div className="contact-form-card bg-white rounded-2xl border border-gray-100 p-8 lg:p-10">
                 {!isSubmitted && (
                   <div className="contact-form-card__header">
                     <span>Project brief / 01</span>
@@ -211,13 +211,13 @@ const ContactPage = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-12"
                   >
-                    <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                       <CheckCircle className="w-8 h-8 text-green-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
                       Message Sent!
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400">
+                    <p className="text-gray-600">
                       Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                     </p>
                   </motion.div>
@@ -225,7 +225,7 @@ const ContactPage = () => {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="contact-field">
-                        <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 mb-2">
                           Full Name *
                         </label>
                         <div className="contact-input-shell">
@@ -244,7 +244,7 @@ const ContactPage = () => {
                         </div>
                       </div>
                       <div className="contact-field">
-                        <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 mb-2">
                           Email Address *
                         </label>
                         <div className="contact-input-shell">
@@ -266,7 +266,7 @@ const ContactPage = () => {
 
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="contact-field">
-                        <label htmlFor="contact-phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label htmlFor="contact-phone" className="block text-sm font-medium text-gray-700 mb-2">
                           Phone Number
                         </label>
                         <div className="contact-input-shell">
@@ -284,7 +284,7 @@ const ContactPage = () => {
                         </div>
                       </div>
                       <div className="contact-field">
-                        <label htmlFor="contact-company" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label htmlFor="contact-company" className="block text-sm font-medium text-gray-700 mb-2">
                           Company
                         </label>
                         <div className="contact-input-shell">
@@ -305,7 +305,7 @@ const ContactPage = () => {
 
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="contact-field">
-                        <label htmlFor="contact-service" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label htmlFor="contact-service" className="block text-sm font-medium text-gray-700 mb-2">
                           Service Interested In
                         </label>
                         <div className="contact-input-shell">
@@ -327,7 +327,7 @@ const ContactPage = () => {
                         </div>
                       </div>
                       <div className="contact-field">
-                        <label htmlFor="contact-budget" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <label htmlFor="contact-budget" className="block text-sm font-medium text-gray-700 mb-2">
                           Budget Range
                         </label>
                         <div className="contact-input-shell">
@@ -350,7 +350,7 @@ const ContactPage = () => {
                     </div>
 
                     <div className="contact-field">
-                      <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-2">
                         Project Details *
                       </label>
                       <div className="contact-input-shell contact-input-shell--textarea">

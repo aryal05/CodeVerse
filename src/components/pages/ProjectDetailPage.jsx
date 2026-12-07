@@ -32,9 +32,9 @@ const ProjectDetail = ({ project }) => {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">
             Project Not Found
           </h2>
           <Link
@@ -62,47 +62,47 @@ const ProjectDetail = ({ project }) => {
   const color = colors[colorIndex];
 
   return (
-    <div className="detail-page detail-page--project min-h-screen bg-white dark:bg-gray-950">
+    <div className="detail-page detail-page--project min-h-screen bg-white">
       <section className="detail-hero detail-hero--project">
 
         <div className="container mx-auto px-6 lg:px-8 relative z-10">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors mb-8"
           >
             <ArrowLeft size={20} />
             <span>Back to Portfolio</span>
           </Link>
 
           <div className="detail-hero__copy max-w-4xl animate-fade-in-up">
-            <span className="text-sm font-medium text-primary-600 bg-primary-50 dark:bg-primary-900/30 px-3 py-1 rounded-full">
+            <span className="text-sm font-medium text-primary-600 bg-primary-50 px-3 py-1 rounded-full">
               {project.category}
             </span>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mt-6 mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mt-6 mb-6">
               {project.title || "Project"}
             </h1>
 
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
+            <p className="text-xl text-gray-600 mb-8">
               {project.description || ""}
             </p>
 
-            <div className="detail-hero__meta flex flex-wrap items-center gap-6 text-gray-600 dark:text-gray-400">
+            <div className="detail-hero__meta flex flex-wrap items-center gap-6 text-gray-600">
               {project.client && (
                 <div>
-                  <span className="text-sm text-gray-500 dark:text-gray-500">
+                  <span className="text-sm text-gray-500">
                     Client
                   </span>
-                  <p className="font-medium text-gray-900 dark:text-white">
+                  <p className="font-medium text-gray-900">
                     {project.client}
                   </p>
                 </div>
               )}
               <div>
-                <span className="text-sm text-gray-500 dark:text-gray-500">
+                <span className="text-sm text-gray-500">
                   Year
                 </span>
-                <p className="font-medium text-gray-900 dark:text-white">
+                <p className="font-medium text-gray-900">
                   {project.createdAt
                     ? new Date(project.createdAt).getFullYear()
                     : "N/A"}
@@ -110,10 +110,10 @@ const ProjectDetail = ({ project }) => {
               </div>
               {project.duration && (
                 <div>
-                  <span className="text-sm text-gray-500 dark:text-gray-500">
+                  <span className="text-sm text-gray-500">
                     Duration
                   </span>
-                  <p className="font-medium text-gray-900 dark:text-white">
+                  <p className="font-medium text-gray-900">
                     {project.duration}
                   </p>
                 </div>
@@ -137,7 +137,7 @@ const ProjectDetail = ({ project }) => {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-gray-700 text-white text-sm font-medium rounded-lg hover:bg-gray-800 dark:hover:bg-gray-600 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
                   >
                     <Github size={16} />
                     GitHub
@@ -152,7 +152,7 @@ const ProjectDetail = ({ project }) => {
       <section className="project-detail-cover py-8">
         <div className="container mx-auto px-6 lg:px-8">
           <div
-            className={`h-[400px] lg:h-[500px] ${project.image ? "bg-gray-100 dark:bg-gray-800" : `bg-gradient-to-br ${color}`} rounded-2xl overflow-hidden flex items-center justify-center relative group cursor-pointer animate-fade-in`}
+            className={`h-[400px] lg:h-[500px] ${project.image ? "bg-gray-100" : `bg-gradient-to-br ${color}`} rounded-2xl overflow-hidden flex items-center justify-center relative group cursor-pointer animate-fade-in`}
             role={project.image ? "button" : undefined}
             tabIndex={project.image ? 0 : undefined}
             aria-label={project.image ? `Enlarge ${project.title} project image` : undefined}
@@ -202,7 +202,7 @@ const ProjectDetail = ({ project }) => {
       {project.gallery && project.gallery.length > 0 && (
         <section className="py-12">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8">
               Project Gallery
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -218,7 +218,7 @@ const ProjectDetail = ({ project }) => {
                       openLightbox(project.image ? index + 1 : index);
                     }
                   }}
-                  className="h-64 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center relative group cursor-pointer hover:shadow-lg transition-shadow"
+                  className="h-64 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center relative group cursor-pointer hover:shadow-lg transition-shadow"
                   onClick={() =>
                     openLightbox(project.image ? index + 1 : index)
                   }
@@ -254,22 +254,22 @@ const ProjectDetail = ({ project }) => {
       )}
 
       {project.features && project.features.length > 0 && (
-        <section className="py-20 bg-gray-50 dark:bg-gray-900">
+        <section className="py-20 bg-gray-50">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">
               Key Features
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
               {project.features.map((feature, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-3 p-4 bg-white dark:bg-gray-800 rounded-xl"
+                  className="flex items-center gap-3 p-4 bg-white rounded-xl"
                 >
                   <CheckCircle
                     className="text-primary-500 flex-shrink-0"
                     size={20}
                   />
-                  <span className="text-gray-700 dark:text-gray-300">
+                  <span className="text-gray-700">
                     {feature}
                   </span>
                 </div>
@@ -280,16 +280,16 @@ const ProjectDetail = ({ project }) => {
       )}
 
       {project.technologies && project.technologies.length > 0 && (
-        <section className="py-20 bg-white dark:bg-gray-950">
+        <section className="py-20 bg-white">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">
               Technologies Used
             </h2>
             <div className="flex flex-wrap justify-center gap-3">
               {project.technologies.map((tech, index) => (
                 <span
                   key={index}
-                  className="px-5 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full font-medium"
+                  className="px-5 py-2.5 bg-gray-100 text-gray-700 rounded-full font-medium"
                 >
                   {tech}
                 </span>
@@ -300,9 +300,9 @@ const ProjectDetail = ({ project }) => {
       )}
 
       {project.results && project.results.length > 0 && (
-        <section className="py-20 bg-gray-50 dark:bg-gray-900">
+        <section className="py-20 bg-gray-50">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">
               Results
             </h2>
             <div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto">
@@ -314,7 +314,7 @@ const ProjectDetail = ({ project }) => {
                   <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-purple-600 mb-2">
                     {result.metric}
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">
+                  <p className="text-gray-600">
                     {result.label}
                   </p>
                 </div>

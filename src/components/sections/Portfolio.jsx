@@ -61,7 +61,7 @@ const Portfolio = ({ projects = [] }) => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900"
             >
               A closer look at our work
             </motion.h2>
@@ -71,7 +71,7 @@ const Portfolio = ({ projects = [] }) => {
 
         {projects.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-gray-600 dark:text-gray-400 text-lg mb-6">
+            <p className="text-gray-600 text-lg mb-6">
               Have a project in mind? Talk to us about the experience you want to create.
             </p>
             <Link href="/portfolio" className="px-6 py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors">
@@ -96,7 +96,7 @@ const Portfolio = ({ projects = [] }) => {
                     className={`px-4 py-2 text-sm font-medium rounded-full transition-all ${
                       activeFilter === filter
                         ? "bg-primary-600 text-white"
-                        : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700"
+                        : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
                     }`}
                   >
                     {filter}
@@ -206,7 +206,7 @@ const Portfolio = ({ projects = [] }) => {
             transition={{ duration: 0.5, delay: 0.5 }}
             className="text-center mt-12"
           >
-            <Link href="/portfolio" className="group inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-primary-600 text-white font-medium rounded-lg hover:bg-gray-800 dark:hover:bg-primary-700 transition-all">
+            <Link href="/portfolio" className="group inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white font-medium rounded-lg hover:bg-gray-800 transition-all">
                 View All Projects
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
