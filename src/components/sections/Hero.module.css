@@ -1,5 +1,5 @@
 ﻿/* One responsive composition: copy left, the same semicircular orbit right. */
-.hero { --hero-ink:var(--studio-ink,#17171b); --hero-blue:var(--codeverse-blue,#2563eb); --hero-muted:var(--studio-muted,#61616c); --hero-line:var(--studio-line,#e4e4e9); position:relative; isolation:isolate; overflow:clip; display:flex; flex-direction:column; height:min(900px,100svh); min-height:640px; padding:120px 0 0; color:var(--hero-ink); background:#fff; }
+.hero { --hero-ink:var(--studio-ink,#17171b); --hero-blue:var(--codeverse-blue,#2563eb); --hero-muted:var(--studio-muted,#61616c); --hero-line:var(--studio-line,#e4e4e9); position:relative; isolation:isolate; overflow:clip; display:flex; flex-direction:column; height:100svh; height:100dvh; min-height:640px; padding:120px 0 0; color:var(--hero-ink); background:#fff; }
 .hero::before { content:''; position:absolute; z-index:-1; inset:0; pointer-events:none; background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),var(--hero-line) 12.5%); opacity:.35; mask-image:linear-gradient(#000,transparent); }
 .layout,.serviceRail { width:calc(100% - 96px); max-width:1320px; margin-inline:auto; }
 .layout { display:flex; flex:1; min-height:0; flex-direction:column; }
@@ -15,7 +15,7 @@
 .word { display:flex; align-items:center; width:max-content; font-size:clamp(4rem,8.7vw,8.25rem); line-height:1; letter-spacing:-.085em; }
 .word > span:last-child { margin-left:.015em; }
 .wordSwitch { display:inline-block; position:relative; width:.94em; height:.52em; margin:.11em .035em 0 .06em; border:1px solid #2563eb35; border-radius:999px; background:linear-gradient(110deg,#fff,var(--hero-blue)); box-shadow:inset 0 2px 5px #17171b14,0 5px 16px #2563eb14; }
-.wordSwitch > i { position:absolute; top:9%; left:5%; width:44%; height:82%; border:2px solid #fff; border-radius:50%; background:linear-gradient(145deg,#fff,#e4e4e9); box-shadow:0 3px 7px #17171b25; animation:switchTravel 2.4s ease-in-out both; }
+.wordSwitch > i { position:absolute; top:9%; left:5%; width:44%; height:82%; border:2px solid #fff; border-radius:50%; background:linear-gradient(145deg,#fff,#e4e4e9); box-shadow:0 3px 7px #17171b25; animation:switchTravel 5s ease-in-out infinite alternate; }
 .wordPeriod { color:var(--hero-blue); }
 .description { max-width:420px; margin:30px 0 0; color:var(--hero-muted); font-size:1.0625rem; line-height:1.75; text-wrap:pretty; }
 .actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin-top:30px; }
@@ -34,7 +34,7 @@
 .orbitTrack,.orbitFineLine { position:absolute; top:50%; left:calc(70cqh + 12%); width:140cqh; height:140cqh; border-radius:50%; transform:translate(-50%,-50%); }
 .orbitTrack { border:clamp(44px,7vw,88px) solid var(--studio-surface,#f5f5f7); box-shadow:inset 0 0 0 1px var(--hero-line),0 0 0 1px var(--hero-line); }
 .orbitFineLine { width:calc(140cqh + 50px); height:calc(140cqh + 50px); border:1px solid var(--hero-line); opacity:.6; }
-.orbitItem { position:absolute; top:50%; left:calc(70cqh + 12%); width:0; height:0; transform:rotate(var(--start-angle)) translateX(-70cqh) rotate(var(--counter-angle)); animation:orbitArrive 2.8s ease-out both; }
+.orbitItem { position:absolute; top:50%; left:calc(70cqh + 12%); width:0; height:0; transform:rotate(var(--start-angle)) translateX(-70cqh) rotate(var(--counter-angle)); animation:orbitTravel 9s ease-in-out infinite alternate; animation-delay:var(--orbit-delay,0s); }
 
 .hero a:focus-visible,.hero button:focus-visible { outline:2px solid var(--hero-blue); outline-offset:4px; }
 .serviceRail { flex-shrink:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px; border-top:1px solid var(--hero-line); padding:16px 0 18px; color:var(--hero-muted); background:#fff; font-size:.8125rem; }
@@ -43,7 +43,7 @@
 .serviceRail li a,.serviceRail > a { display:inline-flex; align-items:center; min-height:44px; }
 .serviceRail > a { font-size:.75rem; text-decoration:underline; text-underline-offset:4px; }
 .serviceRail a:hover { text-decoration:underline; text-underline-offset:5px; }
-@keyframes orbitArrive { from { opacity:0; transform:rotate(calc(var(--start-angle) + 12deg)) translateX(-70cqh) rotate(calc(var(--counter-angle) - 12deg)); } to { opacity:1; transform:rotate(var(--start-angle)) translateX(-70cqh) rotate(var(--counter-angle)); } }
+@keyframes orbitTravel { from { transform:rotate(calc(var(--start-angle) + 12deg)) translateX(-70cqh) rotate(calc(var(--counter-angle) - 12deg)); } to { transform:rotate(var(--start-angle)) translateX(-70cqh) rotate(var(--counter-angle)); } }
 @keyframes switchTravel { 0%,18% { transform:translateX(0); } 82%,100% { transform:translateX(104%); } }
 @media(max-width:1100px) {
  .layout,.serviceRail { width:calc(100% - 64px); }
@@ -59,8 +59,8 @@
 .connections g[data-active='true'] .wireBase { opacity:.65; }
 .connections .connectionEnd { stroke:var(--hero-blue); fill:#fff; }
 .connections circle { fill:#fff; stroke:currentColor; stroke-width:1.5; }
-.connections .wirePulse { stroke-dasharray:3 97; stroke-dashoffset:100; opacity:0; animation:wireFlow 1.8s ease-out both; }
-.connections g[data-active='true'] .wirePulse { opacity:.9; }
+.connections .wirePulse { stroke-dasharray:3 97; stroke-dashoffset:100; opacity:0; animation:wireFlow 3.6s linear infinite; }
+.connections g:not([data-active='true']) .wirePulse { display:none; }
 .layerStack { position:absolute; inset:0; perspective:1000px; pointer-events:none; }
 .layerCard { position:absolute; top:calc(35% + var(--layer-index) * 15%); left:65%; width:clamp(82px,20vw,260px); height:clamp(76px,11.5vw,150px); transform:translate(-50%,-50%) rotate(-12deg) skewX(8deg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; pointer-events:auto; border:1px solid var(--hero-line); border-radius:28px; background:linear-gradient(145deg,#fff,#f5f5f7); color:var(--hero-ink); box-shadow:0 8px 0 -1px #f5f5f7,0 9px 0 var(--hero-line),0 27px 38px -20px #17171b30; transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .3s; z-index:calc(var(--layer-index) + 1); }
 .layerCard[data-active='true'] { z-index:5; transform:translate(-50%,calc(-50% - 14px)) rotate(-8deg) skewX(5deg); border-color:var(--hero-blue); box-shadow:0 8px 0 -1px #f5f5f7,0 9px 0 #2563eb40,0 30px 48px -20px #2563eb30; }
@@ -74,15 +74,15 @@
 .layerDetail { position:absolute; left:36%; right:0; bottom:5%; text-align:center; pointer-events:none; }
 .layerDetail>span { color:var(--hero-blue); font-size:.625rem; letter-spacing:.1em; text-transform:uppercase; }
 .layerDetail p { margin-top:7px; color:var(--hero-muted); font-size:.75rem; }
-@keyframes wireFlow { 0% { stroke-dashoffset:100; } 85% { opacity:.9; } 100% { stroke-dashoffset:0; opacity:0; } }
+@keyframes wireFlow { 0% { stroke-dashoffset:100; opacity:0; } 12%,78% { opacity:.9; } 90%,100% { stroke-dashoffset:0; opacity:0; } }
 @media(max-width:1100px) { .layerCard { border-radius:22px; gap:9px; } .layerIcon { width:28px; height:28px; } }
 
 .orbitSignal { display:block; width:8px; height:8px; border-radius:50%; transform:translate(-50%,-50%); background:var(--hero-blue); box-shadow:0 0 0 5px #2563eb0c; }
 
-/* Viewport-aware sizing preserves the desktop composition on phones. The
-   natural minimum lets enlarged text reflow instead of clipping it. */
+/* Reserve fixed navigation space inside the hero so the next section
+   starts below the first viewport on every device. */
 @media(max-width:1024px) {
- .hero { display:flex; flex-direction:column; min-height:0; height:calc(100svh - 84px - env(safe-area-inset-bottom,0px)); padding-top:104px; padding-bottom:8px; }
+ .hero { display:flex; flex-direction:column; min-height:0; padding-top:104px; padding-bottom:calc(92px + env(safe-area-inset-bottom,0px)); }
  .layout { display:flex; flex:1; min-height:0; flex-direction:column; }
  .mainGrid { flex:1; min-height:0; padding:18px 0; align-items:stretch; }
  .intro { align-self:center; padding:0; }
@@ -90,7 +90,7 @@
  .serviceRail { flex-shrink:0; }
 }
 @media(max-width:767px) {
- .hero { height:calc(100svh - 78px - env(safe-area-inset-bottom,0px)); min-height:470px; padding-top:88px; }
+ .hero { min-height:548px; padding-top:88px; padding-bottom:calc(86px + env(safe-area-inset-bottom,0px)); }
  .layout,.serviceRail { width:calc(100% - 32px); }
  .topline { gap:8px; padding-bottom:8px; }
  .kicker { gap:7px; max-width:63%; font-size:clamp(.4375rem,2.15vw,.625rem); letter-spacing:.045em; }
@@ -133,7 +133,7 @@
 }
 /* Short landscape screens keep two columns and put the actions side by side. */
 @media(min-width:568px) and (max-height:500px) {
- .hero { height:calc(100svh - 76px); min-height:0; padding-top:86px; padding-bottom:0; }
+ .hero { min-height:0; padding-top:86px; padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
  .layout,.serviceRail { width:calc(100% - 40px); }
  .topline { padding-bottom:5px; }
  .kicker,.origin { font-size:.4375rem; }
@@ -160,7 +160,7 @@
 @media(prefers-reduced-motion:reduce) { .hero *,.hero *::before,.hero *::after { animation:none!important; transition:none!important; } .connections .wirePulse { display:none; } }
 
 @media(min-width:568px) and (max-width:1024px) and (max-height:380px) {
- .hero { height:calc(100svh - 60px); padding-top:60px; }
+ .hero { padding-top:60px; padding-bottom:calc(60px + env(safe-area-inset-bottom,0px)); }
  .titleLead { font-size:1.1rem; }
  .word { font-size:2.1rem; }
  .mainGrid { padding:2px 0; }
@@ -169,7 +169,7 @@
 
 /* Browser toolbars can leave compact portrait phones under 500px tall. */
 @media(max-width:567px) and (max-height:600px) {
- .hero { height:calc(100svh - 66px - env(safe-area-inset-bottom,0px)); min-height:0; padding-top:64px; padding-bottom:6px; }
+ .hero { min-height:0; padding-top:64px; padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)); }
  .topline { padding-bottom:6px; }
  .mainGrid { padding:4px 0; }
  .titleLead { font-size:clamp(1rem,3.7svh,1.25rem); margin-bottom:4px; }
