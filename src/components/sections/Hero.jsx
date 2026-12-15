@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Code2, Layers3, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Layers3, Palette } from "lucide-react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import styles from "./Hero.module.css";
 
@@ -70,22 +70,8 @@ function ProjectPreview({ projects }) {
 
   return (
     <div className={styles.showcase}>
-      <div className={styles.showcaseHeading}><span><span className={styles.statusDot} /> Ideas, made real.</span><span>Selected work / {String(items.length).padStart(2, "0")}</span></div>
+      <div className={styles.showcaseHeading}><span><span className={styles.statusDot} /> Selected work</span><span>Designed & built by CodeVerse</span></div>
       <div className={styles.workStage}>
-        <div className={styles.workDetails}>
-          <div className={styles.projectInfo} aria-live="polite" aria-atomic="true">
-            <p>{active.category || "Digital experience"}</p>
-            <h2>{active.title}</h2>
-            <Link href={`/portfolio/${active.slug}`} className={styles.projectLink}>Explore the project <ArrowUpRight size={16} aria-hidden="true" /></Link>
-          </div>
-          <div className={styles.projectPicker} role="group" aria-label="Choose a project preview">
-            {items.map((project, index) => (
-              <button key={project.slug} ref={(element) => { pickerRefs.current[index] = element; }} type="button" aria-pressed={active.slug === project.slug} onClick={() => setSelectedSlug(project.slug)} onKeyDown={(event) => handlePickerKey(event, index)}>
-                <span className={styles.pickerNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{project.title}</span><ArrowUpRight size={15} aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        </div>
         <div className={styles.projectCanvas}>
       <div className={styles.browser} ref={browserRef} onPointerMove={handlePointerMove} onPointerLeave={resetTilt} onPointerCancel={resetTilt} onBlur={resetTilt}>
         <div className={styles.browserBar} aria-hidden="true">
@@ -95,14 +81,25 @@ function ProjectPreview({ projects }) {
         <Link href={`/portfolio/${active.slug}`} className={styles.preview} aria-label={`View ${active.title} case study`}>
           {items.map((project, index) => (
             <span key={project.slug} className={styles.previewSlide} data-active={active.slug === project.slug} aria-hidden={active.slug !== project.slug}>
-              <OptimizedImage src={project.image} alt={`${project.title} website designed by CodeVerse`} fill priority={index === 0} fadeIn={false} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 58vw, 800px" className={styles.previewImage} />
+              <OptimizedImage src={project.image} alt={`${project.title} website designed by CodeVerse`} fill priority={index === 0} fadeIn={false} sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 960px) 640px, (max-width: 1280px) 48vw, 620px" className={styles.previewImage} />
             </span>
           ))}
           <span className={styles.previewHint}><ArrowUpRight size={24} aria-hidden="true" /></span>
         </Link>
       </div>
-          <div className={styles.canvasCaption}><span>Strategy / Design / Development</span><span>CodeVerse</span></div>
         </div>
+          <div className={styles.projectInfo} aria-live="polite" aria-atomic="true">
+            <p>{active.category || "Digital experience"}</p>
+            <h2>{active.title}</h2>
+            <Link href={`/portfolio/${active.slug}`} className={styles.projectLink} aria-label={`Explore project: ${active.title}`}><span>Explore project</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </div>
+          <div className={styles.projectPicker} role="group" aria-label="Choose a project preview">
+            {items.map((project, index) => (
+              <button key={project.slug} ref={(element) => { pickerRefs.current[index] = element; }} type="button" aria-pressed={active.slug === project.slug} onClick={() => setSelectedSlug(project.slug)} onKeyDown={(event) => handlePickerKey(event, index)}>
+                <span className={styles.pickerNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{project.title}</span><ArrowUpRight size={15} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
       </div>
     </div>
   );
@@ -114,17 +111,20 @@ export default function Hero({ projects = [] }) {
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.layout}>
         <div className={styles.topline}><p className={styles.kicker}><span aria-hidden="true" /> Your digital product partner</p><span className={styles.origin}>Kathmandu, Nepal / Built for everywhere</span></div>
+        <div className={styles.mainGrid}>
         <div className={styles.intro}>
           <div className={styles.copy}><h1 id="hero-title">Your ambition.<span>Our engineering<span className={styles.period}>.</span></span></h1></div>
           <div className={styles.brief}>
-          <p className={styles.description}>Websites, apps, and business software. Thoughtfully designed. Expertly engineered.</p>
+          <p className={styles.description}>We turn your next big idea into websites, apps, and software your business can build on.</p>
           <div className={styles.actions}>
             <Link href="/contact" className={styles.primary}>Start a project <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link href="/portfolio" className={styles.secondary}>View work <ArrowDown size={15} aria-hidden="true" /></Link>
+            <Link href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           </div>
+          <ul className={styles.capabilities} aria-label="Our approach"><li>Strategy</li><li>Design</li><li>Engineering</li></ul>
         </div>
         <ProjectPreview projects={projects} />
+        </div>
       </div>
       <div className={styles.serviceRail} aria-label={recentProjects.length ? "Recent project clients" : "Our expertise"}>
         <span>{recentProjects.length ? "Built with CodeVerse" : "Strategy to launch"}</span>
