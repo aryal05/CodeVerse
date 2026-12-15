@@ -1,9 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { advanceHeaderScroll, createHeaderScrollState } from "@/lib/header-scroll.mjs";
 import {
   BadgeDollarSign,
   Briefcase,
@@ -34,15 +35,45 @@ const isCurrentRoute = (pathname, href) =>
 
 export default function Navbar() {
   const pathname = usePathname();
+  const headerRef = useRef(null);
+  const [hidden, setHidden] = useState(false);
   const scrolled = useSyncExternalStore(
     subscribeToScroll,
     getScrollSnapshot,
     getServerScrollSnapshot,
   );
 
+  useEffect(() => {
+    let state = createHeaderScrollState(window.scrollY);
+    let frame = 0;
+    setHidden(false);
+
+    const update = () => {
+      frame = 0;
+      const next = advanceHeaderScroll(
+        state,
+        window.scrollY,
+        document.documentElement.scrollHeight - window.innerHeight,
+        headerRef.current?.contains(document.activeElement),
+      );
+      if (next.hidden !== state.hidden) setHidden(next.hidden);
+      state = next;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
   return (
     <>
-      <header className={scrolled ? "site-nav site-nav--scrolled" : "site-nav"}>
+      <header ref={headerRef} className={`site-nav${scrolled ? " site-nav--scrolled" : ""}${hidden ? " site-nav--hidden" : ""}`}>
         <div className="container-custom site-nav__inner">
           <Link href="/" className="brand-mark" aria-label="CodeVerse home">
             <span className="brand-logo-frame">

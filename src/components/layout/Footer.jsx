@@ -51,7 +51,7 @@ const contactItems = [
 
 export default function Footer() {
   return (
-    <footer className="premium-footer">
+    <footer id="site-footer" className="premium-footer">
       <div className="premium-footer__mesh" aria-hidden="true" />
       <div
         className="premium-footer__orb premium-footer__orb--blue"
