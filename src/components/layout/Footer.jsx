@@ -52,16 +52,6 @@ const contactItems = [
 export default function Footer() {
   return (
     <footer id="site-footer" className="premium-footer">
-      <div className="premium-footer__mesh" aria-hidden="true" />
-      <div
-        className="premium-footer__orb premium-footer__orb--blue"
-        aria-hidden="true"
-      />
-      <div
-        className="premium-footer__orb premium-footer__orb--violet"
-        aria-hidden="true"
-      />
-
       <div className="container-custom premium-footer__inner">
         <section className="premium-footer__cta" aria-labelledby="footer-cta-title">
           <div>
@@ -77,7 +67,7 @@ export default function Footer() {
             <Link
               href="/"
               className="premium-footer__logo"
-              aria-label="CodeVerse home"
+              aria-label="Codeverse Build home"
             >
               <span className="premium-footer__logo-frame">
                 <Image src="/logo_company.png" alt="" width={568} height={439} sizes="72px" />

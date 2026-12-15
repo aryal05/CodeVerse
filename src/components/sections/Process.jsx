@@ -139,7 +139,7 @@ export default function Process() {
                 style={{ '--step-top': `${118 + index * 13}px`, zIndex: index + 1 }}
                 onMouseEnter={() => setActiveIndex(index)}
               >
-                <button type="button" className="process-journey__step-button" onFocus={() => setActiveIndex(index)} onClick={() => setActiveIndex(index)} aria-label={`Show ${step.title} stage`}>
+                <button type="button" className="process-journey__step-button" onFocus={() => setActiveIndex(index)} onClick={() => setActiveIndex(index)} aria-pressed={index === activeIndex}>
                   <span className="process-journey__step-number">{step.number}</span>
                   <span className="process-journey__step-main"><span className="process-journey__step-phase">{step.phase}</span><strong>{step.title}</strong><span className="process-journey__step-description">{step.description}</span><span className="process-journey__step-outcome">Outcome <b>{step.outcome}</b></span></span>
                   <span className="process-journey__step-icon"><Icon aria-hidden="true" /></span>

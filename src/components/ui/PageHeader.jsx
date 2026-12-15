@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import AnimatedGrid from "@/components/ui/AnimatedGrid";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
 const PageHeader = ({ badge, title, titleHighlight, description }) => {
@@ -19,7 +18,6 @@ const PageHeader = ({ badge, title, titleHighlight, description }) => {
   }, [badge, title, titleHighlight, description]);
   return (
   <section ref={root} className="studio-page-header">
-    <AnimatedGrid />
     <div className="container-custom">
       {badge && <p className="studio-eyebrow">{badge}</p>}
       <h1>{title}{titleHighlight && <span>{titleHighlight}</span>}</h1>

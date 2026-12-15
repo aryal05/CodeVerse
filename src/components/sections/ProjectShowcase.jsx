@@ -40,7 +40,7 @@ export default function ProjectShowcase({ projects = [] }) {
                 <span className="project-phone__hardware" aria-hidden="true"><span>9:41</span><i /><span>•••</span></span>
                 <span className="project-phone__screen">
                   <span className="project-phone__brand">{project.title}<span aria-hidden="true">☰</span></span>
-                  <span className="project-phone__image"><OptimizedImage src={project.image} alt={`${project.title} project artwork`} fill sizes="300px" className="object-cover object-top" /></span>
+                  <span className="project-phone__image"><OptimizedImage src={project.image} alt={`${project.title} project artwork`} fill priority={itemIndex === 0} sizes="300px" className="object-cover object-top" /></span>
                   <span className="project-phone__copy"><small>{project.category || "Digital experience"}</small><strong>{project.title}</strong><span>{project.description}</span></span>
                   <span className="project-phone__signature">Designed & built by CodeVerse</span>
                 </span>
