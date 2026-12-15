@@ -117,10 +117,10 @@ export default function Hero({ projects = [] }) {
         <div className={styles.intro}>
           <div className={styles.copy}><h1 id="hero-title">Your ambition.<span>Our engineering<span className={styles.period}>.</span></span></h1></div>
           <div className={styles.brief}>
-          <p className={styles.description}>From a bold idea to the way your business works. We design and build websites, apps, and software that move you forward.</p>
+          <p className={styles.description}>Websites, apps, and business software. Thoughtfully designed. Expertly engineered.</p>
           <div className={styles.actions}>
-            <Link href="/contact" className={styles.primary}>Let’s build what’s next <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link href="/portfolio" className={styles.secondary}>Discover our work <ArrowDown size={15} aria-hidden="true" /></Link>
+            <Link href="/contact" className={styles.primary}>Start a project <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link href="/portfolio" className={styles.secondary}>View work <ArrowDown size={15} aria-hidden="true" /></Link>
           </div>
           </div>
         </div>
