@@ -118,7 +118,7 @@ const ContactPage = () => {
                       onClick={announceWhatsAppOpen}
                       whileHover={{ scale: 1.05, y: -2 }}
                       whileTap={{ scale: 0.95 }}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-green-600 text-white font-semibold rounded-xl hover:bg-green-700 transition-all shadow-lg shadow-green-600/25"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-green-700 text-white font-semibold rounded-xl hover:bg-green-700 transition-all shadow-lg shadow-green-600/25"
                     >
                       <MessageCircle className="w-5 h-5" />
                       WhatsApp
