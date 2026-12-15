@@ -81,10 +81,16 @@ const nextConfig = {
         source: "/opengraph-image",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
-      {
-        source: "/_next/static/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
+      // Development chunk URLs can stay the same across edits. Caching them
+      // as immutable lets old client components hydrate new server markup.
+      // Leave dev headers to Next.js; only fingerprinted production assets
+      // should receive the long-lived cache policy.
+      ...(process.env.NODE_ENV === "production"
+        ? [{
+            source: "/_next/static/:path*",
+            headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+          }]
+        : []),
     ];
   },
 };
