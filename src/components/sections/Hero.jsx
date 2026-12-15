@@ -2,231 +2,134 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Asterisk, ArrowUpRight, Check, Code2, ExternalLink, Layers3, Palette } from "lucide-react";
-import styles from "./Hero.module.css";
+import { ArrowDown, ArrowUpRight, Code2, Layers3, Palette } from "lucide-react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import styles from "./Hero.module.css";
 
-const capabilities = [
-  "Fashion e-commerce",
-  "Construction",
-  "Enterprise",
-  "Retail POS",
-  "Admin dashboards",
-  "Event platforms",
-  "Property management",
-  "SaaS dashboards",
-  "Web apps",
-  "E-commerce",
-  "Construction & services",
-  "Business websites",
-  "Restaurant POS",
-];
-
-const HERO_STACK_ORDER = [
-  "steel-form",
-  "axiom-build-co",
-  "clothing-retail",
-  "codeversebuild-digital-demo",
-  "aaz-events",
-  "gymflow",
-  "as-tyres",
-  "manaslu-furniture",
-  "tripster",
-];
-
-const HERO_STACK_ALIASES = {
-  stillform: "steel-form",
-  "steel-form": "steel-form",
-};
-
-function heroProjectKey(project) {
-  const value = String(project.slug || project.title || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-  return HERO_STACK_ALIASES[value] || value;
+function projectDomain(project) {
+  try { return new URL(project.link).hostname; } catch { return project.title; }
 }
 
-function HeroWorkStack({ projects = [] }) {
-  const items = projects
-    .filter((project) => project.image && project.slug)
-    .map((project) => ({ project, key: heroProjectKey(project) }))
-    .filter(({ key }) => HERO_STACK_ORDER.includes(key))
-    .sort((a, b) => HERO_STACK_ORDER.indexOf(a.key) - HERO_STACK_ORDER.indexOf(b.key))
-    .map(({ project }) => project);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const stackRef = useRef(null);
+function ProjectPreview({ projects }) {
+  // Follow the admin-managed order instead of maintaining a fixed project list.
+  const items = projects.filter((project) => project.image && project.slug).slice(0, 3);
+  const [selectedSlug, setSelectedSlug] = useState(null);
+  const active = items.find((project) => project.slug === selectedSlug) || items[0];
+  const browserRef = useRef(null);
+  const pickerRefs = useRef([]);
+  const frameRef = useRef(0);
 
-  useEffect(() => {
-    const stack = stackRef.current;
-    if (!stack || typeof IntersectionObserver === "undefined") return undefined;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "120px" });
-    observer.observe(stack);
-    return () => observer.disconnect();
-  }, []);
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
-  useEffect(() => {
-    if (items.length < 2 || paused || !inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % items.length);
-    }, 4200);
-    return () => window.clearInterval(timer);
-  }, [items.length, paused, inView]);
+  const resetTilt = () => {
+    cancelAnimationFrame(frameRef.current);
+    browserRef.current?.style.setProperty("--tilt-x", "0deg");
+    browserRef.current?.style.setProperty("--tilt-y", "0deg");
+  };
 
-  if (!items.length) {
+  const handlePointerMove = (event) => {
+    if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = requestAnimationFrame(() => {
+      browserRef.current?.style.setProperty("--tilt-x", `${(-y * 3).toFixed(2)}deg`);
+      browserRef.current?.style.setProperty("--tilt-y", `${(x * 3).toFixed(2)}deg`);
+    });
+  };
+
+  const handlePickerKey = (event, index) => {
+    let next;
+    if (event.key === "ArrowRight") next = (index + 1) % items.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + items.length) % items.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = items.length - 1;
+    else return;
+    event.preventDefault();
+    setSelectedSlug(items[next].slug);
+    pickerRefs.current[next]?.focus();
+  };
+
+  if (!active) {
     return (
-      <div className="studio-feature studio-feature--approach">
-        <div className="studio-feature__bar"><span>The CodeVerse approach</span><Code2 size={18} aria-hidden="true" /></div>
-        <h2>From a clear idea<br />to a considered product.</h2>
-        <ul>
-          {[{ Icon: Layers3, title: "Define", text: "A shared direction for your product." }, { Icon: Palette, title: "Design", text: "An experience shaped around your users." }, { Icon: Code2, title: "Develop", text: "Thoughtful engineering, ready for launch." }].map(({ Icon, title, text }) => (
-            <li key={title}><Icon aria-hidden="true" /><div><strong>{title}</strong><p>{text}</p></div></li>
-          ))}
-        </ul>
+      <div className={styles.approach}>
+        <span className={styles.kicker}>From idea to launch</span>
+        <h2>A clear process.<br />A considered product.</h2>
+        {[{ Icon: Layers3, title: "Define", text: "A shared direction for your product." },
+          { Icon: Palette, title: "Design", text: "An experience shaped around your users." },
+          { Icon: Code2, title: "Develop", text: "Thoughtful engineering, ready for launch." }].map(({ Icon, title, text }) => (
+          <div className={styles.approachStep} key={title}>
+            <Icon size={22} aria-hidden="true" />
+            <div><h3>{title}</h3><p>{text}</p></div>
+          </div>
+        ))}
       </div>
     );
   }
 
-  const active = items[activeIndex % items.length];
-  const positions = items.map((project, itemIndex) => {
-    let offset = (itemIndex - activeIndex + items.length) % items.length;
-    if (offset > items.length / 2) offset -= items.length;
-    return { project, itemIndex, offset };
-  });
-
-  const bringToFront = (itemIndex) => {
-    setActiveIndex(itemIndex);
-    setPaused(true);
-  };
-
   return (
-    <div
-      ref={stackRef}
-      className={`studio-feature ${styles.stack}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
-      }}
-      aria-label="Rotating project previews"
-    >
-      <div className={styles.stackLayout}>
-        <div className={styles.stackStage}>
-          {positions.map(({ project, itemIndex, offset }) => {
-          const distance = Math.abs(offset);
-          if (distance > 2) return null;
-          const isActive = offset === 0;
-          return (
-            <article
-              key={project.slug}
-              className={styles.stackCard}
-              data-active={isActive}
-              data-distance={distance}
-              data-offset={offset}
-              style={{ "--stack-offset": offset, "--stack-distance": distance, zIndex: 10 - distance }}
-              onMouseEnter={() => bringToFront(itemIndex)}
-              onFocus={() => bringToFront(itemIndex)}
-            >
-              <Link href={`/portfolio/${project.slug}`} className={styles.stackImageLink} aria-label={`View ${project.title} project`}>
-                <OptimizedImage src={project.image} alt={`${project.title} project preview`} fill priority={isActive} sizes="(max-width: 900px) 92vw, 48vw" className={styles.stackImage} />
-                <span className={styles.stackShade} aria-hidden="true" />
-                <span className={styles.stackIndex}>{String(itemIndex + 1).padStart(2, "0")}</span>
-              </Link>
-            </article>
-          );
-          })}
-        </div>
-        <aside className={styles.stackDetails} aria-live="polite">
-          <span className={styles.stackCategory}>{active.category || "Digital experience"}</span>
-          <h2>{active.title}</h2>
-          <p>{active.description || "A considered digital experience designed and built by CodeVerse."}</p>
-          <div className={styles.stackActions}>
-            <Link href={`/portfolio/${active.slug}`} className="studio-button studio-button--primary">View project <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            {active.link && <a href={active.link} target="_blank" rel="noopener noreferrer" className="studio-button studio-button--secondary">Live website <ExternalLink size={16} aria-hidden="true" /></a>}
+    <div className={styles.showcase}>
+      <div className={styles.showcaseHeading}><span><span className={styles.statusDot} /> Ideas, made real.</span><span>Selected work / {String(items.length).padStart(2, "0")}</span></div>
+      <div className={styles.workStage}>
+        <div className={styles.workDetails}>
+          <div className={styles.projectInfo} aria-live="polite" aria-atomic="true">
+            <p>{active.category || "Digital experience"}</p>
+            <h2>{active.title}</h2>
+            <Link href={`/portfolio/${active.slug}`} className={styles.projectLink}>Explore the project <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
-          <div className={styles.stackMeta}><span>Project {String(activeIndex + 1).padStart(2, "0")}</span><span>{String(items.length).padStart(2, "0")} total</span></div>
-        </aside>
+          <div className={styles.projectPicker} role="group" aria-label="Choose a project preview">
+            {items.map((project, index) => (
+              <button key={project.slug} ref={(element) => { pickerRefs.current[index] = element; }} type="button" aria-pressed={active.slug === project.slug} onClick={() => setSelectedSlug(project.slug)} onKeyDown={(event) => handlePickerKey(event, index)}>
+                <span className={styles.pickerNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{project.title}</span><ArrowUpRight size={15} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className={styles.projectCanvas}>
+      <div className={styles.browser} ref={browserRef} onPointerMove={handlePointerMove} onPointerLeave={resetTilt} onPointerCancel={resetTilt} onBlur={resetTilt}>
+        <div className={styles.browserBar} aria-hidden="true">
+          <span className={styles.browserDots}><i /><i /><i /></span>
+          <span>{projectDomain(active)}</span><span className={styles.browserMark}>CV</span>
+        </div>
+        <Link href={`/portfolio/${active.slug}`} className={styles.preview} aria-label={`View ${active.title} case study`}>
+          {items.map((project, index) => (
+            <span key={project.slug} className={styles.previewSlide} data-active={active.slug === project.slug} aria-hidden={active.slug !== project.slug}>
+              <OptimizedImage src={project.image} alt={`${project.title} website designed by CodeVerse`} fill priority={index === 0} fadeIn={false} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 58vw, 800px" className={styles.previewImage} />
+            </span>
+          ))}
+          <span className={styles.previewHint}><ArrowUpRight size={24} aria-hidden="true" /></span>
+        </Link>
+      </div>
+          <div className={styles.canvasCaption}><span>Strategy / Design / Development</span><span>CodeVerse</span></div>
+        </div>
       </div>
     </div>
   );
 }
 
 export default function Hero({ projects = [] }) {
-  const heroRef = useRef(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    let frame = 0;
-    const updateProgress = () => {
-      frame = 0;
-      const rect = hero.getBoundingClientRect();
-      const travel = window.innerHeight * 0.85;
-      const progress = Math.min(1, Math.max(0, -rect.top / travel));
-      hero.style.setProperty("--hero-scroll-progress", progress.toFixed(4));
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateProgress);
-    };
-
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
+  const recentProjects = projects.filter((project) => project.slug && project.client).slice(0, 3);
   return (
-    <section ref={heroRef} className="studio-hero" aria-labelledby="studio-hero-title">
-      <div className="studio-hero__grid-lights" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="container-custom studio-hero__layout">
-        <div className="studio-hero__opening">
-          <div className="studio-hero__topline">
-            <span><i aria-hidden="true" /> CodeVerse Build</span>
-            <span>Digital products / Kathmandu, Nepal</span>
+    <section className={styles.hero} aria-labelledby="hero-title">
+      <div className={styles.layout}>
+        <div className={styles.topline}><p className={styles.kicker}><span aria-hidden="true" /> Your digital product partner</p><span className={styles.origin}>Kathmandu, Nepal / Built for everywhere</span></div>
+        <div className={styles.intro}>
+          <div className={styles.copy}><h1 id="hero-title">Your ambition.<span>Our engineering<span className={styles.period}>.</span></span></h1></div>
+          <div className={styles.brief}>
+          <p className={styles.description}>From a bold idea to the way your business works. We design and build websites, apps, and software that move you forward.</p>
+          <div className={styles.actions}>
+            <Link href="/contact" className={styles.primary}>Let’s build what’s next <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link href="/portfolio" className={styles.secondary}>Discover our work <ArrowDown size={15} aria-hidden="true" /></Link>
           </div>
-          <div className="studio-hero__copy">
-            <p className="studio-eyebrow">Independent digital product studio</p>
-            <h1 id="studio-hero-title">We build the <span>digital edge</span> your business needs.</h1>
-            <p className="studio-hero__description">Strategy, design, and engineering for ambitious teams ready to turn a good idea into something people remember.</p>
-            <div className="studio-actions">
-              <Link href="/contact" className="studio-button studio-button--primary">Start a conversation <ArrowUpRight size={17} aria-hidden="true" /></Link>
-              <Link href="/portfolio" className="studio-button studio-button--secondary">See our work <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            </div>
-            <div className="studio-hero__proof">
-              <span><Check size={15} aria-hidden="true" /> Strategy to launch</span>
-              <span><Check size={15} aria-hidden="true" /> Built for growth</span>
-              <span><Check size={15} aria-hidden="true" /> Human-led delivery</span>
-            </div>
           </div>
         </div>
-        <HeroWorkStack projects={projects} />
+        <ProjectPreview projects={projects} />
       </div>
-      <div className={styles.marquee} aria-label="Our capabilities">
-        <div className={styles.track}>
-          {[0, 1].map(group => (
-            <ul key={group} className={styles.group} aria-hidden={group === 1}>
-              {capabilities.map((item) => (
-                <li key={`${group}-${item}`} className={styles.item}>
-                  <span className={styles.badge}><span className={styles.badgeDot} aria-hidden="true" />{item}</span>
-                  <Asterisk size={16} aria-hidden="true" />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
+      <div className={styles.serviceRail} aria-label={recentProjects.length ? "Recent project clients" : "Our expertise"}>
+        <span>{recentProjects.length ? "Built with CodeVerse" : "Strategy to launch"}</span>
+        <ul>{recentProjects.length ? recentProjects.map((project) => <li key={project.slug}><Link href={`/portfolio/${project.slug}`}>{project.client}</Link></li>) : <><li>Websites</li><li>Web applications</li><li>Business systems</li></>}</ul>
+        <Link href={recentProjects.length ? "/portfolio" : "/services"}>{recentProjects.length ? "View all work" : "Explore our expertise"}</Link>
       </div>
     </section>
   );

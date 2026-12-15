@@ -35,6 +35,7 @@ export default function OptimizedImage({
   onLoad,
   onClick,
   loading = 'lazy',
+  fadeIn = true,
 }) {
   const [error, setError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -64,11 +65,11 @@ export default function OptimizedImage({
 
   const imgStyle = {
     ...style,
-    opacity: isLoading ? 0 : 1,
+    opacity: fadeIn && isLoading ? 0 : 1,
     // Keep the fade inline only while the image is loading. Once loaded, remove
     // the inline transition so component CSS (for example card zoom easing)
     // can control transforms without being overridden.
-    transition: isLoading ? 'opacity 300ms' : style?.transition,
+    transition: fadeIn && isLoading ? 'opacity 300ms' : style?.transition,
   };
 
   const imageProps = {
