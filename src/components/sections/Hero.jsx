@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, Layers3, Palette, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Layers3, Palette } from "lucide-react";
 import styles from "./Hero.module.css";
 
 const capabilities = [
@@ -14,28 +14,62 @@ const capabilities = [
 export default function Hero({ projects = [] }) {
   const clients = projects.filter((project) => project.slug && project.client).slice(0, 3);
   const [activeLayer, setActiveLayer] = useState(2);
-  const [motionPaused, setMotionPaused] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [wires, setWires] = useState([]);
+  const gridRef = useRef(null);
+  const wordRef = useRef(null);
   const sceneRef = useRef(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .05 });
-    if (sceneRef.current) observer.observe(sceneRef.current);
-    return () => observer.disconnect();
-  }, []);
+    const grid = gridRef.current;
+    let frame = 0;
+    let until = 0;
+    let disposed = false;
+    const measure = () => {
+      const bounds = grid.getBoundingClientRect();
+      const word = wordRef.current.getBoundingClientRect();
+      const scene = sceneRef.current.getBoundingClientRect();
+      const end = { x: word.right - bounds.left + 8, y: word.top - bounds.top + word.height * .72 };
+      const ports = [...grid.querySelectorAll('[data-layer-port]')];
+      setWires(ports.map((port, index) => {
+        const point = port.getBoundingClientRect();
+        const x = point.left + point.width / 2 - bounds.left;
+        const y = point.top + point.height / 2 - bounds.top;
+        const bus = Math.max(end.x + 12, Math.min(x - 12, scene.left - bounds.left + (index - 1) * (bounds.width < 600 ? 4 : 9)));
+        const radius = Math.min(14, Math.abs(y - end.y) / 2, Math.max(2, (x - bus) / 2));
+        const direction = y > end.y ? 1 : -1;
+        return { x, y, end, path: 'M '+x+' '+y+' H '+(bus+radius)+' Q '+bus+' '+y+' '+bus+' '+(y-direction*radius)+' V '+(end.y+direction*radius)+' Q '+bus+' '+end.y+' '+(bus-radius)+' '+end.y+' H '+end.x };
+      }));
+      if (performance.now() < until) frame = requestAnimationFrame(measure);
+    };
+    const refresh = () => {
+      cancelAnimationFrame(frame);
+      until = performance.now() + 600;
+      frame = requestAnimationFrame(measure);
+    };
+    const observer = new ResizeObserver(refresh);
+    observer.observe(grid);
+    observer.observe(wordRef.current);
+    refresh();
+    document.fonts.ready.then(() => { if (!disposed) refresh(); });
+    return () => { disposed = true; observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [activeLayer]);
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-title" data-paused={motionPaused}>
+    <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.layout}>
         <div className={styles.topline}>
           <p className={styles.kicker}><span aria-hidden="true" /> Your digital product partner</p>
           <span className={styles.origin}>Kathmandu, Nepal / Built for everywhere</span>
         </div>
-        <div className={styles.mainGrid}>
+        <div ref={gridRef} className={styles.mainGrid}>
+          <svg className={styles.connections} aria-hidden="true">
+            {wires.map((wire, index) => <g key={index} data-active={activeLayer === index}><path className={styles.wireBase} d={wire.path} /><path key={`${index}-${activeLayer}`} className={styles.wirePulse} d={wire.path} pathLength="100" /><circle cx={wire.x} cy={wire.y} r="2.5" /></g>)}
+            {wires[0] && <circle className={styles.connectionEnd} cx={wires[0].end.x} cy={wires[0].end.y} r="3" />}
+          </svg>
           <div className={styles.intro}>
             <h1 id="hero-title" className={styles.title} aria-label="Built to evolve.">
               <span className={styles.titleLead} aria-hidden="true">Built to</span>
-              <span className={styles.word} aria-hidden="true"><span>ev</span><span className={styles.wordSwitch}><i /></span><span>lve<span className={styles.wordPeriod}>.</span></span></span>
+              <span ref={wordRef} className={styles.word} aria-hidden="true"><span>ev</span><span className={styles.wordSwitch}><i /></span><span>lve<span className={styles.wordPeriod}>.</span></span></span>
             </h1>
             <p className={styles.description}>We turn your next big idea into websites, apps, and software your business can build on.</p>
             <div className={styles.actions}>
@@ -44,7 +78,7 @@ export default function Hero({ projects = [] }) {
             </div>
             <ul className={styles.capabilities} aria-label="Our approach">{capabilities.map(({ label }) => <li key={label}>{label}</li>)}</ul>
           </div>
-          <div ref={sceneRef} className={styles.orbitScene} data-visible={inView} data-layer={activeLayer}>
+          <div ref={sceneRef} className={styles.orbitScene} data-layer={activeLayer}>
             <div className={styles.orbitArtwork} aria-hidden="true">
               <div className={styles.orbitTrack} /><div className={styles.orbitFineLine} />
               {capabilities.map(({ label, angle }, index) => (
@@ -53,26 +87,16 @@ export default function Hero({ projects = [] }) {
                 </div>
               ))}
             </div>
-            <svg className={styles.connections} viewBox="0 0 560 560" preserveAspectRatio="none" aria-hidden="true">
-              <defs><linearGradient id="hero-wire-fade"><stop stopColor="currentColor" stopOpacity="0" /><stop offset=".3" stopColor="currentColor" /></linearGradient></defs>
-              {[
-                'M 0 110 H 150 Q 174 110 174 134 V 180 Q 174 196 198 196 H 330',
-                'M 0 280 H 330',
-                'M 0 450 H 140 Q 164 450 164 426 V 380 Q 164 364 188 364 H 330',
-              ].map((path, index) => <g key={path} data-active={activeLayer === index}><path className={styles.wireBase} d={path} /><path className={styles.wirePulse} d={path} /><circle cx="330" cy={[196, 280, 364][index]} r="4" /></g>)}
-            </svg>
             <div className={styles.layerStack} role="group" aria-label="Explore how we build">
               {capabilities.map(({ Icon, label }, index) => <button key={label} type="button" className={styles.layerCard} style={{ '--layer-index': index }} data-active={activeLayer === index} aria-pressed={activeLayer === index} aria-controls="hero-layer-detail" onPointerEnter={event => { if (event.pointerType === 'mouse') setActiveLayer(index); }} onFocus={() => setActiveLayer(index)} onClick={() => setActiveLayer(index)}>
                 <span className={styles.layerNumber}>0{index + 1}</span>
                 <Icon className={styles.layerIcon} strokeWidth={1.4} aria-hidden="true" />
                 <span className={styles.layerLabel}>{label}</span>
-                <span className={styles.layerPort} aria-hidden="true" />
+                <span className={styles.layerPort} data-layer-port aria-hidden="true" />
               </button>)}
             </div>
             <div id="hero-layer-detail" className={styles.layerDetail} aria-live="polite"><span>0{activeLayer + 1} / {capabilities[activeLayer].label}</span><p>{['Your next big idea', 'Websites, apps, and software', 'From idea to launch'][activeLayer]}</p></div>
-            <button type="button" className={styles.motionToggle} aria-label={motionPaused ? "Play hero animation" : "Pause hero animation"} aria-pressed={motionPaused} onClick={() => setMotionPaused((paused) => !paused)}>
-              {motionPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-            </button>
+
           </div>
         </div>
       </div>
