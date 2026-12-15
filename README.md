@@ -151,3 +151,21 @@ MIT License - Rajat Aryal / CodeVerse
 ---
 
 **Built with ❤️ in Nepal**
+
+
+## Contact brief and email delivery
+
+The contact page has three steps, a review screen, and an optional seven-day draft saved on the visitor's device. Submitted briefs are stored in Supabase and appear in Admin > Messages with name, email, phone, company, service, budget, and project details. Reading, updating, and deleting messages require the admin bearer token; submitting a brief is public.
+
+To activate automatic email:
+
+1. Verify a sending domain in [Resend](https://resend.com/docs/dashboard/domains/introduction).
+2. In Vercel > Project > Settings > Environment Variables, add `RESEND_API_KEY` and `CONTACT_EMAIL_FROM` (for example, `CodeVerse Build <enquiries@your-verified-domain.com>`). Keep both server-only. Add them to .env.local for local delivery testing if needed.
+3. Redeploy after setting the variables. The recipient is fixed to codeversebuild@gmail.com, with the visitor's email as Reply-To.
+4. Submit a clearly marked test enquiry and verify delivery in Resend and your inbox. Provider acceptance is reported separately from database saving; it is not proof of inbox delivery.
+
+If email is unavailable, the enquiry is still saved and the visitor sees an accurate status with retry, a prepared email, and WhatsApp options. WhatsApp opens a complete brief addressed to the existing company number; the visitor taps Send in WhatsApp. Nothing is automatically sent to WhatsApp.
+
+Retries reuse a UUID reference and a [Resend idempotency key](https://resend.com/docs/dashboard/emails/idempotency-keys), preventing duplicate database records and duplicate provider sends within the provider's 24-hour window. Older saved enquiries are not automatically emailed again. Limit: five new enquiries per email address per ten minutes. Draft storage can be disabled or cleared on the contact form.
+
+Run contact logic checks with `node --test tests/contact.test.mjs`. Browser flow checks should use mocked email responses until a verified sender is configured.

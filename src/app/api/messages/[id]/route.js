@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   compact,
+  verifyAuth,
   getDb,
   handleApiError,
   mapMessage,
@@ -9,7 +10,8 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export async function GET(_request, context) {
+export async function GET(request, context) {
+  if (verifyAuth(request).error) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   try {
     const { id } = await context.params;
     const db = getDb();
@@ -30,11 +32,13 @@ export async function GET(_request, context) {
 }
 
 export async function PATCH(request, context) {
+  if (verifyAuth(request).error) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   try {
     const { id } = await context.params;
     const db = getDb();
     const body = await request.json();
 
+    if ([body.read, body.archived].some(value => value !== undefined && typeof value !== "boolean")) return NextResponse.json({ error: "Invalid message status." }, { status: 400 });
     const payload = compact({
       read: body.read,
       archived: body.archived,
@@ -56,7 +60,8 @@ export async function PATCH(request, context) {
   }
 }
 
-export async function DELETE(_request, context) {
+export async function DELETE(request, context) {
+  if (verifyAuth(request).error) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   try {
     const { id } = await context.params;
     const db = getDb();

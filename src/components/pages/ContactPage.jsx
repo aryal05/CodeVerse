@@ -1,73 +1,12 @@
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Mail, Phone, MapPin, Send, Clock, CheckCircle,
-  MessageCircle, UserRound,
-  Building2, Layers3, WalletCards, MessageSquareText
-} from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
 import PageHeader from '@/components/ui/PageHeader';
+import ContactBriefForm from '@/components/ui/ContactBriefForm';
 import { announceWhatsAppOpen, WHATSAPP_URL } from '@/lib/contact';
 
 const ContactPage = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    service: '',
-    budget: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    try {
-      const response = await fetch('/api/messages', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: `${formData.service || 'General Inquiry'} - ${formData.company || 'Contact Form'}`,
-          message: `Phone: ${formData.phone || 'Not provided'}\nCompany: ${formData.company || 'Not provided'}\nService: ${formData.service || 'Not specified'}\nBudget: ${formData.budget || 'Not specified'}\n\nMessage:\n${formData.message}`,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to send message');
-      }
-      
-      setIsSubmitted(true);
-      // Reset form
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        service: '',
-        budget: '',
-        message: ''
-      });
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      alert('Failed to send message. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   const contactInfo = [
     {
       icon: Mail,
@@ -147,7 +86,7 @@ const ContactPage = () => {
                       <div className="w-12 h-12 bg-primary-50 rounded-xl flex items-center justify-center group-hover:bg-primary-100 transition-colors">
                         <info.icon className="w-5 h-5 text-primary-600" />
                       </div>
-                      <div>
+                      <div className="contact-info-value">
                         <div className="text-sm text-gray-500">{info.title}</div>
                         <div className="text-gray-900 font-medium group-hover:text-primary-600 transition-colors">
                           {info.value}
@@ -195,202 +134,9 @@ const ContactPage = () => {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-3"
+              className="lg:col-span-3 order-first lg:order-last"
             >
-              <div className="contact-form-card bg-white rounded-2xl border border-gray-100 p-8 lg:p-10">
-                {!isSubmitted && (
-                  <div className="contact-form-card__header">
-                    <span>Project brief / 01</span>
-                    <h2>Tell us what you&apos;re building.</h2>
-                    <p>A few useful details help us prepare the right questions before our first conversation.</p>
-                  </div>
-                )}
-                {isSubmitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12"
-                  >
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <CheckCircle className="w-8 h-8 text-green-600" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                      Message Sent!
-                    </h3>
-                    <p className="text-gray-600">
-                      Thank you for reaching out. We&apos;ll get back to you within 24 hours.
-                    </p>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="contact-field">
-                        <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 mb-2">
-                          Full Name *
-                        </label>
-                        <div className="contact-input-shell">
-                          <span className="contact-input-glow" aria-hidden="true" />
-                          <span className="contact-input-icon" aria-hidden="true"><UserRound /></span>
-                          <input
-                            id="contact-name"
-                            type="text"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                            className="contact-input-control"
-                            placeholder="CodeVerse Build"
-                          />
-                        </div>
-                      </div>
-                      <div className="contact-field">
-                        <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 mb-2">
-                          Email Address *
-                        </label>
-                        <div className="contact-input-shell">
-                          <span className="contact-input-glow" aria-hidden="true" />
-                          <span className="contact-input-icon" aria-hidden="true"><Mail /></span>
-                          <input
-                            id="contact-email"
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                            className="contact-input-control"
-                            placeholder="codeversebuild@gmail.com"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="contact-field">
-                        <label htmlFor="contact-phone" className="block text-sm font-medium text-gray-700 mb-2">
-                          Phone Number
-                        </label>
-                        <div className="contact-input-shell">
-                          <span className="contact-input-glow" aria-hidden="true" />
-                          <span className="contact-input-icon" aria-hidden="true"><Phone /></span>
-                          <input
-                            id="contact-phone"
-                            type="tel"
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            className="contact-input-control"
-                            placeholder="+977 982-855-6757"
-                          />
-                        </div>
-                      </div>
-                      <div className="contact-field">
-                        <label htmlFor="contact-company" className="block text-sm font-medium text-gray-700 mb-2">
-                          Company
-                        </label>
-                        <div className="contact-input-shell">
-                          <span className="contact-input-glow" aria-hidden="true" />
-                          <span className="contact-input-icon" aria-hidden="true"><Building2 /></span>
-                          <input
-                            id="contact-company"
-                            type="text"
-                            name="company"
-                            value={formData.company}
-                            onChange={handleChange}
-                            className="contact-input-control"
-                            placeholder="CodeVerse Build"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="contact-field">
-                        <label htmlFor="contact-service" className="block text-sm font-medium text-gray-700 mb-2">
-                          Service Interested In
-                        </label>
-                        <div className="contact-input-shell">
-                          <span className="contact-input-glow" aria-hidden="true" />
-                          <span className="contact-input-icon" aria-hidden="true"><Layers3 /></span>
-                          <select
-                            id="contact-service"
-                            name="service"
-                            value={formData.service}
-                            onChange={handleChange}
-                            className="contact-input-control contact-input-select"
-                          >
-                            <option value="">Select a service</option>
-                            <option value="web">Web Development</option>
-                            <option value="design">UI/UX Design</option>
-                            <option value="ecommerce">E-Commerce</option>
-                            <option value="other">Other</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div className="contact-field">
-                        <label htmlFor="contact-budget" className="block text-sm font-medium text-gray-700 mb-2">
-                          Budget Range
-                        </label>
-                        <div className="contact-input-shell">
-                          <span className="contact-input-glow" aria-hidden="true" />
-                          <span className="contact-input-icon" aria-hidden="true"><WalletCards /></span>
-                          <select
-                            id="contact-budget"
-                            name="budget"
-                            value={formData.budget}
-                            onChange={handleChange}
-                            className="contact-input-control contact-input-select"
-                          >
-                            <option value="">Select budget</option>
-                            <option value="base-50k">Base Package - NPR 50K</option>
-                            <option value="advanced-75k-95k">Advanced - NPR 75K to 95K</option>
-                            <option value="custom-95k-150k">Custom - NPR 95K to 150K</option>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="contact-field">
-                      <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-2">
-                        Project Details *
-                      </label>
-                      <div className="contact-input-shell contact-input-shell--textarea">
-                        <span className="contact-input-glow" aria-hidden="true" />
-                        <span className="contact-input-icon" aria-hidden="true"><MessageSquareText /></span>
-                        <textarea
-                          id="contact-message"
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          required
-                          rows={5}
-                          className="contact-input-control"
-                          placeholder="Tell CodeVerse Build about your project..."
-                        />
-                      </div>
-                    </div>
-
-                    <motion.button
-                      type="submit"
-                      disabled={isSubmitting}
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.99 }}
-                      className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition-all shadow-lg shadow-primary-600/25 disabled:opacity-70 disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Send Message
-                          <Send className="w-5 h-5" />
-                        </>
-                      )}
-                    </motion.button>
-                  </form>
-                )}
-              </div>
+              <ContactBriefForm />
             </motion.div>
           </div>
         </div>

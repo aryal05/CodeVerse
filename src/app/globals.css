@@ -424,24 +424,6 @@ h6 {
 .home-project-card__live svg { width:13px; height:13px; }
 .home-project-card__live:hover { color:rgb(var(--home-project-accent)); transform:translateY(-2px); }
 
-/* Contact controls adapted from the supplied Uiverse 3D input treatment. */
-.contact-form-card { position:relative; overflow:visible; box-shadow:0 30px 80px rgba(15,23,42,.08); }
-.contact-field { perspective:700px; }
-.contact-input-shell { position:relative; isolation:isolate; display:flex; width:100%; min-height:52px; align-items:center; gap:8px; border:1px solid rgba(148,163,184,.22); border-radius:17px; padding:6px 8px; background:rgba(255,255,255,.72); box-shadow:inset 0 1px rgba(255,255,255,.78),0 8px 18px rgba(30,41,59,.06); transform:rotateX(5deg) rotateY(-2deg); transform-style:preserve-3d; transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .35s,background .3s; }
-.contact-input-shell:hover { transform:rotateX(2deg) rotateY(-1deg) translateY(-2px); border-color:rgba(99,102,241,.3); }
-.contact-input-shell:focus-within { transform:rotateX(0) rotateY(0) translateY(-2px); border-color:rgba(99,102,241,.58); background:rgba(255,255,255,.94); box-shadow:0 0 0 4px rgba(99,102,241,.1),0 14px 28px rgba(30,41,59,.1); }
-.contact-input-glow { position:absolute; z-index:-1; inset:12% 3% -8%; border-radius:18px; opacity:.42; filter:blur(22px); background-color:#999cff; background-image:radial-gradient(at 85% 51%,hsla(60,60%,61%,1) 0,transparent 50%),radial-gradient(at 74% 68%,hsla(235,69%,77%,1) 0,transparent 50%),radial-gradient(at 64% 79%,hsla(284,72%,73%,1) 0,transparent 50%),radial-gradient(at 75% 16%,hsla(283,60%,72%,1) 0,transparent 50%),radial-gradient(at 90% 65%,hsla(153,70%,64%,1) 0,transparent 50%),radial-gradient(at 72% 91%,hsla(213,75%,75%,1) 0,transparent 50%); pointer-events:none; transition:opacity .3s,filter .3s; }
-.contact-input-shell:focus-within .contact-input-glow { opacity:.7; filter:blur(25px); }
-.contact-input-icon { display:grid; width:38px; height:38px; flex:0 0 38px; place-items:center; border-radius:12px; background:rgba(255,255,255,.55); color:#6366f1; box-shadow:inset 0 1px rgba(255,255,255,.8); transform:translateZ(18px); transition:transform .4s,background .3s,color .3s; }
-.contact-input-icon svg { width:17px; height:17px; }
-.contact-input-shell:hover .contact-input-icon,.contact-input-shell:focus-within .contact-input-icon { background:rgba(99,102,241,.12); color:#4f46e5; transform:translateZ(24px) scale(1.04); }
-.contact-input-control { width:100%; min-width:0; border:0; outline:0; border-radius:12px; padding:10px 11px; background:rgba(248,250,252,.72); color:#111827; font-size:.9rem; line-height:1.35; box-shadow:none; }
-.contact-input-control::placeholder { color:#94a3b8; }
-.contact-input-select { cursor:pointer; padding-right:30px; }
-.contact-input-shell--textarea { align-items:flex-start; }
-.contact-input-shell--textarea .contact-input-icon { margin-top:3px; }
-.contact-input-shell--textarea textarea { min-height:132px; resize:vertical; }
-
 /* Pricing table — restrained side cards with one shader-backed focal tier. */
 .pricing-showcase { position:relative; isolation:isolate; overflow:hidden; padding:clamp(5.5rem,9vw,8rem) 0; background:#faf9f7; color:#0a0a0a; }
 .pricing-showcase:before { content:""; position:absolute; z-index:-1; width:34rem; height:34rem; top:-18rem; right:-14rem; border-radius:50%; background:rgba(124,58,237,.075); filter:blur(44px); pointer-events:none; }
@@ -1496,23 +1478,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .contact-info-item>div:last-child>div:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.78rem; }
 .contact-quick-actions a { min-height:47px; border-radius:14px; font-size:.76rem; box-shadow:none; }
 .contact-socials button { border:1px solid rgba(74,84,108,.12); border-radius:50%!important; background:rgba(255,255,255,.55)!important; }
-.contact-form-card {
-    overflow:hidden;
-    border-color:rgba(72,83,108,.14)!important;
-    border-radius:30px!important;
-    padding:clamp(1.5rem,4vw,3.3rem)!important;
-    background:rgba(255,255,255,.82)!important;
-    box-shadow:inset 0 1px rgba(255,255,255,.96),0 35px 90px rgba(38,44,60,.1)!important;
-    backdrop-filter:blur(18px);
-}
-.contact-form-card__header { display:grid; grid-template-columns:1fr; margin-bottom:clamp(2rem,4vw,3rem); padding-bottom:2rem; border-bottom:1px solid rgba(73,83,106,.12); }
-.contact-form-card__header>span { color:#5d68da; font:700 .65rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.14em; text-transform:uppercase; }
-.contact-form-card__header h2 { max-width:650px; margin-top:.9rem; color:#151925; font-size:clamp(2.5rem,5vw,5.2rem); font-weight:650; line-height:.9; letter-spacing:-.067em; }
-.contact-form-card__header p { max-width:610px; margin-top:1.15rem; color:#737b8c; line-height:1.65; }
-.contact-form-card form { gap:0; }
-.contact-form-card form>div.grid { gap:1.15rem; }
-.contact-form-card label { color:#596174; font-size:.7rem; font-weight:720; letter-spacing:.025em; }
-.contact-form-card form>button { min-height:55px; border-radius:16px; background:linear-gradient(110deg,#4f5ddb,#7257dd); box-shadow:0 18px 38px rgba(79,70,229,.22); }
 @media (max-width:1023px) {
     .pricing-faq__layout { grid-template-columns:1fr; gap:3.5rem; }
     .pricing-faq__intro,.contact-info-panel { position:relative; top:auto; }
@@ -1523,9 +1488,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
     .pricing-faq__intro h2 { font-size:clamp(3rem,15vw,4.5rem); }
     .pricing-faq__item summary { grid-template-columns:32px minmax(0,1fr) 38px; min-height:92px; gap:.65rem; font-size:1rem; }
     .pricing-faq__answer { grid-template-columns:32px minmax(0,1fr) 38px; gap:.65rem; }
-    .contact-info-panel,.contact-form-card { border-radius:23px!important; padding:1.25rem!important; }
+    .contact-info-panel { border-radius:23px!important; padding:1.25rem!important; }
     .contact-quick-actions { flex-direction:column; }
-    .contact-form-card__header h2 { font-size:clamp(2.6rem,13vw,4rem); }
 }
 /* Focused studio presentation: calm surfaces, readable type, real project evidence. */
 .studio-eyebrow { margin-bottom:24px; color:#d1a46b; font-size:.76rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
@@ -1735,11 +1699,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .pricing-reference-card:hover { border-color: rgba(37,99,235,.24); }
 .pricing-feature-list svg { color: var(--codeverse-blue); }
 .pricing-card-cta:focus-visible { outline-color: var(--codeverse-blue); }
-.contact-input-shell:hover,
-.contact-input-shell:focus-within { border-color: rgba(37,99,235,.48); }
-.contact-input-icon { color: var(--codeverse-blue); }
-.contact-input-shell:hover .contact-input-icon,
-.contact-input-shell:focus-within .contact-input-icon { color: var(--codeverse-blue); background: rgba(37,99,235,.1); }
 .about-direction-card i { color: var(--codeverse-blue); background: rgba(37,99,235,.1); }
 
 .pricing-plan-exclusions>p { margin-top:24px; font-size:.875rem; font-weight:600; }
@@ -1990,7 +1949,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .portfolio-case-study__content h2 { font-size:clamp(1.8rem,3.3vw,3rem); line-height:1.15; }
 .portfolio-case-study__description { font-size:1rem; line-height:1.75; }
 .contact-info-item>div:last-child { min-width:0; overflow-wrap:anywhere; }
-.contact-input-control { font-size:1rem; }
 @media(max-width:767px) {
   .project-showcase { padding:52px 0; }
   .project-showcase__heading { align-items:start; flex-direction:column; }
@@ -2003,7 +1961,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .about-values__grid { grid-template-columns:1fr; }
   .detail-hero { padding:120px 0 44px; }
   .detail-hero__copy h1,.detail-page--service .detail-hero__copy h1 { font-size:clamp(2.3rem,10vw,3.5rem); }
-  .contact-form-card { padding:24px 18px; }
   .page-closing-cta__content { grid-template-columns:1fr; }
   .portfolio-case-study__content h2 { margin-top:20px; }
 }

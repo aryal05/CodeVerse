@@ -13,6 +13,10 @@ export default function WhatsAppFloat() {
   const [showConfirmation, setShowConfirmation] = useState(false);
   const timer = useRef(null);
   const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => { setMounted(true); }, []);
+  const allowMotion = mounted && !reduceMotion;
 
   useEffect(() => {
     const showNotice = () => {
@@ -51,11 +55,11 @@ export default function WhatsAppFloat() {
         onClick={announceWhatsAppOpen}
         className="whatsapp-float group"
         aria-label="Message CodeVerse Build on WhatsApp at 9828556757"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.8, y: 18 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={reduceMotion ? { duration: 0 } : { delay: 1, type: "spring", stiffness: 260, damping: 20 }}
-        whileHover={reduceMotion ? undefined : { y: -4, scale: 1.04 }}
-        whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+        whileHover={allowMotion ? { y: -4, scale: 1.04 } : undefined}
+        whileTap={allowMotion ? { scale: 0.96 } : undefined}
       >
         <span className="whatsapp-float__pulse" aria-hidden="true" />
         <span className="whatsapp-float__label">

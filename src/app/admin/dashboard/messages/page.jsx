@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Trash2, Eye, X, Clock, User, Phone, MessageSquare, CheckCircle, Circle } from 'lucide-react';
+import { serviceLabel, budgetLabel } from '@/lib/contact-brief.mjs';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
 
@@ -25,7 +26,8 @@ export default function MessagesPage() {
 
   const fetchMessages = async () => {
     try {
-      const res = await fetch('/api/messages');
+      const res = await fetch('/api/messages', { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
+      if (!res.ok) throw new Error("Please sign in again to load messages.");
       const data = await res.json();
       setMessages(Array.isArray(data) ? data : []);
     } catch (err) {
@@ -38,7 +40,8 @@ export default function MessagesPage() {
 
   const handleDelete = async (id) => {
     try {
-      await fetch(`/api/messages/${id}`, { method: 'DELETE' });
+      const response = await fetch(`/api/messages/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
+      if (!response.ok) throw new Error('Could not delete message.');
       setMessages(messages.filter(m => m.id !== id));
       setSelectedMessage(null);
     } catch (err) {
@@ -48,11 +51,12 @@ export default function MessagesPage() {
 
   const markAsRead = async (id) => {
     try {
-      await fetch(`/api/messages/${id}`, {
+      const response = await fetch(`/api/messages/${id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
         body: JSON.stringify({ read: true })
       });
+      if (!response.ok) throw new Error('Could not update message.');
       setMessages(messages.map(m => m.id === id ? { ...m, read: true } : m));
     } catch (err) {
       console.error('Failed to mark as read:', err);
@@ -246,6 +250,9 @@ export default function MessagesPage() {
                   </div>
                 </div>
                 
+                <dl className="grid sm:grid-cols-2 gap-4 mb-6 text-sm">
+                  {[['Company', selectedMessage.company || 'Not provided'], ['Service', serviceLabel(selectedMessage.service)], ['Budget', budgetLabel(selectedMessage.budget)]].map(([label, value]) => <div key={label}><dt className="text-gray-500">{label}</dt><dd className="text-gray-300 break-words">{value}</dd></div>)}
+                </dl>
                 {selectedMessage.subject && (
                   <div className="mb-4">
                     <h3 className="text-sm font-medium text-gray-500 mb-1">Subject</h3>

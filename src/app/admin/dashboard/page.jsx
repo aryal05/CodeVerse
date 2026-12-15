@@ -52,7 +52,7 @@ export default function AdminDashboard() {
             fetch("/api/services?all=true")
               .then((r) => r.json())
               .catch(() => []),
-            fetch("/api/messages")
+            fetch("/api/messages", { headers: { Authorization: `Bearer ${token}` } })
               .then((r) => r.json())
               .catch(() => []),
             fetch("/api/blog")
