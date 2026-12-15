@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Platinum Holidays",
+    "slug": "platinum-holidays",
+    "description": "A destination-led travel website for Platinum Holidays, bringing international escapes, tailor-made itineraries, and personal trip enquiries into one immersive experience.",
+    "full_description": "Platinum Holidays is a Kathmandu-based travel company helping travellers plan international holidays. CodeVerse built a destination-led website that introduces the brand through large-scale photography, an animated destination showcase, and clear paths to explore holidays and start a conversation.\n\nVisitors can discover destinations including Vietnam, Canada, the Maldives, Sri Lanka, and Bora Bora, browse holiday ideas by destination and travel style, and explore services such as international flights, tailor-made holidays, group departures, and hotel stays.\n\nFeatured trips, traveller updates, frequently asked questions, and office information support the journey from inspiration to enquiry. The responsive experience brings the travel company's personal approach to desktop and mobile screens, with prominent contact options throughout.",
+    "category": "Web App",
+    "client": "Platinum Holidays Pvt. Ltd.",
+    "technologies": [
+      "Next.js",
+      "React"
+    ],
+    "link": "https://platinumholidays.codeversebuild.com/",
+    "featured": true,
+    "status": "completed",
+    "order": -9,
+    "meta_title": "Platinum Holidays Website | CodeVerse Build",
+    "meta_description": "Explore CodeVerse Build's Platinum Holidays website: immersive destinations, curated international holidays, and a clear path to personal travel enquiries.",
+    "image": "https://res.cloudinary.com/dwoxgicpv/image/upload/v1797342974/codeverse/projects/platinum-holidays-portfolio-6624c5c9ad75.png"
+  },
+  {
+    "title": "Fitnation Gym",
+    "slug": "fitnation-gym",
+    "description": "A bold fitness website for Kathmandu's Fitnation Gym, combining training schedules, facilities, and membership plans with a clear path to joining the community.",
+    "full_description": "Fitnation Gym is a strength and conditioning community in Kathmandu. CodeVerse built a bold, responsive website that reflects the gym's training culture through expressive typography, full-width photography, and an energetic visual identity.\n\nThe experience introduces the gym's philosophy, presents strength, conditioning, and combat sessions in a weekly schedule, and showcases the training floor and facilities. Community videos add a view of the people and effort behind the brand.\n\nMembership comparisons help prospective members explore their options, while location details, directions, and prominent contact links make the next step clear. The website brings the gym's story, training information, and membership enquiries together across desktop and mobile.",
+    "category": "Web App",
+    "client": "Fitnation Gym",
+    "technologies": [
+      "Next.js",
+      "React"
+    ],
+    "link": "https://fitnation.codeversebuild.com/",
+    "featured": true,
+    "status": "completed",
+    "order": -8,
+    "meta_title": "Fitnation Gym Website | CodeVerse Build",
+    "meta_description": "Discover CodeVerse Build's Fitnation Gym website: bold fitness design, weekly training schedules, facilities, membership plans, and easy contact options.",
+    "image": "https://res.cloudinary.com/dwoxgicpv/image/upload/v1797342743/codeverse/projects/fitnation-gym-portfolio.png"
+  }
+]

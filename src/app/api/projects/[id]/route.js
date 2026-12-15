@@ -50,7 +50,7 @@ export async function GET(_request, context) {
 
     return NextResponse.json(mapProject(data), {
       headers: {
-        "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=86400",
+        "Cache-Control": "no-store",
       },
     });
   } catch (error) {

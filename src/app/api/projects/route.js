@@ -52,7 +52,7 @@ export async function GET(request) {
 
     return NextResponse.json((data || []).map(mapProject), {
       headers: {
-        "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=86400",
+        "Cache-Control": "no-store",
       },
     });
   } catch (error) {
