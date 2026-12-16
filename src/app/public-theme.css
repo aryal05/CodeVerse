@@ -45,8 +45,12 @@
 .public-site-main .home-about-principle p { font-size:.875rem; }
 .public-site-main .process-step__outcome { flex-wrap:wrap; gap:8px; }
 .public-site-main .process-step__outcome strong { white-space:normal; font-size:.8rem; }
-.public-site-main .pricing-reference-card--featured { background:#202024; box-shadow:0 16px 35px #00000012; }
-.public-site-main .pricing-reference-card--featured :is(.pricing-feature-list svg,.pricing-card-title-row span) { color:#dddde5; }
+.public-site-main .pricing-reference-card--featured { background:#0b2a74; border-color:#60a5fa55; box-shadow:0 24px 60px #2563eb30; }
+.public-site-main .pricing-reference-card--featured:hover { border-color:#60a5fa99; box-shadow:0 30px 72px #2563eb40; }
+.public-site-main .pricing-reference-card--featured .pricing-card-title-row h3 { color:#fff; }
+.public-site-main .pricing-reference-card--featured :is(.pricing-feature-list svg,.pricing-card-title-row span) { color:#bfdbfe; }
+.public-site-main .pricing-reference-card--featured .pricing-card-cta { color:#1744ac; }
+.public-site-main .pricing-reference-card--featured .pricing-card-cta:hover { background:#eff6ff; }
 .public-site-main .pricing-card-title-row span { color:var(--studio-muted); }
 .public-site-main .contact-info-item { gap:10px; }
 .public-site-main .contact-info-item>div:first-child { flex:0 0 36px; width:36px; height:36px; }
@@ -57,7 +61,6 @@
 .public-site-main .service-modern-card__tech span { background:var(--studio-surface); border-color:var(--studio-line); color:var(--studio-muted); }
 .public-site-main .portfolio-case-study__content::before { display:none; }
 @media(max-width:767px) { .public-site-main .process-step { min-height:0; } .public-site-main .process-step__outcome { margin-top:24px; } }
-.public-site-main .pricing-shader-slot { filter:grayscale(1); }
 
 /* Transform-only travel avoids shifting content or fighting the page scroll. */
 .site-nav {

@@ -2,22 +2,77 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, Layers3, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Globe2, Layers3, LayoutDashboard, Palette, Pause, Play, ShoppingBag, Store } from "lucide-react";
 import styles from "./Hero.module.css";
 
-const capabilities = [
-  { Icon: Layers3, label: "Strategy", angle: -30 },
-  { Icon: Palette, label: "Design", angle: 0 },
-  { Icon: Code2, label: "Engineering", angle: 30 },
+const projectTypes = [
+  { Icon: Globe2, label: "Website", word: "evolve", prefix: "ev", suffix: "lve", detail: "A home for your next big idea", preview: "website" },
+  { Icon: Store, label: "POS", word: "grow", prefix: "gr", suffix: "w", detail: "Every sale. Everything in sync.", preview: "pos" },
+  { Icon: LayoutDashboard, label: "Management", word: "organize", prefix: "", suffix: "rganize", detail: "Your business, working together", preview: "management" },
 ];
 
+const approach = [
+  { Icon: Layers3, label: "Strategy", angle: 32 },
+  { Icon: Palette, label: "Design", angle: 0 },
+  { Icon: Code2, label: "Engineering", angle: -32 },
+];
+
+function ProjectPreview({ type }) {
+  return (
+    <span className={styles.projectPreview} data-preview={type} aria-hidden="true">
+      <span className={styles.previewBar}><i /><i /><i /><span /></span>
+      {type === "website" ? (
+        <span className={styles.websitePreview}><span><b /><i /><i /><em /></span><span className={styles.websiteArt}><Globe2 strokeWidth={1} /></span></span>
+      ) : type === "pos" ? (
+        <span className={styles.posPreview}><span className={styles.products}>{[0, 1, 2, 3].map(item => <span key={item}><ShoppingBag /><i /></span>)}</span><span className={styles.receipt}><i /><i /><i /><b /><em /></span></span>
+      ) : (
+        <span className={styles.managementPreview}><span className={styles.previewSidebar}><i /><i /><i /></span><span className={styles.dashboard}><span><i /><i /><i /></span><span className={styles.chart}>{[36, 58, 44, 72, 60, 90].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</span></span></span>
+      )}
+    </span>
+  );
+}
+
 export default function Hero({ projects = [] }) {
-  const clients = projects.filter((project) => project.slug && project.client).slice(0, 3);
-  const [activeLayer, setActiveLayer] = useState(2);
+  const clients = [...new Set(projects.filter(project => project.slug && project.client?.trim()).map(project => project.client.trim()))].slice(0, 8);
+  const marqueeItems = clients.length ? clients : ['Websites', 'Web applications', 'POS systems', 'Business management', 'Digital experiences'];
+  const [marqueePaused, setMarqueePaused] = useState(false);
+  const [activeLayer, setActiveLayer] = useState(0);
   const [wires, setWires] = useState([]);
+  const [wordSizes, setWordSizes] = useState([]);
   const gridRef = useRef(null);
   const wordRef = useRef(null);
   const sceneRef = useRef(null);
+  const wordMeasureRef = useRef(null);
+  const activeProject = projectTypes[activeLayer];
+  const nextProject = () => setActiveLayer(current => (current + 1) % projectTypes.length);
+  const selectProject = index => setActiveLayer(index);
+
+  // Give each selected card and its matching word a full three seconds.
+  // Manual selection restarts the countdown without stopping the loop.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setActiveLayer(current => (current + 1) % projectTypes.length);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [activeLayer]);
+
+  // Measure the actual typeface so the same switch lands exactly in each "o" slot.
+  useEffect(() => {
+    let disposed = false;
+    const measure = () => {
+      if (disposed) return;
+      const sizes = [...wordMeasureRef.current.children].map(row => ({
+        width: row.getBoundingClientRect().width,
+        prefix: row.firstElementChild.getBoundingClientRect().width,
+      }));
+      setWordSizes(previous => previous.length === sizes.length && previous.every((size, index) => size.width === sizes[index].width && size.prefix === sizes[index].prefix) ? previous : sizes);
+    };
+    const observer = new ResizeObserver(measure);
+    [...wordMeasureRef.current.children].forEach(row => observer.observe(row));
+    measure();
+    document.fonts.ready.then(measure);
+    return () => { disposed = true; observer.disconnect(); };
+  }, []);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -43,7 +98,7 @@ export default function Hero({ projects = [] }) {
     };
     const refresh = () => {
       cancelAnimationFrame(frame);
-      until = performance.now() + 600;
+      until = performance.now() + 750;
       frame = requestAnimationFrame(measure);
     };
     const observer = new ResizeObserver(refresh);
@@ -67,43 +122,75 @@ export default function Hero({ projects = [] }) {
             {wires[0] && <circle className={styles.connectionEnd} cx={wires[0].end.x} cy={wires[0].end.y} r="3" />}
           </svg>
           <div className={styles.intro}>
-            <h1 id="hero-title" className={styles.title} aria-label="Built to evolve.">
+            <h1 id="hero-title" className={styles.title} aria-label={`Built to ${activeProject.word}.`}>
               <span className={styles.titleLead} aria-hidden="true">Built to</span>
-              <span ref={wordRef} className={styles.word} aria-hidden="true"><span>ev</span><span className={styles.wordSwitch}><i /></span><span>lve<span className={styles.wordPeriod}>.</span></span></span>
+              <button
+                ref={wordRef}
+                type="button"
+                className={styles.word}
+                style={{ '--switch-step': activeLayer, '--prefix-width': wordSizes[activeLayer] ? `${wordSizes[activeLayer].prefix}px` : undefined, width: wordSizes[activeLayer]?.width }}
+                aria-label={`Built to ${activeProject.word}. Showing ${activeProject.label}. Click for ${projectTypes[(activeLayer + 1) % projectTypes.length].label}.`}
+                aria-controls="hero-layer-detail"
+                onClick={nextProject}
+                onKeyDown={event => {
+                  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                  event.preventDefault();
+                  setActiveLayer(current => event.key === 'Home' ? 0 : event.key === 'End' ? projectTypes.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : projectTypes.length - 1)) % projectTypes.length);
+                }}
+              >
+                <span className={styles.wordPrefix} aria-hidden="true"><span key={activeProject.word} className={styles.wordLetters}>{activeProject.prefix}</span></span>
+                <span className={styles.wordSwitch} aria-hidden="true"><i /></span>
+                <span className={styles.wordSuffix} aria-hidden="true"><span key={activeProject.word} className={styles.wordLetters}>{activeProject.suffix}<span className={styles.wordPeriod}>.</span></span></span>
+              </button>
+              <span ref={wordMeasureRef} className={styles.wordMeasurements} aria-hidden="true">
+                {projectTypes.map(project => <span key={project.word} className={styles.wordMeasure}><span>{project.prefix}</span><span className={styles.wordSwitch} /><span className={styles.wordSuffix}>{project.suffix}<span className={styles.wordPeriod}>.</span></span></span>)}
+              </span>
             </h1>
             <p className={styles.description}>We turn your next big idea into websites, apps, and software your business can build on.</p>
             <div className={styles.actions}>
               <Link href="/contact" className={styles.primary}>Start a project <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <ul className={styles.capabilities} aria-label="Our approach">{capabilities.map(({ label }) => <li key={label}>{label}</li>)}</ul>
+            <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>
           </div>
           <div ref={sceneRef} className={styles.orbitScene} data-layer={activeLayer}>
             <div className={styles.orbitArtwork} aria-hidden="true">
-              <div className={styles.orbitTrack} /><div className={styles.orbitFineLine} />
-              {capabilities.map(({ label, angle }, index) => (
-                <div key={label} className={styles.orbitItem} style={{ "--start-angle": `${angle}deg`, "--counter-angle": `${-angle}deg`, "--orbit-delay": `${index * -6}s` }}>
-                  <span className={styles.orbitSignal} />
+              <div className={styles.orbitTrack} aria-hidden="true" /><div className={styles.orbitFineLine} aria-hidden="true" />
+              {approach.map(({ Icon, label, angle }, index) => (
+                <div key={label} className={styles.orbitItem} style={{ "--start-angle": `${angle}deg`, "--counter-angle": `${-angle}deg`, "--orbit-delay": `${-3 - index * 6}s` }}>
+                  <span className={styles.orbitIcon} title={label}><Icon strokeWidth={1.5} /></span>
                 </div>
               ))}
             </div>
-            <div className={styles.layerStack} role="group" aria-label="Explore how we build">
-              {capabilities.map(({ Icon, label }, index) => <button key={label} type="button" className={styles.layerCard} style={{ '--layer-index': index }} data-active={activeLayer === index} aria-pressed={activeLayer === index} aria-controls="hero-layer-detail" onPointerEnter={event => { if (event.pointerType === 'mouse') setActiveLayer(index); }} onFocus={() => setActiveLayer(index)} onClick={() => setActiveLayer(index)}>
+            <div className={styles.layerStack} role="group" aria-label="Explore project previews">
+              {projectTypes.map(({ Icon, label, preview }, index) => <button key={label} type="button" className={styles.layerCard} style={{ '--stack-position': (index - activeLayer + projectTypes.length) % projectTypes.length }} data-active={activeLayer === index} aria-label={`Show ${label} preview`} aria-pressed={activeLayer === index} aria-controls="hero-layer-detail" onFocus={() => selectProject(index)} onClick={() => selectProject(index)}>
                 <span className={styles.layerNumber}>0{index + 1}</span>
                 <Icon className={styles.layerIcon} strokeWidth={1.4} aria-hidden="true" />
                 <span className={styles.layerLabel}>{label}</span>
+                <ProjectPreview type={preview} />
                 <span className={styles.layerPort} data-layer-port aria-hidden="true" />
               </button>)}
             </div>
-            <div id="hero-layer-detail" className={styles.layerDetail} aria-live="polite"><span>0{activeLayer + 1} / {capabilities[activeLayer].label}</span><p>{['Your next big idea', 'Websites, apps, and software', 'From idea to launch'][activeLayer]}</p></div>
+            <div id="hero-layer-detail" className={styles.layerDetail} aria-live="off"><span>0{activeLayer + 1} / {projectTypes[activeLayer].label}</span><p>{projectTypes[activeLayer].detail}</p></div>
 
           </div>
         </div>
       </div>
-      <div className={styles.serviceRail} aria-label={clients.length ? "Recent project clients" : "Our expertise"}>
-        <span>{clients.length ? "Built with CodeVerse" : "Strategy to launch"}</span>
-        <ul>{clients.length ? clients.map((project) => <li key={project.slug}><Link href={`/portfolio/${project.slug}`}>{project.client}</Link></li>) : <><li>Websites</li><li>Web applications</li><li>Business systems</li></>}</ul>
-        <Link href={clients.length ? "/portfolio" : "/services"}>{clients.length ? "View all work" : "Explore our expertise"}</Link>
+      <div className={styles.serviceRail} role="region" aria-label={clients.length ? "Built with CodeVerse: project clients" : "CodeVerse expertise"}>
+        <div className={styles.railHeading}>
+          <span>{clients.length ? "Built with CodeVerse" : "From idea to impact"}</span>
+          <button type="button" className={styles.marqueeToggle} onClick={() => setMarqueePaused(paused => !paused)} aria-label={marqueePaused ? 'Resume client marquee' : 'Pause client marquee'} aria-pressed={marqueePaused} aria-controls="hero-client-marquee">
+            {marqueePaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+          </button>
+        </div>
+        <div id="hero-client-marquee" className={styles.marqueeViewport} data-paused={marqueePaused}>
+          <div className={styles.marqueeTrack} style={{ '--marquee-duration': `${Math.max(24, marqueeItems.join('').length * .28)}s` }}>
+            {[0, 1].map(copy => <ul key={copy} className={styles.marqueeGroup} aria-hidden={copy === 1 ? true : undefined}>
+              {marqueeItems.map(name => <li key={name}><span className={styles.marqueeSpark} aria-hidden="true">✦</span><span>{name}</span></li>)}
+            </ul>)}
+          </div>
+        </div>
+        <Link className={styles.railLink} href={clients.length ? "/portfolio" : "/services"}>{clients.length ? "View all work" : "Explore services"}<ArrowUpRight size={14} aria-hidden="true" /></Link>
       </div>
     </section>
   );
