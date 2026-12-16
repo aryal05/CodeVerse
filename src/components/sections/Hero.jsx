@@ -58,17 +58,20 @@ export default function Hero({ projects = [] }) {
 
   // Measure the actual typeface so the same switch lands exactly in each "o" slot.
   useEffect(() => {
+    const container = wordMeasureRef.current;
+    if (!container) return;
     let disposed = false;
     const measure = () => {
-      if (disposed) return;
-      const sizes = [...wordMeasureRef.current.children].map(row => ({
+      // Font loading and resize callbacks can arrive after React detaches refs.
+      if (disposed || !container.isConnected) return;
+      const sizes = [...container.children].map(row => ({
         width: row.getBoundingClientRect().width,
-        prefix: row.firstElementChild.getBoundingClientRect().width,
+        prefix: row.firstElementChild?.getBoundingClientRect().width ?? 0,
       }));
       setWordSizes(previous => previous.length === sizes.length && previous.every((size, index) => size.width === sizes[index].width && size.prefix === sizes[index].prefix) ? previous : sizes);
     };
     const observer = new ResizeObserver(measure);
-    [...wordMeasureRef.current.children].forEach(row => observer.observe(row));
+    [...container.children].forEach(row => observer.observe(row));
     measure();
     document.fonts.ready.then(measure);
     return () => { disposed = true; observer.disconnect(); };
@@ -76,13 +79,17 @@ export default function Hero({ projects = [] }) {
 
   useEffect(() => {
     const grid = gridRef.current;
+    const wordElement = wordRef.current;
+    const sceneElement = sceneRef.current;
+    if (!grid || !wordElement || !sceneElement) return;
     let frame = 0;
     let until = 0;
     let disposed = false;
     const measure = () => {
+      if (disposed || !grid.isConnected || !wordElement.isConnected || !sceneElement.isConnected) return;
       const bounds = grid.getBoundingClientRect();
-      const word = wordRef.current.getBoundingClientRect();
-      const scene = sceneRef.current.getBoundingClientRect();
+      const word = wordElement.getBoundingClientRect();
+      const scene = sceneElement.getBoundingClientRect();
       const end = { x: word.right - bounds.left + 8, y: word.top - bounds.top + word.height * .72 };
       const ports = [...grid.querySelectorAll('[data-layer-port]')];
       setWires(ports.map((port, index) => {
@@ -97,13 +104,14 @@ export default function Hero({ projects = [] }) {
       if (performance.now() < until) frame = requestAnimationFrame(measure);
     };
     const refresh = () => {
+      if (disposed || !grid.isConnected || !wordElement.isConnected || !sceneElement.isConnected) return;
       cancelAnimationFrame(frame);
       until = performance.now() + 750;
       frame = requestAnimationFrame(measure);
     };
     const observer = new ResizeObserver(refresh);
     observer.observe(grid);
-    observer.observe(wordRef.current);
+    observer.observe(wordElement);
     refresh();
     document.fonts.ready.then(() => { if (!disposed) refresh(); });
     return () => { disposed = true; observer.disconnect(); cancelAnimationFrame(frame); };
