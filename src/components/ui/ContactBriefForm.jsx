@@ -27,7 +27,7 @@ export default function ContactBriefForm() {
       const draft = restoreDraft(localStorage.getItem(DRAFT_KEY));
       if (draft) {
         setData(draft.data); setStep(draft.step); setSubmissionId(draft.submissionId); setReceipt(draft.receipt);
-        setStorageStatus('Your saved brief has been restored.');
+        setStorageStatus(draft.budgetUpdated ? 'Your saved brief has been restored. Our packages have changed; please choose a current budget.' : 'Your saved brief has been restored.');
       } else localStorage.removeItem(DRAFT_KEY);
     } catch { setStorageStatus('Draft saving is unavailable in this browser.'); }
     setLoaded(true);

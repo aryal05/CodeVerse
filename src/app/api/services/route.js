@@ -6,6 +6,7 @@ import {
   servicePayload,
 } from "@/lib/api-helpers";
 import { invalidatePublicContent, PUBLIC_CACHE_TAGS } from "@/lib/cache-invalidation";
+import { getServices } from "@/lib/public-data";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +25,20 @@ const SERVICE_LIST_COLUMNS = `
 
 export async function GET(request) {
   try {
-    const db = getDb();
     const { searchParams } = new URL(request.url);
+
+    if (searchParams.get("all") !== "true") {
+      let services = await getServices();
+      if (searchParams.get("featured") === "true") services = services.filter(service => service.featured);
+      const limit = Number(searchParams.get("limit"));
+      if (Number.isInteger(limit) && limit > 0) services = services.slice(0, limit);
+      return NextResponse.json(services, {
+        headers: { "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" },
+      });
+    }
+
+    // Admin lists only persisted records so every listed entry remains editable.
+    const db = getDb();
 
     let query = db
       .from("services")
@@ -33,7 +46,6 @@ export async function GET(request) {
       .order("order", { ascending: true, nullsFirst: false })
       .order("created_at", { ascending: false });
 
-    if (searchParams.get("all") !== "true") query = query.eq("active", true);
     if (searchParams.get("featured") === "true")
       query = query.eq("featured", true);
     if (searchParams.get("limit"))

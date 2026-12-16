@@ -67,7 +67,7 @@ const ServicesPage = ({ initialServices = null }) => {
         badge="Our Services"
         title="From your first idea"
         titleHighlight="to a working product."
-        description="From concept to launch, we provide end-to-end digital solutions tailored to your business goals. Explore what each service includes and find the right starting point."
+        description="Websites, POS systems, business management software, e-commerce, and UI/UX design. Explore the services that help you reach customers, manage sales, and run your business."
       />
 
       <section className="services-catalog">

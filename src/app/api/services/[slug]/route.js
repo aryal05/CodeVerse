@@ -8,6 +8,7 @@ import {
   servicePayload,
 } from "@/lib/api-helpers";
 import { invalidatePublicContent, PUBLIC_CACHE_TAGS } from "@/lib/cache-invalidation";
+import { additionalService } from "@/lib/service-catalog.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,10 @@ export async function GET(_request, context) {
     ).maybeSingle();
 
     if (error) throw error;
-    if (!data) return notFound("Service");
+    if (!data) {
+      const service = additionalService(slug);
+      return service ? NextResponse.json(service) : notFound("Service");
+    }
 
     return NextResponse.json(mapService(data), {
       headers: {

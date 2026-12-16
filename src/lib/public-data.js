@@ -7,6 +7,7 @@ import {
   safeImageUrl,
 } from "@/lib/api-helpers";
 import { PUBLIC_CACHE_TAGS } from "@/lib/cache-tags";
+import { additionalService, withAdditionalServices } from "@/lib/service-catalog.mjs";
 
 const PROJECT_DETAIL_COLUMNS = `
   id,title,slug,description,full_description,category,image,gallery,
@@ -98,24 +99,23 @@ async function loadHomepageData() {
 
 async function loadServices() {
   const db = getOptionalDb();
-  if (!db) return [];
+  if (!db) return withAdditionalServices();
   const { data, error } = await db.from("services")
     .select('id,title,slug,short_description,description,icon,image,technologies,features,featured,active,"order",created_at')
-    .eq("active", true)
     .order("order", { ascending: true });
   if (error) throw error;
-  return (data || []).map((row) => ({
+  return withAdditionalServices((data || []).map((row) => ({
     ...mapService(row),
     image: safeImageUrl(row.image),
-  }));
+  })));
 }
 
 async function loadService(slug) {
   const db = getOptionalDb();
-  if (!db) return null;
+  if (!db) return additionalService(slug);
   const { data, error } = await db.from("services").select("*").eq("slug", slug).maybeSingle();
   if (error) throw error;
-  return data ? { ...mapService(data), image: safeImageUrl(data.image) } : null;
+  return data ? (data.active === false ? null : { ...mapService(data), image: safeImageUrl(data.image) }) : additionalService(slug);
 }
 
 async function loadProjects() {
@@ -188,12 +188,12 @@ async function loadPricingPlans() {
 // five-minute RSC cache to expire.
 export const getHomepageData = loadHomepageData;
 
-export const getServices = unstable_cache(loadServices, ["services-list-v2"], {
+export const getServices = unstable_cache(loadServices, ["services-list-v3"], {
   revalidate: 600,
   tags: [PUBLIC_CACHE_TAGS.services],
 });
 
-export const getService = unstable_cache(loadService, ["service-detail-v2"], {
+export const getService = unstable_cache(loadService, ["service-detail-v3"], {
   revalidate: 600,
   tags: [PUBLIC_CACHE_TAGS.services],
 });

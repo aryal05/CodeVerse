@@ -18,6 +18,8 @@ const footerLinks = {
   ],
   services: [
     { label: "Web development", href: "/services/web-development" },
+    { label: "POS systems", href: "/services/pos-systems" },
+    { label: "Business management", href: "/services/business-management" },
     { label: "E-commerce", href: "/services/ecommerce" },
     { label: "UI/UX design", href: "/services/ui-ux-design" },
   ],

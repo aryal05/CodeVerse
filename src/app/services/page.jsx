@@ -6,7 +6,7 @@ export const revalidate = 600;
 export const metadata = {
   title: "IT Services in Nepal",
   description:
-    "Explore web development, mobile app development, UI/UX design, and digital product services from our Kathmandu-based IT team.",
+    "Explore web development, POS systems, business management software, e-commerce, and UI/UX design from our Kathmandu-based IT team.",
   alternates: { canonical: "/services" },
 };
 
