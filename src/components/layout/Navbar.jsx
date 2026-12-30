@@ -138,7 +138,7 @@ export default function Navbar() {
         {mobileLinks.map(({ href, label, icon: Icon }) => {
           const active = isCurrentRoute(pathname, href);
           return (
-            <Link key={href} href={href} className={href === "/quote" ? "mobile-quote-link" : active ? "active" : ""} aria-current={active ? "page" : undefined}>
+            <Link key={href} prefetch={false} href={href} className={href === "/quote" ? "mobile-quote-link" : active ? "active" : ""} aria-current={active ? "page" : undefined}>
               <span className="mobile-bottom-nav__icon"><Icon aria-hidden="true" /></span>
               <span>{label}</span>
             </Link>

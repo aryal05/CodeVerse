@@ -9,10 +9,9 @@ import Testimonials from "@/components/sections/Testimonials";
 import CTA from "@/components/sections/CTA";
 import { getHomepageData } from "@/lib/public-data";
 
-// Homepage content is managed from the admin database and must not be served
-// from a stale prerendered snapshot after a project is created or edited.
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Admin mutations invalidate "/" immediately. Refresh direct database edits
+// in the background without blocking every visitor on three database queries.
+export const revalidate = 60;
 
 export default async function Home() {
   let data = { projects: [], services: [], testimonials: [] };

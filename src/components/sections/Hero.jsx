@@ -43,7 +43,13 @@ export default function Hero({ projects = [] }) {
   const marqueeItems = clients.length ? clients : ['Websites', 'Web applications', 'POS systems', 'Business management', 'Digital experiences'];
   const [marqueePaused, setMarqueePaused] = useState(false);
   const [activeLayer, setActiveLayer] = useState(0);
-  const [wires, setWires] = useState([]);
+  const connections = useRef(null);
+  const [inView, setInView] = useState(true);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(gridRef.current);
+    return () => observer.disconnect();
+  }, []);
   const [wordSizes, setWordSizes] = useState([]);
   const gridRef = useRef(null);
   const wordRef = useRef(null);
@@ -56,12 +62,12 @@ export default function Hero({ projects = [] }) {
   // Give each selected card and its matching word a full three seconds.
   // Manual selection restarts the countdown without stopping the loop.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setTimeout(() => {
       setActiveLayer(current => (current + 1) % projectTypes.length);
     }, 3000);
     return () => clearTimeout(timer);
-  }, [activeLayer]);
+  }, [activeLayer, inView]);
 
   // Measure the actual typeface so the same switch lands exactly in each "o" slot.
   useEffect(() => {
@@ -88,8 +94,11 @@ export default function Hero({ projects = [] }) {
     const grid = gridRef.current;
     const wordElement = wordRef.current;
     const sceneElement = sceneRef.current;
-    if (!grid || !wordElement || !sceneElement) return;
+    if (!inView || !grid || !wordElement || !sceneElement) return;
     let frame = 0;
+    const svg = connections.current;
+    const ports = [...grid.querySelectorAll('[data-layer-port]')];
+    const lines = [...svg.querySelectorAll("g")];
     let until = 0;
     let disposed = false;
     const measure = () => {
@@ -98,16 +107,26 @@ export default function Hero({ projects = [] }) {
       const word = wordElement.getBoundingClientRect();
       const scene = sceneElement.getBoundingClientRect();
       const end = { x: word.right - bounds.left + 8, y: word.top - bounds.top + word.height * .72 };
-      const ports = [...grid.querySelectorAll('[data-layer-port]')];
-      setWires(ports.map((port, index) => {
+      const wires = ports.map((port, index) => {
         const point = port.getBoundingClientRect();
         const x = point.left + point.width / 2 - bounds.left;
         const y = point.top + point.height / 2 - bounds.top;
         const bus = Math.max(end.x + 12, Math.min(x - 12, scene.left - bounds.left + (index - 1) * (bounds.width < 600 ? 4 : 9)));
         const radius = Math.min(14, Math.abs(y - end.y) / 2, Math.max(2, (x - bus) / 2));
         const direction = y > end.y ? 1 : -1;
-        return { x, y, end, path: 'M '+x+' '+y+' H '+(bus+radius)+' Q '+bus+' '+y+' '+bus+' '+(y-direction*radius)+' V '+(end.y+direction*radius)+' Q '+bus+' '+end.y+' '+(bus-radius)+' '+end.y+' H '+end.x };
-      }));
+        return { x, y, path: 'M '+x+' '+y+' H '+(bus+radius)+' Q '+bus+' '+y+' '+bus+' '+(y-direction*radius)+' V '+(end.y+direction*radius)+' Q '+bus+' '+end.y+' '+(bus-radius)+' '+end.y+' H '+end.x };
+      });
+      // Update only the SVG during transitions. Avoid rendering the entire hero per frame.
+      wires.forEach(({x, y, path}, index) => {
+        const [base, pulse, dot] = lines[index].children;
+        if (base.getAttribute("d") === path) return;
+        base.setAttribute("d", path);
+        pulse.setAttribute("d", path);
+        dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y);
+      });
+      svg.lastElementChild.setAttribute("cx", end.x);
+      svg.lastElementChild.setAttribute("cy", end.y);
       if (performance.now() < until) frame = requestAnimationFrame(measure);
     };
     const refresh = () => {
@@ -122,19 +141,25 @@ export default function Hero({ projects = [] }) {
     refresh();
     document.fonts.ready.then(() => { if (!disposed) refresh(); });
     return () => { disposed = true; observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [activeLayer]);
+  }, [activeLayer, inView]);
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section className={styles.hero} data-paused={!inView} aria-labelledby="hero-title">
       <div className={styles.layout}>
         <div className={styles.topline}>
           <p className={styles.kicker}><span aria-hidden="true" /> Your digital product partner</p>
           <span className={styles.origin}>Kathmandu, Nepal / Built for everywhere</span>
         </div>
         <div ref={gridRef} className={styles.mainGrid}>
-          <svg className={styles.connections} aria-hidden="true">
-            {wires.map((wire, index) => <g key={index} data-active={activeLayer === index}><path className={styles.wireBase} d={wire.path} /><path key={`${index}-${activeLayer}`} className={styles.wirePulse} d={wire.path} pathLength="100" /><circle cx={wire.x} cy={wire.y} r="2.5" /></g>)}
-            {wires[0] && <circle className={styles.connectionEnd} cx={wires[0].end.x} cy={wires[0].end.y} r="3" />}
+          <svg ref={connections} className={styles.connections} aria-hidden="true">
+            {projectTypes.map((project, index) => (
+              <g key={project.label} data-active={activeLayer === index}>
+                <path className={styles.wireBase} />
+                <path className={styles.wirePulse} pathLength="100" />
+                <circle r="2.5" />
+              </g>
+            ))}
+            <circle className={styles.connectionEnd} r="3" />
           </svg>
           <div className={styles.intro}>
             <h1 id="hero-title" className={styles.title} aria-label={`Built to ${activeProject.word}.`}>
@@ -164,7 +189,7 @@ export default function Hero({ projects = [] }) {
             <p className={styles.description}>Websites, online stores and software built for your business. <strong>From {money(BASE_PRICE)}.</strong> Get an instant estimate without signing up.</p>
             <div className={styles.actions}>
               <Link href="/quote" className={styles.primary}>Get my quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <Link href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link prefetch={false} href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>
           </div>

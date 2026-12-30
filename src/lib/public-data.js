@@ -176,9 +176,7 @@ async function loadPricingPlans() {
   return (data || []).map(normalizePricingPlan);
 }
 
-// Homepage project content is managed from the admin panel. Read it directly
-// so a newly created or edited project is visible without waiting for a stale
-// five-minute RSC cache to expire.
+// The page handles revalidation, including admin-triggered invalidation.
 export const getHomepageData = loadHomepageData;
 
 export const getServices = unstable_cache(loadServices, ["services-list-v3"], {

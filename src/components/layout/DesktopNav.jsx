@@ -62,7 +62,7 @@ export default function DesktopNav({ links, pathname }) {
         const expanded = open === href;
         return <div key={href} className={styles.item}
           onPointerEnter={e => { if (e.pointerType === "mouse") setOpen(menu ? href : null); }}>
-          <Link href={href} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={close}>{label}</Link>
+          <Link href={href} prefetch={false} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={close}>{label}</Link>
           {menu && <button aria-expanded={expanded} type="button" aria-label={label + " menu"}
             onClick={e => setOpen(expanded && e.nativeEvent.pointerType !== "mouse" ? null : href)}><ChevronDown size={14} /></button>}
           {expanded && <div className={styles.bridge} onClick={close}>

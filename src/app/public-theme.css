@@ -310,7 +310,7 @@ html:has(#site-menu[open]) { overflow: hidden; }
 .site-menu-head span {
   width: 60px;
   height: 34px;
-  background: url(/logo_company.png) -49px -32px / 156px auto no-repeat;
+  background: url(/cv-mark.svg) center / contain no-repeat;
 }
 .site-menu-head button {
   display: grid;
@@ -385,7 +385,7 @@ html:has(#site-menu[open]) { overflow: hidden; }
 }
 
 .public-site-main, .site-nav, #site-menu, .mobile-bottom-nav, .public-site-main ~ footer {
-  font-family: "Geist Variable", "Segoe UI", sans-serif;
+  font-family: var(--font-geist), "Segoe UI", sans-serif;
   font-optical-sizing: auto;
 }
 .public-site-main :is(h1,h2) { text-wrap: balance; }

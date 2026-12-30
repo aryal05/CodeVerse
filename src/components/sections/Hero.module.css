@@ -300,8 +300,7 @@
   background:radial-gradient(ellipse at 78% 47%, #e8ecff 0%, transparent 48%);
 }
 @media (prefers-reduced-motion:no-preference) {
-  .intro > * { animation: cvEnter .42s cubic-bezier(.2,.7,.22,1) backwards; }
-  .intro > .description { animation-delay:.06s; }
+  .intro > .actions,.intro > .capabilities { animation: cvEnter .28s cubic-bezier(.2,.7,.22,1) backwards; }
   .intro > .actions { animation-delay:.11s; }
   .intro > .capabilities { animation-delay:.16s; }
   @keyframes cvEnter { from { opacity:0; transform:translate3d(0,14px,0); } }
@@ -323,3 +322,5 @@
   @keyframes nodePulse { 50% { opacity:.18; } }
   @keyframes drawNetwork { from { stroke-dashoffset:850; } }
 }
+
+.hero[data-paused="true"] * { animation-play-state: paused; }

@@ -1,8 +1,15 @@
-import '@fontsource-variable/geist';
+import localFont from 'next/font/local';
 import './globals.css';
 import './public-theme.css';
 import ClientLayout from '@/components/layout/ClientLayout';
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
+
+const geist = localFont({
+  src: '../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+  variable: '--font-geist',
+  weight: '100 900',
+  display: 'swap',
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,7 +28,7 @@ export const metadata = {
   referrer: 'origin-when-cross-origin',
   formatDetection: { email: false, address: false, telephone: false },
   icons: {
-    icon: '/logo_company.png',
+    icon: '/cv-mark.svg',
     apple: '/logo_company.png',
   },
   openGraph: {
@@ -60,7 +67,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={geist.variable} suppressHydrationWarning>
       <body className="bg-white text-gray-900 antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
