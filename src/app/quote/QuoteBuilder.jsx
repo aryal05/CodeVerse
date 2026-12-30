@@ -2,21 +2,24 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check, Download } from "lucide-react";
-import { BASE_PRICE, buildQuote, money } from "@/lib/quote.mjs";
+import { BASE_PRICE, buildQuote, money, specialtiesFor } from "@/lib/quote.mjs";
 import { whatsAppUrl } from "@/lib/contact";
 import { downloadQuote } from "./downloadQuote";
 import ShareQuote from "./ShareQuote";
 import styles from "./Estimate.module.css";
 
-export default function QuoteBuilder({ services, initial, initialSelected = [] }) {
+export default function QuoteBuilder({ services, initial, initialSelected = [], initialSpecialty = "" }) {
   const [service, setService] = useState(initial);
-  const [choices, setChoices] = useState(() => ({ [initial]: initialSelected }));
+  const [specialties, setSpecialties] = useState({ [initial]: initialSpecialty });
+  const [choices, setChoices] = useState(() => ({ [initial + ":" + initialSpecialty]: initialSelected }));
   const [notes, setNotes] = useState("");
   const [downloadState, setDownloadState] = useState("");
   const label = services.find(option => option.value === service)?.label;
-  const key = service;
+  const variants = specialtiesFor(label);
+  const specialty = specialties[service] || "";
+  const key = service + ":" + specialty;
   const selected = choices[key] || [];
-  const { project, items, total, message } = buildQuote(label, selected, notes);
+  const { project, items, total, message } = buildQuote(label, selected, notes, specialty);
   const groups = [...new Set(project.extras.map(item => item.group))];
   async function savePdf() {
     setDownloadState("Preparing PDF…");
@@ -52,6 +55,12 @@ export default function QuoteBuilder({ services, initial, initialSelected = [] }
               ))}
             </div>
           </fieldset>
+          {variants.length > 0 && <label className="mt-5 block border-t pt-4 text-sm font-semibold">Project specialty
+            <select value={specialty} onChange={e => setSpecialties({ ...specialties, [service]: e.target.value })} className="mt-2 block w-full rounded-xl border border-slate-300 bg-white p-3">
+              <option value="">General {label.toLowerCase()}</option>
+              {variants.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+            </select>
+          </label>}
         </div>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
           <div className="rounded-3xl border bg-white p-6 md:p-8">

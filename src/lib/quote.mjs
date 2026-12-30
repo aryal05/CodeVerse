@@ -26,17 +26,33 @@ const profiles = [
   [/design|ui.ux/i, ["Core screen layouts", "Responsive design files", "Developer handoff"], [prototype, designSystem]],
   [/mobile|app development/i, ["Core application screens", "Navigation", "Device testing"], [accounts, payments, mail]],
 ];
-export function projectFor(service) {
+const webSpecialties = [
+  { id: "travel-agency", name: "Travel agency", included: ["Tour package listings and destinations", "Package enquiry form", "Responsive pages and basic SEO"], extras: [{ ...booking, name: "Tour reservations", detail: "Accept bookings for a selected package and travel date." }, payments, language, mail] },
+  { id: "trekking", name: "Trekking", included: ["Trek listings with difficulty and duration", "Day-by-day itineraries", "Trip enquiries and mobile-friendly pages"], extras: [{ ...booking, name: "Group departure booking", detail: "Reserve places on a scheduled trek." }, payments, language, mail] },
+  { id: "vehicle-rental", name: "Vehicle rental", included: ["Fleet listings with rates and specifications", "Pickup and return enquiry form", "Responsive vehicle detail pages"], extras: [{ ...booking, name: "Fleet availability and reservations", detail: "Reserve a vehicle for a date range and block overlapping bookings." }, payments, mail, reports] },
+];
+const softwareSpecialties = [
+  { id: "crm", name: "CRM", included: ["Customer and contact records", "Lead pipeline and deal stages", "Sales activities and team access"], extras: [mail, reports, approvals] },
+  { id: "custom-software", name: "Custom software", included: ["Requirements review for one core workflow", "Record entry and status tracking", "Testing and team handover"], extras: [approvals, reports, mail, accounts] },
+];
+export function specialtiesFor(service) {
+  if (/web.development|website|web.design/i.test(service)) return webSpecialties;
+  if (/management/i.test(service)) return softwareSpecialties;
+  return [];
+}
+export function projectFor(service, specialty = "") {
+  const option = specialtiesFor(service).find(item => item.id === specialty);
+  if (option) return { name: service + " / " + option.name, base: BASE_PRICE, included: option.included, extras: option.extras };
   const match = profiles.find(([pattern]) => pattern.test(service));
   return { name: service, base: BASE_PRICE, included: match?.[1] || ["Requirements review", "Core workflow design", "Testing and handover"], extras: match?.[2] || [booking, payments, accounts, mail, reports] };
 }
-export function buildQuote(service, ids, notes = "") {
-  const project = projectFor(service);
+export function buildQuote(service, ids, notes = "", specialty = "") {
+  const project = projectFor(service, specialty);
   const items = project.extras.filter(item => ids.includes(item.id));
   const total = items.reduce((sum, item) => sum + item.price, project.base);
   const message = [
     "Hello CodeVerse! I'd like to discuss this project quote.",
-    `Service: ${service}`,
+    `Service: ${project.name}`,
     `Included: ${project.included.join(", ")}`, `Base project: ${money(project.base)}`,
     ...items.map(item => `${item.name}: ${money(item.price)}`),
     `Estimated total: ${money(total)}`, notes.trim() && `Project notes: ${notes.trim()}`,
