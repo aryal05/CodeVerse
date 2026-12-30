@@ -305,7 +305,8 @@
 .bonds { opacity:.24; }
 .atom { fill:white; stroke:currentColor; stroke-width:2; opacity:.65; }
 .signal { opacity:0; }
-.nucleus { fill:white; stroke:#9ab5ff; stroke-width:1.4; filter:drop-shadow(0 4px 6px #2563eb16); }
+.nucleus { fill:white; stroke:#537de0; stroke-width:2; stroke-linejoin:round; filter:drop-shadow(0 4px 5px #24426720); }
+.rim { fill:#f6f9ff; stroke:#c6d5fa; stroke-width:1; }
 @media(prefers-reduced-motion:no-preference) {
   .atom { animation: atomPulse 4.2s ease-in-out infinite; }
   .signal { stroke-dasharray:5 105; animation: bondFlow 4.2s linear infinite; }
@@ -321,7 +322,7 @@
 }
 @media(max-width:767px) {
   .orbitScene { --pivot:55%; }
-  .molecule { transform:translate(-50%,-50%) rotate(10deg); }
+  .branches { transform:skewY(9deg); }
 }
 @media(max-height:680px) {
   .orbitScene { --anchor:15%; }
@@ -329,7 +330,8 @@
 }
 
 @media(max-width:767px) and (max-height:680px) {
-  .molecule { transform:translate(-50%,-50%); mask-image:linear-gradient(90deg,transparent 22%,#000 42% 78%,transparent); }
+  .branches { transform:none; }
+  .molecule { mask-image:linear-gradient(90deg,transparent 22%,#000 42% 78%,transparent); }
 }
 .hero[data-paused="true"] * { animation-play-state: paused; }
 

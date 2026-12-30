@@ -17,26 +17,30 @@ const approach = [
   { Icon: Code2, label: "Engineering", angle: -32 },
 ];
 
-// The lower vertex sits on the pendulum pivot. Both branches share the same bonds.
+// The shield tip anchors the pendulum. Mirror the bonds around the CV mark.
 function BrandMolecule() {
   return (
-    <svg className={styles.molecule} viewBox="-600 -80 1200 160" aria-hidden="true" focusable="false">
-      {[-1, 1].map(side => (
-        <g key={side} transform={`scale(${side} 1)`}>
-          <g className={styles.bonds}>
-            <path d="M32 -28H94L154 7H214L245 -46H307L338 7L307 60H245L214 7" />
-            <path d="M230 7L253 -33M321 7L299 46M253 46H292" />
-            <path d="M338 7H400L431 -46H493L524 7H584M400 7L431 60M431 -46L412 -79" />
-            <path d="M154 7L124 59M164 12L134 64M307 -46L326 -79" />
+    <svg className={styles.molecule} viewBox="-600 -180 1200 360" aria-hidden="true" focusable="false">
+      <g className={styles.branches}>
+        {[-1, 1].map(side => (
+          <g key={side} transform={`scale(${side} 1)`}>
+            <g className={styles.bonds}>
+              <path d="M31 -55L62 -73H96L114 -42L96 -11H62L31 -29M62 -73L44 -43 62 -11M96 -11L122 4 154 7" />
+              <path d="M32 -42H114L154 7H214L245 -46H307L338 7L307 60H245L214 7" />
+              <path d="M230 7L253 -33M321 7L299 46M253 46H292" />
+              <path d="M338 7H400L431 -46H493L524 7H584M400 7L431 60M431 -46L412 -79" />
+              <path d="M154 7L124 59M164 12L134 64M307 -46L326 -79" />
+            </g>
+            <path className={styles.signal} pathLength="100" d="M32 -42H114L154 7H214L245 -46H307L338 7H400L431 -46H493L524 7H584" />
+            {[[62,-73,3],[96,-11,4],[114,-42,5],[154,7,7],[129,61,5],[214,7,5],[307,-46,6],[338,7,5],[400,7,7],[431,60,4],[493,-46,5],[524,7,4]].map(([x,y,r]) =>
+              <circle key={x} className={styles.atom} cx={x} cy={y} r={r} style={{animationDelay: -x / 80 + "s"}} />
+            )}
           </g>
-          <path className={styles.signal} pathLength="100" d="M32 -28H94L154 7H214L245 -46H307L338 7H400L431 -46H493L524 7H584" />
-          {[[94,-28,5],[154,7,7],[129,61,5],[214,7,5],[307,-46,6],[338,7,5],[400,7,7],[431,60,4],[493,-46,5],[524,7,4]].map(([x,y,r]) =>
-            <circle key={x} className={styles.atom} cx={x} cy={y} r={r} style={{animationDelay: -x / 80 + "s"}} />
-          )}
-        </g>
-      ))}
-      <path className={styles.nucleus} d="M-32 -28 -16 -56H16L32 -28 16 0H-16Z" />
-      <image href="/cv-mark.svg" x="-21" y="-40" width="42" height="24" />
+        ))}
+      </g>
+      <path className={styles.nucleus} d="M0 -74Q16 -63 34 -60V-40Q34 -16 0 0Q-34 -16 -34 -40V-60Q-16 -63 0 -74Z" />
+      <path className={styles.rim} d="M0 -68Q15 -59 29 -56V-40Q29 -19 0 -6Q-29 -19 -29 -40V-56Q-15 -59 0 -68Z" />
+      <image href="/cv-mark.svg" x="-23" y="-55" width="46" height="27" />
     </svg>
   );
 }
