@@ -1,13 +1,13 @@
 import { SITE_NAME } from "@/lib/site";
 import { money } from "@/lib/quote.mjs";
 
-async function renderQuote({ project, items, total, notes, goal, budget }) {
+async function renderQuote({ project, items, total }) {
   const { jsPDF } = await import("jspdf");
   const logo = new Image();
   logo.src = "/logo_company.png";
   await logo.decode();
   const pdf = new jsPDF();
-  pdf.setProperties({ title: "Project proposal and acceptance | " + project.name, author: SITE_NAME });
+  pdf.setProperties({ title: "Feature and pricing quote | " + project.name, author: SITE_NAME });
   const margin = 18;
   const width = 174;
   let y = 0;
@@ -42,32 +42,6 @@ async function renderQuote({ project, items, total, notes, goal, budget }) {
       y += size * 0.42 + 2;
     }
   }
-  // Browser text shaping preserves client-entered scripts, including Nepali.
-  function clientText(text) {
-    if (!text?.trim()) return;
-    const canvas = document.createElement("canvas");
-    canvas.width = 1120;
-    canvas.height = 56;
-    const ctx = canvas.getContext("2d");
-    ctx.font = "30px sans-serif";
-    const lines = [];
-    let row = "";
-    for (const char of text) {
-      if (char === "\n" || ctx.measureText(row + char).width > 1100) {
-        lines.push(row); row = "";
-      }
-      if (char !== "\n") row += char;
-    }
-    lines.push(row);
-    for (const value of lines) {
-      space(8);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#182036";
-      ctx.fillText(value, 0, 38);
-      pdf.addImage(canvas.toDataURL(), "PNG", margin, y - 5, width, 8.7);
-      y += 8;
-    }
-  }
   function section(title) {
     space(20);
     y += 4;
@@ -75,25 +49,53 @@ async function renderQuote({ project, items, total, notes, goal, budget }) {
     line(title, 12, true);
     pdf.setTextColor(24, 30, 54);
   }
-  function priceRow(label, amount) {
-    space(9);
+  const right = margin + width - 4;
+  const categoryX = margin + 110;
+  function tableHeading() {
+    pdf.setFillColor(239, 242, 247);
+    pdf.rect(margin, y, width, 10, "F");
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(9);
+    pdf.setTextColor(58, 68, 86);
+    pdf.text("Feature or service", margin + 4, y + 6.5);
+    pdf.text("Category", categoryX, y + 6.5);
+    pdf.text("Amount", right, y + 6.5, { align: "right" });
+    y += 10;
+  }
+  function priceRow(item, category, last) {
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(10);
-    pdf.text(label, margin, y);
-    pdf.text(money(amount), margin + width, y, { align: "right" });
+    const lines = pdf.splitTextToSize(item.name, 99);
+    const height = Math.max(11, 6 + lines.length * 4.5);
+    if (y + height + (last ? 20 : 0) > 279) {
+      pdf.addPage();
+      header();
+      tableHeading();
+    }
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(10);
+    pdf.setTextColor(24, 30, 54);
+    pdf.text(lines, margin + 4, y + 7);
+    pdf.text(category, categoryX, y + 7);
+    pdf.text(money(item.price), right, y + 7, { align: "right" });
+    y += height;
     pdf.setDrawColor(224, 227, 237);
-    pdf.line(margin, y + 2.5, margin + width, y + 2.5);
-    y += 8;
+    pdf.line(margin, y, margin + width, y);
   }
   header();
-  line("Project proposal & acceptance", 22, true);
-  line(project.name + "   |   " + new Date().toLocaleDateString("en-GB", {dateStyle:"long"}), 11);
-  section("Project scope");
+  line("Feature and pricing quote", 22, true);
+  line(project.name, 12);
+  section("Included features");
   project.included.forEach(item => line("- " + item, 10));
-  section("One-time project fees");
-  project.fees.forEach(fee => priceRow(fee.name, fee.price));
-  items.forEach(item => priceRow(item.name, item.price));
-  space(19);
+  space(40);
+  section("One-time pricing");
+  tableHeading();
+  const rows = [
+    ...project.fees.map(item => ({ item, category: "Base scope" })),
+    ...items.map(item => ({ item, category: "Add-on" })),
+  ];
+  rows.forEach(({ item, category }, index) => priceRow(item, category, index === rows.length - 1));
+  y += 5;
   pdf.setFillColor(37, 40, 78);
   pdf.roundedRect(margin, y - 4, width, 14, 2, 2, "F");
   pdf.setTextColor(255);
@@ -101,21 +103,6 @@ async function renderQuote({ project, items, total, notes, goal, budget }) {
   pdf.setFontSize(13);
   pdf.text("Estimated total", margin+4, y+5);
   pdf.text(money(total), margin+width-4, y+5, {align:"right"});
-  y += 18;
-  pdf.setTextColor(24,30,54);
-  if (budget) line("Client budget: " + money(budget), 10);
-  if (goal) { section("Client goal"); clientText(goal); }
-  if (notes) { section("Project notes"); clientText(notes); }
-  space(60);
-  section("Scope review & acceptance");
-  line("Hosting, domain and provider fees are separate. Both parties can use the fields below to confirm the proposed scope and estimate. Delivery dates and payment terms are agreed separately.", 10);
-  y += 10;
-  for (const [x, label] of [[margin, "Client"], [110, SITE_NAME]]) {
-    pdf.setDrawColor(136,143,162);
-    pdf.line(x, y, x+80, y);
-    pdf.setFontSize(9);
-    pdf.text(label + " signature / date", x, y+5);
-  }
   const pages = pdf.getNumberOfPages();
   for (let page=1; page<=pages; page++) {
     pdf.setPage(page);
