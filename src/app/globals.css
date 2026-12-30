@@ -662,7 +662,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
     .mobile-bottom-nav__icon svg { width:17px; height:17px; }
     .mobile-bottom-nav a.active .mobile-bottom-nav__icon { transform:translateY(-1px); background:#fff; box-shadow:0 5px 14px rgba(79,70,229,.15); }
     .mobile-bottom-nav ~ footer { padding-bottom:88px; }
-    .whatsapp-float { bottom:96px; }
 }
 @media (max-width:767px) {
     html,body { max-width:100%; overflow-x:clip; }.container-custom { padding-left:18px; padding-right:18px; }.site-nav__inner { height:70px; }.brand-logo-frame { width:138px; height:56px; }.brand-logo-frame img { transform:scale(1.58); }.nav-cta { display:none; }
@@ -758,13 +757,18 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .whatsapp-confirmation strong { font-size:12px; font-weight:780; }
 .whatsapp-confirmation small { margin-top:3px; color:#647069; font-size:10px; line-height:1.45; }
 @keyframes whatsapp-pulse { 0% { opacity:.65; transform:scale(.88); } 75%,100% { opacity:0; transform:scale(1.55); } }
-@media (max-width:640px) {
-    .whatsapp-float { right:16px; bottom:96px; min-height:54px; padding:5px; }
-    .whatsapp-confirmation { right:16px; bottom:158px; }
-    .whatsapp-float__label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
-    .whatsapp-float__icon,.whatsapp-float__pulse { width:44px; height:44px; }
+@keyframes whatsapp-drift { 50% { transform:translateY(-5px); } }
+@media (prefers-reduced-motion:no-preference) {
+    .whatsapp-float { animation:whatsapp-drift 3.6s ease-in-out infinite; }
+    .whatsapp-float:is(:hover,:focus-visible,:active) { animation-play-state:paused; }
 }
-@media (min-width:641px) and (max-width:1024px) { .whatsapp-float { bottom:96px; } }
+@media (max-width:1024px) {
+    .whatsapp-float { right:16px; bottom:calc(96px + env(safe-area-inset-bottom)); min-height:54px; padding:5px; }
+    .whatsapp-confirmation { right:16px; bottom:calc(164px + env(safe-area-inset-bottom)); }
+    .whatsapp-float__label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    .whatsapp-float__pulse { right:5px; }
+    .public-site-main:has(nav[aria-label="Quote actions"]) ~ .whatsapp-float { right:8px; bottom:calc(max(8px, env(safe-area-inset-bottom)) + 6px); }
+}
 @media (prefers-reduced-motion:reduce) {
     .gsap-premium-card::after { display:none; }
     .whatsapp-float__pulse { animation:none; }

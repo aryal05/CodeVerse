@@ -429,3 +429,7 @@
     100% { opacity:.18; transform:scale(1.25); }
   }
 }
+
+/* Keep the work link clear of the fixed chat shortcut. */
+.serviceRail { padding-right:clamp(0px, 870px - 50vw, 180px); }
+@media (max-width:1024px) { .serviceRail { padding-right:62px; } }
