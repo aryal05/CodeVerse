@@ -288,33 +288,57 @@
   .intro > .capabilities { animation-delay:.16s; }
   @keyframes cvEnter { from { opacity:0; transform:translate3d(0,14px,0); } }
 }
-.network {
+.orbitScene { --pivot:58%; --anchor:12%; }
+.molecule {
   position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
+  width:min(94vw,1320px,240cqh);
+  max-width:none;
+  height:auto;
+  left:var(--pivot);
+  top:var(--anchor);
+  transform:translate(-50%,-50%);
   pointer-events:none;
   color:var(--hero-blue);
-  fill:currentColor;
-  opacity:.55;
+  mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent);
 }
-.network path { fill:none; stroke:currentColor; stroke-width:1; opacity:.28; }
+.bonds,.signal { fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
+.bonds { opacity:.24; }
+.atom { fill:white; stroke:currentColor; stroke-width:2; opacity:.65; }
+.signal { opacity:0; }
+.nucleus { fill:white; stroke:#9ab5ff; stroke-width:1.4; filter:drop-shadow(0 4px 6px #2563eb16); }
 @media(prefers-reduced-motion:no-preference) {
-  .network circle { animation:nodePulse 4s ease-in-out infinite; }
-  .network path { stroke-dasharray:850; animation:drawNetwork 1.2s ease-out; }
-  @keyframes nodePulse { 50% { opacity:.18; } }
-  @keyframes drawNetwork { from { stroke-dashoffset:850; } }
+  .atom { animation: atomPulse 4.2s ease-in-out infinite; }
+  .signal { stroke-dasharray:5 105; animation: bondFlow 4.2s linear infinite; }
+  @keyframes atomPulse { 50% { opacity:.32; fill:#a6bcff; } }
+  @keyframes bondFlow {
+    from { stroke-dashoffset:5; opacity:0; }
+    12%,70% { opacity:.7; }
+    to { stroke-dashoffset:-100; opacity:0; }
+  }
+}
+@media(max-width:1024px) {
+  .molecule { width:min(158vw,960px,220cqh); }
+}
+@media(max-width:767px) {
+  .orbitScene { --pivot:55%; }
+  .molecule { transform:translate(-50%,-50%) rotate(10deg); }
+}
+@media(max-height:680px) {
+  .orbitScene { --anchor:15%; }
+  .molecule { width:min(145vw,1100px,180cqh); }
 }
 
+@media(max-width:767px) and (max-height:680px) {
+  .molecule { transform:translate(-50%,-50%); mask-image:linear-gradient(90deg,transparent 22%,#000 42% 78%,transparent); }
+}
 .hero[data-paused="true"] * { animation-play-state: paused; }
 
 /* One half swing per story. The suspension and cards share a single pivot. */
 .layerStack {
-  --pivot: 58%;
   --card-width: clamp(150px, 20vw, 260px);
   --card-height: min(27cqh, 150px);
   --angle: 12deg;
-  inset: 6% 0 0;
+  inset: var(--anchor) 0 0;
   transform-origin: var(--pivot) 0;
   animation: swing 4.2s cubic-bezier(.37,0,.63,1) infinite alternate;
 }
@@ -342,7 +366,7 @@
 .messages [aria-hidden=true] { visibility:hidden; }
 .layerDetail { left:16%; right:0; bottom:1%; }
 @media (max-width:767px) {
-  .layerStack { --pivot:55%; --card-width:min(24vw,130px); --card-height:min(22vw,25cqh); --angle:6deg; }
+  .layerStack { --card-width:min(24vw,130px); --card-height:min(22vw,25cqh); --angle:6deg; }
   .messages { margin-bottom:7px; }
   .layerDetail { left:0; }
 }
@@ -377,7 +401,7 @@
     display:block; color:var(--hero-blue); font-size:.75rem; font-weight:620;
     text-transform:uppercase; letter-spacing:.1em; margin-bottom:20px;
   }
-  .orbitScene { max-height:660px; height:100%; align-self:center; }
+  .orbitScene { --pivot:50%; max-height:660px; height:100%; align-self:center; }
   .orbitArtwork { inset:0; mask-image:none; }
   .orbitTrack,.orbitFineLine {
     left:50%; width:93%; height:auto; aspect-ratio:1;
@@ -387,5 +411,5 @@
   .orbitItem { display:none; }
   .layerDetail { left:0; bottom:3%; }
   .layerDetail > span { display:none; }
-  .layerStack { --pivot:50%; --card-width:min(18vw,248px); --card-height:min(27cqh,11vw,150px); }
+  .layerStack { --card-width:min(18vw,248px); --card-height:min(27cqh,11vw,150px); }
 }

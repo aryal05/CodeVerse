@@ -17,6 +17,30 @@ const approach = [
   { Icon: Code2, label: "Engineering", angle: -32 },
 ];
 
+// The lower vertex sits on the pendulum pivot. Both branches share the same bonds.
+function BrandMolecule() {
+  return (
+    <svg className={styles.molecule} viewBox="-600 -80 1200 160" aria-hidden="true" focusable="false">
+      {[-1, 1].map(side => (
+        <g key={side} transform={`scale(${side} 1)`}>
+          <g className={styles.bonds}>
+            <path d="M32 -28H94L154 7H214L245 -46H307L338 7L307 60H245L214 7" />
+            <path d="M230 7L253 -33M321 7L299 46M253 46H292" />
+            <path d="M338 7H400L431 -46H493L524 7H584M400 7L431 60M431 -46L412 -79" />
+            <path d="M154 7L124 59M164 12L134 64M307 -46L326 -79" />
+          </g>
+          <path className={styles.signal} pathLength="100" d="M32 -28H94L154 7H214L245 -46H307L338 7H400L431 -46H493L524 7H584" />
+          {[[94,-28,5],[154,7,7],[129,61,5],[214,7,5],[307,-46,6],[338,7,5],[400,7,7],[431,60,4],[493,-46,5],[524,7,4]].map(([x,y,r]) =>
+            <circle key={x} className={styles.atom} cx={x} cy={y} r={r} style={{animationDelay: -x / 80 + "s"}} />
+          )}
+        </g>
+      ))}
+      <path className={styles.nucleus} d="M-32 -28 -16 -56H16L32 -28 16 0H-16Z" />
+      <image href="/cv-mark.svg" x="-21" y="-40" width="42" height="24" />
+    </svg>
+  );
+}
+
 function ProjectPreview({ type }) {
   return (
     <span className={styles.projectPreview} data-preview={type} aria-hidden="true">
@@ -123,12 +147,6 @@ export default function Hero({ projects = [] }) {
             <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>
           </div>
           <div className={styles.orbitScene} data-layer={activeLayer}>
-            <svg className={styles.network} viewBox="0 0 600 520" aria-hidden="true">
-              <path d="M12 160 118 55 224 89 356 17 490 86 586 48M24 433 112 384 262 483 379 421 540 495"/>
-              {[[12,160],[118,55],[224,89],[356,17],[490,86],[586,48],[24,433],[112,384],[262,483],[379,421],[540,495]].map(([x,y],index) =>
-                <circle key={x} cx={x} cy={y} r={index % 3 ? 2.5 : 4} style={{animationDelay: -index * .55 + "s"}} />
-              )}
-            </svg>
             <div className={styles.orbitArtwork} aria-hidden="true">
               <div className={styles.orbitTrack} aria-hidden="true" /><div className={styles.orbitFineLine} aria-hidden="true" />
               {approach.map(({ Icon, label, angle }, index) => (
@@ -137,6 +155,7 @@ export default function Hero({ projects = [] }) {
                 </div>
               ))}
             </div>
+            <BrandMolecule />
             <div className={styles.layerStack} role="group" aria-label="Explore project previews"
               data-resting={!inView}
               onAnimationIteration={event => { if (event.target === event.currentTarget) nextProject(); }}>
