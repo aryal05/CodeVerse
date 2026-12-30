@@ -2,28 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, Layers3, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Layers3, Palette, MessagesSquare, Compass, Workflow, Sparkles } from "lucide-react";
 import styles from "./Hero.module.css";
 
 const stories = [
   {
     label: "Vision", word: "connect", prefix: "c", suffix: "nnect",
-    message: "Your website should feel like meeting your team. We start with what makes customers choose you.",
+    Icon: MessagesSquare, subject: "We", action: "listen",
+    message: "We sit down with your team to understand where work slows down and what your customers need.",
     symbol: "M-22 0Q0 -29 22 0Q0 29 -22 0ZM7 0A7 7 0 1 1 -7 0A7 7 0 1 1 7 0",
   },
   {
     label: "Clarity", word: "focus", prefix: "f", suffix: "cus",
-    message: "Before we build, you see what’s included, what each feature costs and what can wait.",
+    Icon: Compass, subject: "We", action: "advise",
+    message: "We help you decide what to fix first, what it will cost and what can wait.",
     symbol: "M-17 0L-5 12 18 -12",
   },
   {
     label: "Solution", word: "solve", prefix: "s", suffix: "lve",
-    message: "We design around the tasks your team repeats, from taking bookings to sending invoices.",
+    Icon: Workflow, subject: "We", action: "simplify",
+    message: "We connect bookings, billing and reports so your team enters the same details only once.",
     symbol: "M-18 -8H3L12 0H20M-18 8H3L12 0M-18 -8V8",
   },
   {
     label: "Value", word: "grow", prefix: "gr", suffix: "w",
-    message: "Start with what customers need today. Add new services as your business grows.",
+    Icon: Sparkles, subject: "You", action: "stand out",
+    message: "We turn your work and customer stories into a website that shows why people choose you.",
     symbol: "M-19 14L-4 -1 4 7 19 -12M4 -12H19V3",
   },
 ];
@@ -113,6 +117,7 @@ export default function Hero({ projects = [] }) {
   const gridRef = useRef(null);
   const wordMeasureRef = useRef(null);
   const story = stories[activeLayer];
+  const StoryIcon = story.Icon;
   const nextStory = () => setActiveLayer(current => (current + 1) % stories.length);
 
   // Measure the actual typeface so the same switch lands exactly in each "o" slot.
@@ -152,7 +157,7 @@ export default function Hero({ projects = [] }) {
                 type="button"
                 className={styles.word}
                 style={{ '--switch-step': activeLayer % 2 ? 2 : 0, '--prefix-width': wordSizes[activeLayer] ? `${wordSizes[activeLayer].prefix}px` : undefined, width: wordSizes[activeLayer]?.width }}
-                aria-label={`Built to ${story.word}. Showing ${story.label}. Click for ${stories[(activeLayer + 1) % stories.length].label}.`}
+                aria-label={`Built to ${story.word}. ${story.subject} ${story.action}. Click for ${stories[(activeLayer + 1) % stories.length].label}.`}
                 aria-controls="hero-message"
                 onClick={nextStory}
                 onKeyDown={event => {
@@ -179,7 +184,7 @@ export default function Hero({ projects = [] }) {
             </div>
             <div className={styles.actions}>
               <Link href="/quote" className={styles.primary}>Get my quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <Link prefetch={false} href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link prefetch={false} href="/contact" className={styles.secondary}>Talk to us <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>
           </div>
@@ -200,7 +205,13 @@ export default function Hero({ projects = [] }) {
               <span className={styles.hinge} />
               <span className={styles.crystal}>
                 <span className={styles.light} key={story.label} />
-                <span className={styles.mark} />
+                <span className={styles.upright}>
+                  <span className={styles.promise} key={story.action}>
+                    <StoryIcon strokeWidth={1.8} />
+                    <span>{story.subject}</span>
+                    <strong>{story.action}</strong>
+                  </span>
+                </span>
               </span>
             </div>
             <div className={styles.signature}>

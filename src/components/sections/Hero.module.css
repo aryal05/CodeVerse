@@ -270,7 +270,8 @@
   --angle: 12deg;
   inset: var(--anchor) 0 0;
   transform-origin: var(--pivot) 0;
-  animation: swing 4.2s cubic-bezier(.37,0,.63,1) infinite alternate;
+  --swing-timing: 4.2s cubic-bezier(.37,0,.63,1) infinite;
+  animation: swing var(--swing-timing) alternate;
 }
 @keyframes swing {
   from { transform: rotate(calc(-1 * var(--angle))); }
@@ -356,8 +357,43 @@
   transform:rotate(-26deg);
 }
 .crystal::after { inset:12%; border:1px solid #ffffff90; }
-.mark,.light { position:absolute; pointer-events:none; }
-.mark { inset:0; background:url(/cv-mark.svg) center / 57% auto no-repeat; }
+.light { position:absolute; pointer-events:none; }
+.crystal { container-type:inline-size; }
+/* Keep the words level as the surrounding glass swings. */
+.upright {
+  position:absolute;
+  inset:0;
+  animation:swing var(--swing-timing) alternate-reverse;
+}
+.promise {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#21375a;
+  font-size:13cqw;
+  line-height:1.08;
+  font-weight:510;
+  letter-spacing:-.045em;
+}
+.promise svg { width:17cqw; height:17cqw; color:#3656cf; margin-bottom:4cqw; }
+.promise strong {
+  font-size:15cqw;
+  letter-spacing:-.055em;
+  font-weight:680;
+  white-space:nowrap;
+  color:#284ac3;
+}
+.orbitScene[data-layer="3"] .promise strong { font-size:14cqw; }
+@media(max-width:767px) {
+  .orbitArtwork { opacity:.38; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .promise { animation:promiseIn .38s ease-out; }
+  @keyframes promiseIn { from { opacity:0; transform:translateY(4%); } }
+}
 .light {
   inset:-33%;
   background:radial-gradient(ellipse closest-side,#fff 32%,#c0e6ff94 64%,transparent);
@@ -376,7 +412,7 @@
 .steps i { width:6px; height:5px; border-radius:5px; background:#c9d7fc; }
 .steps i[data-current=true] { background:var(--hero-blue); width:20px; }
 @media(max-width:1024px){
-  .crystal { width:min(66cqw,45cqh,194px); }
+  .crystal { width:min(78cqw,41cqh,194px); }
   .signature strong { font-size:clamp(.78rem,10cqw,1.4rem); }
   .orbitArtwork { mask-image:linear-gradient(transparent 9%,black 29%,black 64%,transparent 80%); }
 }
