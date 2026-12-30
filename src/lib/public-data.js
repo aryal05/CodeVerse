@@ -41,7 +41,7 @@ async function loadHomepageProjects(db, signal) {
 }
 
 async function loadHomepageData() {
-  const empty = { projects: [], services: [], testimonials: [], pricing: [] };
+  const empty = { projects: [], services: [], testimonials: [] };
   const db = getOptionalDb();
   if (!db) return empty;
 
@@ -49,7 +49,7 @@ async function loadHomepageData() {
   // loading state. The admin can still manage the data once connectivity returns.
   const signal = AbortSignal.timeout(10_000);
 
-  const [projectsRes, servicesRes, testimonialsRes, pricingRes] = await Promise.all([
+  const [projectsRes, servicesRes, testimonialsRes] = await Promise.all([
     loadHomepageProjects(db, signal),
     db.from("services")
       .select("id,title,slug,short_description,description,icon")
@@ -66,16 +66,10 @@ async function loadHomepageData() {
       .order("created_at", { ascending: false })
       .limit(3)
       .abortSignal(signal),
-    db.from("pricing_plans")
-      .select("*")
-      .eq("is_active", true)
-      .order("order", { ascending: true })
-      .limit(3)
-      .abortSignal(signal),
   ]);
 
   // Keep the homepage useful when an optional content table is unavailable.
-  // A services/testimonials/pricing issue must not hide valid project records.
+  // A services/testimonials issue must not hide valid project records.
   if (projectsRes.error) console.warn("Homepage projects are unavailable:", projectsRes.error.message || projectsRes.error);
 
   return {
@@ -93,7 +87,6 @@ async function loadHomepageData() {
     })),
     services: (servicesRes.data || []).map(mapService),
     testimonials: testimonialsRes.data || [],
-    pricing: (pricingRes.data || []).map(normalizePricingPlan),
   };
 }
 

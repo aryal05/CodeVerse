@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { advanceHeaderScroll, createHeaderScrollState } from "@/lib/header-scroll.mjs";
 import {
-  BadgeDollarSign,
   Briefcase,
   Building2,
   Home,
@@ -19,13 +18,23 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+function RupeeIcon() {
+  return <span className="nav-rupee" aria-hidden="true">Rs</span>;
+}
+
 const links = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About", icon: Building2 },
   { href: "/services", label: "Services", icon: Layers3 },
   { href: "/portfolio", label: "Work", icon: Briefcase },
-  { href: "/pricing", label: "Pricing", icon: BadgeDollarSign },
+  { href: "/pricing", label: "Pricing", icon: RupeeIcon },
   { href: "/contact", label: "Contact", icon: PhoneCall },
+];
+
+const mobileLinks = [
+  ...links.filter(({ href }) => href === "/" || href === "/services"),
+  { href: "/quote", label: "Quote", icon: FileText },
+  ...links.filter(({ href }) => href === "/pricing"),
 ];
 
 const subscribeToScroll = (callback) => {
@@ -131,19 +140,15 @@ export default function Navbar() {
       </header>
 
       {pathname !== "/quote" && <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
-        {links.filter(({ href }) => href === "/" || href === "/services").map(({ href, label, icon: Icon }) => {
+        {mobileLinks.map(({ href, label, icon: Icon }) => {
           const active = isCurrentRoute(pathname, href);
           return (
-            <Link key={href} href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
+            <Link key={href} href={href} className={href === "/quote" ? "mobile-quote-link" : active ? "active" : ""} aria-current={active ? "page" : undefined}>
               <span className="mobile-bottom-nav__icon"><Icon aria-hidden="true" /></span>
               <span>{label}</span>
             </Link>
           );
         })}
-        <Link href="/quote" className="mobile-quote-link">
-          <span className="mobile-bottom-nav__icon"><FileText aria-hidden="true" /></span>
-          <span>Quote</span>
-        </Link>
         {menuButton}
       </nav>}
 

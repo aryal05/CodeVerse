@@ -33,7 +33,12 @@ function ProjectPreview({ type }) {
 }
 
 export default function Hero({ projects = [] }) {
-  const clients = [...new Set(projects.filter(project => project.slug && project.client?.trim()).map(project => project.client.trim()))].slice(0, 8);
+  const names = projects
+    .filter(project => project.slug && project.client?.trim())
+    .map(project => project.client.trim())
+    .filter(name => !/^plat(?:in|im)um holidays\b/i.test(name))
+    .map(name => /^fitnation\b/i.test(name) ? "Forge Athletics" : name);
+  const clients = [...new Set(names)];
   const marqueeItems = clients.length ? clients : ['Websites', 'Web applications', 'POS systems', 'Business management', 'Digital experiences'];
   const [marqueePaused, setMarqueePaused] = useState(false);
   const [activeLayer, setActiveLayer] = useState(0);

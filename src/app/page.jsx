@@ -2,7 +2,7 @@ import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import ProjectShowcase from "@/components/sections/ProjectShowcase";
-import Pricing from "@/components/sections/Pricing";
+import HomePricing from "@/components/sections/HomePricing";
 import Process from "@/components/sections/Process";
 import Testimonials from "@/components/sections/Testimonials";
 import CTA from "@/components/sections/CTA";
@@ -14,9 +14,9 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function Home() {
-  let data = { projects: [], services: [], testimonials: [], pricing: [] };
+  let data = { projects: [], services: [], testimonials: [] };
   try { data = await getHomepageData(); } catch {}
-  const { projects, services, testimonials, pricing } = data;
+  const { projects, services, testimonials } = data;
 
   return (
     <>
@@ -26,7 +26,7 @@ export default async function Home() {
       <About />
       <Process />
       <Testimonials testimonials={testimonials} />
-      <Pricing plans={pricing} />
+      <HomePricing />
       <CTA />
     </>
   );

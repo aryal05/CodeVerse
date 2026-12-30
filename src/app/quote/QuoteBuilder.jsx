@@ -8,9 +8,9 @@ import { downloadQuote } from "./downloadQuote";
 import ShareQuote from "./ShareQuote";
 import styles from "./Estimate.module.css";
 
-export default function QuoteBuilder({ services, initial, initialSelected = [], initialSpecialty = "" }) {
+export default function QuoteBuilder({ services, initial, initialSelected = [], initialSpecialty = "", initialWebsite = false }) {
   const [service, setService] = useState(initial);
-  const [includeSite, setIncludeSite] = useState(false);
+  const [includeSite, setIncludeSite] = useState(initialWebsite);
   const [specialties, setSpecialties] = useState({ [initial]: initialSpecialty });
   const [choices, setChoices] = useState(() => ({ [initial + ":" + initialSpecialty]: initialSelected }));
   const [notes, setNotes] = useState("");
