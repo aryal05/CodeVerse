@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Code2, Globe2, Layers3, LayoutDashboard, Palette, ShoppingBag, Store } from "lucide-react";
-import { BASE_PRICE, money } from "@/lib/quote.mjs";
 import styles from "./Hero.module.css";
 
 const projectTypes = [
@@ -110,12 +109,12 @@ export default function Hero({ projects = [] }) {
               </span>
             </h1>
             <div className={styles.description}>
+              <span className={styles.storyLabel}>0{activeLayer + 1} / {activeProject.label}</span>
               <div className={styles.messages}>
                 {projectTypes.map(({message, label}, index) => (
                   <p key={label} aria-hidden={index !== activeLayer}>{message}</p>
                 ))}
               </div>
-              <strong>From {money(BASE_PRICE)}</strong>
             </div>
             <div className={styles.actions}>
               <Link href="/quote" className={styles.primary}>Get my quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
