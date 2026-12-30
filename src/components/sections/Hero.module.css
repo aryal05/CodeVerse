@@ -268,3 +268,25 @@
  .layerDetail { bottom:0; padding:3px 0; }
  .layerDetail p { margin-top:2px; font-size:.5rem; }
 }
+
+.description strong { color: var(--hero-ink); font-weight: 650; white-space: nowrap; }
+.primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(115deg,#5548e5,#3930b9);
+  border-color: #4538cd;
+  box-shadow: 0 7px 18px #4338ca30;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 32%, #ffffff54, transparent 68%);
+    transform: translateX(-100%);
+    animation: quoteGlint 1.4s ease-in-out .8s 2;
+    pointer-events: none;
+  }
+  @keyframes quoteGlint { to { transform: translateX(100%); } }
+}

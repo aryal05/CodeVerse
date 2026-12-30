@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 96 252 160" fill="none" stroke="#34435c">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0v4" stroke-width="1.2"/>
+    </pattern>
+    <path id="cv" d="M183 178l38-24v13l-19 11 19 12v12z M210 156Q225 121 256 123l10 20Q228 135 230 176C232 201 263 209 277 183L298 137 310 159 291 197Q267 231 226 209L226 147Z M267 122h22l-10 21z M292 216l47-94h22l-59 114z M351 154l38 24-38 24v-12l18-12-18-11z"/>
+  </defs>
+  <path d="M170 122h231M169 178h235M170 217h232M226 106v136M351 108v136M284 228l60-117M296 248l70-140" stroke-width=".5"/>
+  <circle cx="254" cy="170" r="48" stroke-width=".55"/>
+  <use href="#cv" fill="url(#hatch)" stroke-width="1.7"/>
+  <use href="#cv" transform="translate(1 -1)" stroke-width=".6"/>
+</svg>

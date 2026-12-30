@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Code2, Globe2, Layers3, LayoutDashboard, Palette, Pause, Play, ShoppingBag, Store } from "lucide-react";
+import { BASE_PRICE, money } from "@/lib/quote.mjs";
 import styles from "./Hero.module.css";
 
 const projectTypes = [
@@ -159,9 +160,9 @@ export default function Hero({ projects = [] }) {
                 {projectTypes.map(project => <span key={project.word} className={styles.wordMeasure}><span>{project.prefix}</span><span className={styles.wordSwitch} /><span className={styles.wordSuffix}>{project.suffix}<span className={styles.wordPeriod}>.</span></span></span>)}
               </span>
             </h1>
-            <p className={styles.description}>We turn your next big idea into websites, apps, and software your business can build on.</p>
+            <p className={styles.description}>Websites start at <strong>{money(BASE_PRICE)}</strong>. Pick your features and see your price instantly. No sign-up needed.</p>
             <div className={styles.actions}>
-              <Link href="/quote" className={styles.primary}>Start a project <ArrowUpRight size={18} aria-hidden="true" /></Link>
+              <Link href="/quote" className={styles.primary}>Get my quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>

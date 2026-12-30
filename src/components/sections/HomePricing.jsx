@@ -1,5 +1,6 @@
 "use client";
 
+import SnowPanel from "./SnowPanel";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -57,12 +58,12 @@ export default function HomePricing() {
               </li>)}
             </ul>
           </div>
-          <div className="bg-slate-900 p-5 text-white md:p-8">
+          <SnowPanel>
             <fieldset>
               <legend className="mb-2 font-semibold">Optional add-ons</legend>
               {project.extras.filter(item => extras.includes(item.id)).map(item => (
                 <label key={item.id} className="flex min-h-12 cursor-pointer items-center gap-2 py-2 text-sm">
-                  <input type="checkbox" checked={selected.includes(item.id)} className="h-4 w-4 shrink-0 accent-indigo-500"
+                  <input type="checkbox" checked={selected.includes(item.id)} className="h-4 w-4 shrink-0 accent-indigo-700"
                     onChange={event => setChoices({ ...choices, [specialty]: event.target.checked
                       ? [...selected, item.id] : selected.filter(id => id !== item.id) })} />
                   {item.name}
@@ -70,14 +71,14 @@ export default function HomePricing() {
                 </label>
               ))}
             </fieldset>
-            <div className="mt-4 border-t border-white/20 pt-5" aria-live="polite">
-              <span className="text-sm text-slate-300">Estimated total</span>
+            <div className="mt-4 border-t border-slate-300 pt-5" aria-live="polite">
+              <span className="text-sm text-slate-600">Estimated total</span>
               <strong className="mt-1 block text-3xl tabular-nums">{money(total)}</strong>
             </div>
-            <Link href={"/quote?" + params} prefetch={false} className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-white p-3 font-semibold text-slate-900">
-              Customize this quote <ArrowUpRight size={18} aria-hidden="true" />
+            <Link href={"/quote?" + params} prefetch={false} className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-indigo-700 p-3 font-semibold text-white shadow-md transition-colors hover:bg-indigo-800">
+              Get my quote <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-          </div>
+          </SnowPanel>
         </div>
         <p className="mt-4 text-sm text-slate-600">Hosting, domain registration and third-party provider fees are separate.</p>
       </div>
