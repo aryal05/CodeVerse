@@ -8,9 +8,9 @@ import { recommend } from "@/lib/quote-advisor.mjs";
 import { downloadQuote } from "./downloadQuote";
 import ShareQuote from "./ShareQuote";
 
-export default function QuoteBuilder({ services, initial, initialBudget = "", initialGoal = "" }) {
+export default function QuoteBuilder({ services, initial, initialSelected = [], initialBudget = "", initialGoal = "" }) {
   const [service, setService] = useState(initial);
-  const [choices, setChoices] = useState({});
+  const [choices, setChoices] = useState(() => ({ [initial]: initialSelected }));
   const [notes, setNotes] = useState("");
   const [limit, setLimit] = useState(initialBudget);
   const [goal, setGoal] = useState(initialGoal);
