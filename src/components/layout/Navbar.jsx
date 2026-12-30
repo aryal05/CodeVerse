@@ -55,7 +55,7 @@ export default function Navbar() {
         state,
         window.scrollY,
         document.documentElement.scrollHeight - window.innerHeight,
-        headerRef.current?.contains(document.activeElement),
+        headerRef.current?.querySelector(":focus-visible") != null,
       );
       if (next.hidden !== state.hidden) setHidden(next.hidden);
       state = next;

@@ -65,10 +65,10 @@
 /* Transform-only travel avoids shifting content or fighting the page scroll. */
 .site-nav {
   transform: translate3d(0, 0, 0);
-  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  transition: transform 320ms cubic-bezier(.25, .8, .25, 1), background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 .site-nav--hidden { transform: translate3d(0, calc(-100% - 32px), 0); pointer-events: none; }
-.site-nav:focus-within { transform: translate3d(0, 0, 0); pointer-events: auto; }
+.site-nav:has(:focus-visible) { transform: translate3d(0, 0, 0); pointer-events: auto; }
 .mobile-bottom-nav a { color: #61616c; }
 @media (prefers-reduced-motion: reduce) {
   .site-nav { transition: none; }

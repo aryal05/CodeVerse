@@ -5,7 +5,7 @@ export function createHeaderScrollState(y = 0) {
 
 export function advanceHeaderScroll(state, scrollY, maxScroll, keepVisible = false) {
   const y = Math.max(0, Math.min(scrollY, Math.max(0, maxScroll)));
-  if (keepVisible || y <= 96) return createHeaderScrollState(y);
+  if (keepVisible || y <= 12) return createHeaderScrollState(y);
 
   const direction = Math.sign(y - state.y);
   if (!direction) return state;

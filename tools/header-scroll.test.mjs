@@ -5,11 +5,11 @@ import { advanceHeaderScroll, createHeaderScrollState } from '../src/lib/header-
 const move = (state, y, focused = false) => advanceHeaderScroll(state, y, 2000, focused);
 
 test('header stays visible at the top and hides after deliberate downward travel', () => {
-  let state = move(createHeaderScrollState(), 90);
+  let state = move(createHeaderScrollState(), 8);
   assert.equal(state.hidden, false);
-  state = move(state, 110);
+  state = move(state, 20);
   assert.equal(state.hidden, false);
-  state = move(state, 116);
+  state = move(state, 36);
   assert.equal(state.hidden, true);
 });
 
