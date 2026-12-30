@@ -13,6 +13,10 @@ import {
   Layers3,
   FileText,
   PhoneCall,
+  Menu,
+  X,
+  ArrowUpRight,
+  ChevronRight,
 } from "lucide-react";
 
 const links = [
@@ -37,6 +41,15 @@ const isCurrentRoute = (pathname, href) =>
 export default function Navbar() {
   const pathname = usePathname();
   const headerRef = useRef(null);
+  const drawer = useRef(null);
+  const closeMenu = () => drawer.current?.close();
+  const menuButton = (
+    <button type="button" className="site-menu-trigger" aria-haspopup="dialog"
+      aria-controls="site-menu" onClick={() => drawer.current.showModal()}>
+      <Menu size={21} aria-hidden="true" />
+      Menu
+    </button>
+  );
   const [hidden, setHidden] = useState(false);
   const scrolled = useSyncExternalStore(
     subscribeToScroll,
@@ -45,6 +58,13 @@ export default function Navbar() {
   );
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1025px)");
+    desktop.addEventListener("change", closeMenu);
+    return () => desktop.removeEventListener("change", closeMenu);
+  }, []);
+
+  useEffect(() => {
+    drawer.current?.close();
     let state = createHeaderScrollState(window.scrollY);
     let frame = 0;
     setHidden(false);
@@ -98,9 +118,10 @@ export default function Navbar() {
           </nav>
 
           <div className="site-nav__actions">
-            <Link href="/quote" className="nav-cta">
-              Start a project
+            <Link href="/quote" className="nav-cta" aria-current={pathname === "/quote" ? "page" : undefined}>
+              <FileText size={17} aria-hidden="true" /> Get a quote
             </Link>
+            {pathname === "/quote" && menuButton}
             <a href="tel:+9779828556757" className="mobile-call-button" aria-label="Call CodeVerse at 9828556757">
               <span className="mobile-call-button__ring" aria-hidden="true" />
               <PhoneCall aria-hidden="true" />
@@ -109,8 +130,8 @@ export default function Navbar() {
         </div>
       </header>
 
-      {pathname !== "/quote" && <nav className="mobile-bottom-nav" aria-label="Mobile navigation" style={{gridTemplateColumns:"repeat(7,minmax(0,1fr))"}}>
-        {links.map(({ href, label, icon: Icon }) => {
+      {pathname !== "/quote" && <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        {links.filter(({ href }) => href === "/" || href === "/services").map(({ href, label, icon: Icon }) => {
           const active = isCurrentRoute(pathname, href);
           return (
             <Link key={href} href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
@@ -123,7 +144,34 @@ export default function Navbar() {
           <span className="mobile-bottom-nav__icon"><FileText aria-hidden="true" /></span>
           <span>Quote</span>
         </Link>
+        {menuButton}
       </nav>}
+
+      <dialog ref={drawer} id="site-menu" aria-label="Site menu"
+        onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
+        <div className="site-menu-panel">
+          <div className="site-menu-head">
+            <span role="img" aria-label="CodeVerse" />
+            <button type="button" onClick={closeMenu} aria-label="Close menu"><X size={20} /></button>
+          </div>
+          <nav aria-label="All pages">
+            {links.map(({ href, label, icon: Icon }) => (
+              <Link key={href} href={href} onClick={closeMenu}
+                aria-current={isCurrentRoute(pathname, href) ? "page" : undefined}>
+                <Icon size={19} aria-hidden="true" />{label}<ChevronRight size={16} aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
+          <Link className="site-menu-quote" href="/quote" onClick={closeMenu}>
+            <FileText size={20} aria-hidden="true" />
+            {pathname === "/quote" ? "Back to quote" : "Get a quote"}
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </Link>
+          <a className="site-menu-phone" href="tel:+9779828556757">
+            <PhoneCall size={16} aria-hidden="true" /> +977 9828556757
+          </a>
+        </div>
+      </dialog>
     </>
   );
 }
