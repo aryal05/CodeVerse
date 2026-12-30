@@ -76,16 +76,6 @@
 
 }
 /* Three real controls share the circuit and the layered composition. */
-.connections { position:absolute; z-index:4; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; color:var(--hero-line); }
-.connections g { transition:color .35s; }
-.connections g[data-active='true'] { color:var(--hero-blue); }
-.connections path { fill:none; stroke:currentColor; stroke-width:1.25; vector-effect:non-scaling-stroke; }
-.connections .wireBase { opacity:.45; }
-.connections g[data-active='true'] .wireBase { opacity:.65; }
-.connections .connectionEnd { stroke:var(--hero-blue); fill:#fff; }
-.connections circle { fill:#fff; stroke:currentColor; stroke-width:1.5; }
-.connections .wirePulse { stroke-dasharray:3 97; stroke-dashoffset:100; opacity:0; animation:wireFlow 3.6s linear infinite; }
-.connections g:not([data-active='true']) .wirePulse { display:none; }
 .layerStack { position:absolute; inset:0; perspective:1000px; pointer-events:none; }
 .layerCard { position:absolute; top:calc(40% + var(--stack-position) * 13%); left:65%; width:clamp(82px,20vw,260px); height:clamp(76px,11.5vw,150px); transform:translate(-50%,-50%) rotate(-12deg) skewX(8deg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; pointer-events:auto; cursor:pointer; border:1px solid var(--hero-line); border-radius:28px; background:linear-gradient(145deg,#fff,#f5f5f7); color:var(--hero-ink); box-shadow:0 8px 0 -1px #f5f5f7,0 9px 0 var(--hero-line),0 27px 38px -20px #17171b30; transition:top .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .3s; z-index:calc(3 - var(--stack-position)); }
 .layerCard[data-active='true'] { z-index:5; transform:translate(-50%,calc(-50% - 14px)) rotate(-8deg) skewX(5deg); border-color:var(--hero-blue); box-shadow:0 8px 0 -1px #f5f5f7,0 9px 0 #2563eb40,0 30px 48px -20px #2563eb30; }
@@ -94,12 +84,9 @@
 .layerIcon { position:absolute; top:13px; right:16px; width:15px; height:15px; transition:color .3s; }
 .layerCard[data-active='true'] .layerIcon { color:var(--hero-blue); }
 .layerLabel { position:absolute; top:14px; left:43px; font-size:.6875rem; font-weight:500; letter-spacing:.03em; }
-.layerPort { position:absolute; width:6px; height:6px; left:-4px; top:50%; border:1px solid var(--hero-line); border-radius:50%; background:#fff; }
-.layerCard[data-active='true'] .layerPort { border-color:var(--hero-blue); background:var(--hero-blue); box-shadow:0 0 0 4px #2563eb12; }
 .layerDetail { position:absolute; left:36%; right:0; bottom:5%; text-align:center; pointer-events:none; }
 .layerDetail>span { color:var(--hero-blue); font-size:.625rem; letter-spacing:.1em; text-transform:uppercase; }
 .layerDetail p { margin-top:7px; color:var(--hero-muted); font-size:.75rem; }
-@keyframes wireFlow { 0% { stroke-dashoffset:100; opacity:0; } 12%,78% { opacity:.9; } 90%,100% { stroke-dashoffset:0; opacity:0; } }
 @media(max-width:1100px) { .layerCard { border-radius:22px; gap:9px; } }
 
 /* Small interface previews distinguish each project type in the stack. */
@@ -237,7 +224,7 @@
  .marqueeGroup li { gap:18px; min-height:24px; font-size:.5625rem; }
  .railLink { min-height:24px; }
 }
-@media(prefers-reduced-motion:reduce) { .hero *,.hero *::before,.hero *::after { animation:none!important; transition:none!important; } .connections .wirePulse { display:none; } }
+@media(prefers-reduced-motion:reduce) { .hero *,.hero *::before,.hero *::after { animation:none!important; transition:none!important; } }
 @media(prefers-reduced-motion:reduce) {
  .marqueeViewport { overflow-x:auto; mask-image:none; }
  .marqueeGroup[aria-hidden='true'],.marqueeToggle { display:none; }
@@ -324,3 +311,58 @@
 }
 
 .hero[data-paused="true"] * { animation-play-state: paused; }
+
+/* One half swing per story. The suspension and cards share a single pivot. */
+.layerStack {
+  --pivot: 58%;
+  --card-width: clamp(150px, 20vw, 260px);
+  --card-height: min(27cqh, 150px);
+  --angle: 12deg;
+  inset: 6% 0 0;
+  transform-origin: var(--pivot) 0;
+  animation: swing 4.2s cubic-bezier(.37,0,.63,1) infinite alternate;
+}
+@keyframes swing {
+  from { transform: rotate(calc(-1 * var(--angle))); }
+  to { transform: rotate(var(--angle)); }
+}
+.layerStack[data-resting="true"],.layerStack:has(:focus-visible) { animation-play-state:paused; }
+.hinge, .cords { position:absolute; left:var(--pivot); top:0; transform:translateX(-50%); }
+.hinge {
+  width:14px; height:14px; border-radius:50%; background:var(--hero-blue);
+  border:3px solid white; box-shadow:0 0 0 1px #bbcafa,0 0 0 7px #2563eb0c;
+  transform:translate(-50%,-50%);
+}
+.cords { width:calc(var(--card-width) * .68); height:calc(40% - var(--card-height) / 2 + 5px); color:#7799ee; overflow:visible; }
+.layerStack .layerCard {
+  top:calc(40% + var(--stack-position) * 11%);
+  left:var(--pivot);
+  width:var(--card-width);
+  height:var(--card-height);
+  transform:translate(-50%,-50%) scale(calc(1 - var(--stack-position) * .05));
+}
+.messages { display:grid; margin-bottom:12px; }
+.messages p { grid-area:1/1; }
+.messages [aria-hidden=true] { visibility:hidden; }
+.motionButton {
+  position:absolute; z-index:8; top:2%; right:0; width:38px; height:38px;
+  border-radius:50%; border:1px solid var(--hero-line); background:white;
+  color:var(--hero-muted); display:grid; place-items:center;
+}
+.layerDetail { left:16%; right:0; bottom:1%; }
+@media (max-width:767px) {
+  .layerStack { --pivot:55%; --card-width:min(24vw,130px); --card-height:min(22vw,25cqh); --angle:6deg; }
+  .motionButton { width:32px; height:32px; top:0; }
+  .messages { margin-bottom:7px; }
+  .layerDetail { left:0; }
+}
+@media (max-height:540px) {
+  .layerStack { --card-height: min(27cqh,75px); --card-width:min(22vw,125px); --angle:6deg; }
+  .layerDetail { display:none; }
+  .messages { margin-bottom:4px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .messages [aria-hidden=false] { animation: storyIn .42s ease-out; }
+  @keyframes storyIn { from { opacity:.3; transform:translateX(8px); } }
+}
+@media(prefers-reduced-motion:reduce) { .motionButton { display:none; } }

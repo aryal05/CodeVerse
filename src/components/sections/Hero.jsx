@@ -7,9 +7,9 @@ import { BASE_PRICE, money } from "@/lib/quote.mjs";
 import styles from "./Hero.module.css";
 
 const projectTypes = [
-  { Icon: Globe2, label: "Website", word: "evolve", prefix: "ev", suffix: "lve", detail: "A home for your next big idea", preview: "website" },
-  { Icon: Store, label: "POS", word: "grow", prefix: "gr", suffix: "w", detail: "Every sale. Everything in sync.", preview: "pos" },
-  { Icon: LayoutDashboard, label: "Management", word: "organize", prefix: "", suffix: "rganize", detail: "Your business, working together", preview: "management" },
+  { Icon: Globe2, label: "Website", message: "Your website represents your business. We design it to show what sets you apart.", word: "evolve", prefix: "ev", suffix: "lve", detail: "A home for your next big idea", preview: "website" },
+  { Icon: Store, label: "POS", message: "From the first order to the receipt, we make checkout feel like your brand.", word: "grow", prefix: "gr", suffix: "w", detail: "Every sale. Everything in sync.", preview: "pos" },
+  { Icon: LayoutDashboard, label: "Management", message: "We build software around the way your team serves your customers.", word: "organize", prefix: "", suffix: "rganize", detail: "Your business, working together", preview: "management" },
 ];
 
 const approach = [
@@ -43,7 +43,7 @@ export default function Hero({ projects = [] }) {
   const marqueeItems = clients.length ? clients : ['Websites', 'Web applications', 'POS systems', 'Business management', 'Digital experiences'];
   const [marqueePaused, setMarqueePaused] = useState(false);
   const [activeLayer, setActiveLayer] = useState(0);
-  const connections = useRef(null);
+  const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
@@ -52,22 +52,10 @@ export default function Hero({ projects = [] }) {
   }, []);
   const [wordSizes, setWordSizes] = useState([]);
   const gridRef = useRef(null);
-  const wordRef = useRef(null);
-  const sceneRef = useRef(null);
   const wordMeasureRef = useRef(null);
   const activeProject = projectTypes[activeLayer];
   const nextProject = () => setActiveLayer(current => (current + 1) % projectTypes.length);
   const selectProject = index => setActiveLayer(index);
-
-  // Give each selected card and its matching word a full three seconds.
-  // Manual selection restarts the countdown without stopping the loop.
-  useEffect(() => {
-    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => {
-      setActiveLayer(current => (current + 1) % projectTypes.length);
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, [activeLayer, inView]);
 
   // Measure the actual typeface so the same switch lands exactly in each "o" slot.
   useEffect(() => {
@@ -90,58 +78,6 @@ export default function Hero({ projects = [] }) {
     return () => { disposed = true; observer.disconnect(); };
   }, []);
 
-  useEffect(() => {
-    const grid = gridRef.current;
-    const wordElement = wordRef.current;
-    const sceneElement = sceneRef.current;
-    if (!inView || !grid || !wordElement || !sceneElement) return;
-    let frame = 0;
-    const svg = connections.current;
-    const ports = [...grid.querySelectorAll('[data-layer-port]')];
-    const lines = [...svg.querySelectorAll("g")];
-    let until = 0;
-    let disposed = false;
-    const measure = () => {
-      if (disposed || !grid.isConnected || !wordElement.isConnected || !sceneElement.isConnected) return;
-      const bounds = grid.getBoundingClientRect();
-      const word = wordElement.getBoundingClientRect();
-      const scene = sceneElement.getBoundingClientRect();
-      const end = { x: word.right - bounds.left + 8, y: word.top - bounds.top + word.height * .72 };
-      const wires = ports.map((port, index) => {
-        const point = port.getBoundingClientRect();
-        const x = point.left + point.width / 2 - bounds.left;
-        const y = point.top + point.height / 2 - bounds.top;
-        const bus = Math.max(end.x + 12, Math.min(x - 12, scene.left - bounds.left + (index - 1) * (bounds.width < 600 ? 4 : 9)));
-        const radius = Math.min(14, Math.abs(y - end.y) / 2, Math.max(2, (x - bus) / 2));
-        const direction = y > end.y ? 1 : -1;
-        return { x, y, path: 'M '+x+' '+y+' H '+(bus+radius)+' Q '+bus+' '+y+' '+bus+' '+(y-direction*radius)+' V '+(end.y+direction*radius)+' Q '+bus+' '+end.y+' '+(bus-radius)+' '+end.y+' H '+end.x };
-      });
-      // Update only the SVG during transitions. Avoid rendering the entire hero per frame.
-      wires.forEach(({x, y, path}, index) => {
-        const [base, pulse, dot] = lines[index].children;
-        if (base.getAttribute("d") === path) return;
-        base.setAttribute("d", path);
-        pulse.setAttribute("d", path);
-        dot.setAttribute("cx", x);
-        dot.setAttribute("cy", y);
-      });
-      svg.lastElementChild.setAttribute("cx", end.x);
-      svg.lastElementChild.setAttribute("cy", end.y);
-      if (performance.now() < until) frame = requestAnimationFrame(measure);
-    };
-    const refresh = () => {
-      if (disposed || !grid.isConnected || !wordElement.isConnected || !sceneElement.isConnected) return;
-      cancelAnimationFrame(frame);
-      until = performance.now() + 750;
-      frame = requestAnimationFrame(measure);
-    };
-    const observer = new ResizeObserver(refresh);
-    observer.observe(grid);
-    observer.observe(wordElement);
-    refresh();
-    document.fonts.ready.then(() => { if (!disposed) refresh(); });
-    return () => { disposed = true; observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [activeLayer, inView]);
 
   return (
     <section className={styles.hero} data-paused={!inView} aria-labelledby="hero-title">
@@ -151,21 +87,10 @@ export default function Hero({ projects = [] }) {
           <span className={styles.origin}>Kathmandu, Nepal / Built for everywhere</span>
         </div>
         <div ref={gridRef} className={styles.mainGrid}>
-          <svg ref={connections} className={styles.connections} aria-hidden="true">
-            {projectTypes.map((project, index) => (
-              <g key={project.label} data-active={activeLayer === index}>
-                <path className={styles.wireBase} />
-                <path className={styles.wirePulse} pathLength="100" />
-                <circle r="2.5" />
-              </g>
-            ))}
-            <circle className={styles.connectionEnd} r="3" />
-          </svg>
           <div className={styles.intro}>
             <h1 id="hero-title" className={styles.title} aria-label={`Built to ${activeProject.word}.`}>
               <span className={styles.titleLead} aria-hidden="true">Built to</span>
               <button
-                ref={wordRef}
                 type="button"
                 className={styles.word}
                 style={{ '--switch-step': activeLayer, '--prefix-width': wordSizes[activeLayer] ? `${wordSizes[activeLayer].prefix}px` : undefined, width: wordSizes[activeLayer]?.width }}
@@ -186,14 +111,21 @@ export default function Hero({ projects = [] }) {
                 {projectTypes.map(project => <span key={project.word} className={styles.wordMeasure}><span>{project.prefix}</span><span className={styles.wordSwitch} /><span className={styles.wordSuffix}>{project.suffix}<span className={styles.wordPeriod}>.</span></span></span>)}
               </span>
             </h1>
-            <p className={styles.description}>Websites, online stores and software built for your business. <strong>From {money(BASE_PRICE)}.</strong> Get an instant estimate without signing up.</p>
+            <div className={styles.description}>
+              <div className={styles.messages}>
+                {projectTypes.map(({message, label}, index) => (
+                  <p key={label} aria-hidden={index !== activeLayer}>{message}</p>
+                ))}
+              </div>
+              <strong>From {money(BASE_PRICE)}</strong>
+            </div>
             <div className={styles.actions}>
               <Link href="/quote" className={styles.primary}>Get my quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link prefetch={false} href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>
           </div>
-          <div ref={sceneRef} className={styles.orbitScene} data-layer={activeLayer}>
+          <div className={styles.orbitScene} data-layer={activeLayer}>
             <svg className={styles.network} viewBox="0 0 600 520" aria-hidden="true">
               <path d="M12 160 118 55 224 89 356 17 490 86 586 48M24 433 112 384 262 483 379 421 540 495"/>
               {[[12,160],[118,55],[224,89],[356,17],[490,86],[586,48],[24,433],[112,384],[262,483],[379,421],[540,495]].map(([x,y],index) =>
@@ -208,15 +140,23 @@ export default function Hero({ projects = [] }) {
                 </div>
               ))}
             </div>
-            <div className={styles.layerStack} role="group" aria-label="Explore project previews">
+            <div className={styles.layerStack} role="group" aria-label="Explore project previews"
+              data-resting={paused || !inView}
+              onAnimationIteration={event => { if (event.target === event.currentTarget) nextProject(); }}>
+              <svg className={styles.cords} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 100 50 0 97 100" fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
+              </svg>
+              <span className={styles.hinge} aria-hidden="true" />
               {projectTypes.map(({ Icon, label, preview }, index) => <button key={label} type="button" className={styles.layerCard} style={{ '--stack-position': (index - activeLayer + projectTypes.length) % projectTypes.length }} data-active={activeLayer === index} aria-label={`Show ${label} preview`} aria-pressed={activeLayer === index} aria-controls="hero-layer-detail" onFocus={() => selectProject(index)} onClick={() => selectProject(index)}>
                 <span className={styles.layerNumber}>0{index + 1}</span>
                 <Icon className={styles.layerIcon} strokeWidth={1.4} aria-hidden="true" />
                 <span className={styles.layerLabel}>{label}</span>
                 <ProjectPreview type={preview} />
-                <span className={styles.layerPort} data-layer-port aria-hidden="true" />
               </button>)}
             </div>
+            <button className={styles.motionButton} type="button" aria-label={paused ? "Resume project animation" : "Pause project animation"} onClick={() => setPaused(value => !value)}>
+              {paused ? <Play size={14} /> : <Pause size={14} />}
+            </button>
             <div id="hero-layer-detail" className={styles.layerDetail} aria-live="off"><span>0{activeLayer + 1} / {projectTypes[activeLayer].label}</span><p>{projectTypes[activeLayer].detail}</p></div>
 
           </div>
