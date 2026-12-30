@@ -56,14 +56,12 @@
 .serviceRail { flex-shrink:0; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:24px; border-top:1px solid var(--hero-line); padding:16px 0 18px; color:var(--hero-muted); background:#fff; }
 .railHeading { display:flex; align-items:center; gap:10px; }
 .railHeading>span { font-size:.625rem; text-transform:uppercase; letter-spacing:.09em; white-space:nowrap; }
-.marqueeToggle { display:grid; place-items:center; flex-shrink:0; width:28px; height:28px; padding:0; border:1px solid var(--hero-line); border-radius:50%; color:var(--hero-muted); background:#fff; cursor:pointer; transition:color .2s,border-color .2s; }
-.marqueeToggle:hover { color:var(--hero-blue); border-color:var(--hero-blue); }
 .marqueeViewport { min-width:0; overflow:hidden; container-type:inline-size; mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
 .marqueeTrack { display:flex; width:max-content; animation:clientMarquee var(--marquee-duration,32s) linear infinite; }
 .marqueeGroup { display:flex; flex:0 0 auto; align-items:center; justify-content:space-around; gap:36px; min-width:100cqw; margin:0; padding:0 18px; list-style:none; }
 .marqueeGroup li { display:flex; flex-shrink:0; align-items:center; gap:36px; min-height:44px; white-space:nowrap; color:var(--hero-ink); font-size:.875rem; font-weight:550; letter-spacing:-.015em; }
 .marqueeSpark { color:var(--hero-blue); font-size:.75rem; }
-.marqueeViewport[data-paused='true'] .marqueeTrack { animation-play-state:paused; }
+.marqueeViewport:focus-within .marqueeTrack { animation-play-state:paused; }
 @media(hover:hover) { .marqueeViewport:hover .marqueeTrack { animation-play-state:paused; } }
 .railLink { display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; min-height:44px; font-size:.75rem; white-space:nowrap; }
 .railLink:hover { color:var(--hero-blue); }
@@ -180,7 +178,6 @@
  .serviceRail { grid-template-columns:1fr auto; gap:0 8px; padding:7px 0 0; }
  .railHeading { gap:8px; }
  .railHeading>span { font-size:.5rem; letter-spacing:.06em; }
- .marqueeToggle { width:24px; height:24px; }
  .marqueeViewport { grid-column:1 / -1; grid-row:2; }
  .marqueeGroup { gap:22px; padding-inline:11px; }
  .marqueeGroup li { gap:22px; min-height:32px; font-size:.6875rem; }
@@ -227,7 +224,7 @@
 @media(prefers-reduced-motion:reduce) { .hero *,.hero *::before,.hero *::after { animation:none!important; transition:none!important; } }
 @media(prefers-reduced-motion:reduce) {
  .marqueeViewport { overflow-x:auto; mask-image:none; }
- .marqueeGroup[aria-hidden='true'],.marqueeToggle { display:none; }
+ .marqueeGroup[aria-hidden='true'] { display:none; }
 }
 
 @media(min-width:568px) and (max-width:1024px) and (max-height:380px) {
@@ -326,7 +323,7 @@
   from { transform: rotate(calc(-1 * var(--angle))); }
   to { transform: rotate(var(--angle)); }
 }
-.layerStack[data-resting="true"],.layerStack:has(:focus-visible) { animation-play-state:paused; }
+.layerStack[data-resting="true"],.layerStack:focus-within { animation-play-state:paused; }
 .hinge, .cords { position:absolute; left:var(--pivot); top:0; transform:translateX(-50%); }
 .hinge {
   width:14px; height:14px; border-radius:50%; background:var(--hero-blue);
@@ -344,15 +341,9 @@
 .messages { display:grid; margin-bottom:12px; }
 .messages p { grid-area:1/1; }
 .messages [aria-hidden=true] { visibility:hidden; }
-.motionButton {
-  position:absolute; z-index:8; top:2%; right:0; width:38px; height:38px;
-  border-radius:50%; border:1px solid var(--hero-line); background:white;
-  color:var(--hero-muted); display:grid; place-items:center;
-}
 .layerDetail { left:16%; right:0; bottom:1%; }
 @media (max-width:767px) {
   .layerStack { --pivot:55%; --card-width:min(24vw,130px); --card-height:min(22vw,25cqh); --angle:6deg; }
-  .motionButton { width:32px; height:32px; top:0; }
   .messages { margin-bottom:7px; }
   .layerDetail { left:0; }
 }
@@ -365,4 +356,3 @@
   .messages [aria-hidden=false] { animation: storyIn .42s ease-out; }
   @keyframes storyIn { from { opacity:.3; transform:translateX(8px); } }
 }
-@media(prefers-reduced-motion:reduce) { .motionButton { display:none; } }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, Globe2, Layers3, LayoutDashboard, Palette, Pause, Play, ShoppingBag, Store } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Globe2, Layers3, LayoutDashboard, Palette, ShoppingBag, Store } from "lucide-react";
 import { BASE_PRICE, money } from "@/lib/quote.mjs";
 import styles from "./Hero.module.css";
 
@@ -41,9 +41,7 @@ export default function Hero({ projects = [] }) {
     .map(name => /^fitnation\b/i.test(name) ? "Forge Athletics" : name);
   const clients = [...new Set(names)];
   const marqueeItems = clients.length ? clients : ['Websites', 'Web applications', 'POS systems', 'Business management', 'Digital experiences'];
-  const [marqueePaused, setMarqueePaused] = useState(false);
   const [activeLayer, setActiveLayer] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
@@ -141,7 +139,7 @@ export default function Hero({ projects = [] }) {
               ))}
             </div>
             <div className={styles.layerStack} role="group" aria-label="Explore project previews"
-              data-resting={paused || !inView}
+              data-resting={!inView}
               onAnimationIteration={event => { if (event.target === event.currentTarget) nextProject(); }}>
               <svg className={styles.cords} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M3 100 50 0 97 100" fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
@@ -154,9 +152,6 @@ export default function Hero({ projects = [] }) {
                 <ProjectPreview type={preview} />
               </button>)}
             </div>
-            <button className={styles.motionButton} type="button" aria-label={paused ? "Resume project animation" : "Pause project animation"} onClick={() => setPaused(value => !value)}>
-              {paused ? <Play size={14} /> : <Pause size={14} />}
-            </button>
             <div id="hero-layer-detail" className={styles.layerDetail} aria-live="off"><span>0{activeLayer + 1} / {projectTypes[activeLayer].label}</span><p>{projectTypes[activeLayer].detail}</p></div>
 
           </div>
@@ -165,11 +160,8 @@ export default function Hero({ projects = [] }) {
       <div className={styles.serviceRail} role="region" aria-label={clients.length ? "Built with CodeVerse: project clients" : "CodeVerse expertise"}>
         <div className={styles.railHeading}>
           <span>{clients.length ? "Built with CodeVerse" : "From idea to impact"}</span>
-          <button type="button" className={styles.marqueeToggle} onClick={() => setMarqueePaused(paused => !paused)} aria-label={marqueePaused ? 'Resume client marquee' : 'Pause client marquee'} aria-pressed={marqueePaused} aria-controls="hero-client-marquee">
-            {marqueePaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-          </button>
         </div>
-        <div id="hero-client-marquee" className={styles.marqueeViewport} data-paused={marqueePaused}>
+        <div id="hero-client-marquee" className={styles.marqueeViewport} tabIndex={0}>
           <div className={styles.marqueeTrack} style={{ '--marquee-duration': `${Math.max(24, marqueeItems.join('').length * .28)}s` }}>
             {[0, 1].map(copy => <ul key={copy} className={styles.marqueeGroup} aria-hidden={copy === 1 ? true : undefined}>
               {marqueeItems.map(name => <li key={name}><span className={styles.marqueeSpark} aria-hidden="true">✦</span><span>{name}</span></li>)}
