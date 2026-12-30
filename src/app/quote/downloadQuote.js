@@ -13,7 +13,7 @@ async function renderQuote({ project, items, total }) {
   let y = 0;
   function header() {
     pdf.setFillColor(241, 243, 253);
-    pdf.rect(0, 0, 210, 37, "F");
+    pdf.rect(0, 0, 210, 39, "F");
     const ratio = Math.min(24 / logo.naturalWidth, 24 / logo.naturalHeight);
     pdf.addImage(logo, "PNG", margin, 7, logo.naturalWidth * ratio, logo.naturalHeight * ratio);
     pdf.setTextColor(24, 30, 54);
@@ -22,10 +22,14 @@ async function renderQuote({ project, items, total }) {
     pdf.text(SITE_NAME, 48, 17);
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(10);
-    pdf.text("Kathmandu, Nepal  |  +977 9828556757", 48, 25);
+    pdf.text("New Baneshwor, Kathmandu", 48, 25);
+    const contactX = margin + width;
+    pdf.textWithLink("codeversebuild@gmail.com", contactX, 13, { align: "right", url: "mailto:codeversebuild@gmail.com" });
+    pdf.textWithLink("Phone  +977 976-245-4572", contactX, 20, { align: "right", url: "tel:+9779762454572" });
+    pdf.textWithLink("WhatsApp  +977 982-855-6757", contactX, 27, { align: "right", url: "https://wa.me/9779828556757" });
     pdf.setFillColor(74, 62, 194);
-    pdf.rect(0, 36, 210, 1, "F");
-    y = 49;
+    pdf.rect(0, 38, 210, 0.7, "F");
+    y = 53;
   }
   function space(height) {
     if (y + height > 279) { pdf.addPage(); header(); }
@@ -111,7 +115,7 @@ async function renderQuote({ project, items, total }) {
     pdf.setTextColor(80,85,106);
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(9);
-    pdf.text("CodeVerse Build   |   Kathmandu, Nepal", margin, 289);
+    pdf.text("CodeVerse Build   |   Feature and pricing quote", margin, 289);
     pdf.text(page + " / " + pages,192,289,{align:"right"});
   }
   const name = "CodeVerse-Build-" + project.name.replace(/[^a-z0-9]+/gi, "-") + "-Quote.pdf";
