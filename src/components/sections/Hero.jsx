@@ -21,6 +21,16 @@ const approach = [
 function BrandMolecule() {
   return (
     <svg className={styles.molecule} viewBox="-600 -180 1200 360" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="cv-pearl" cx="31%" cy="23%" r="80%">
+          <stop stopColor="#fff" /><stop offset=".32" stopColor="#a4ccff" />
+          <stop offset=".76" stopColor="#5378f8" /><stop offset="1" stopColor="#3730ad" />
+        </radialGradient>
+        <radialGradient id="cv-aura">
+          <stop stopColor="#94baff" stopOpacity=".44" /><stop offset="1" stopColor="#ecf3ff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="0" cy="-37" rx="200" ry="90" fill="url(#cv-aura)" />
       <g className={styles.branches}>
         {[-1, 1].map(side => (
           <g key={side} transform={`scale(${side} 1)`}>
@@ -33,8 +43,36 @@ function BrandMolecule() {
             </g>
             <path className={styles.signal} pathLength="100" d="M32 -42H114L154 7H214L245 -46H307L338 7H400L431 -46H493L524 7H584" />
             {[[62,-73,3],[96,-11,4],[114,-42,5],[154,7,7],[129,61,5],[214,7,5],[307,-46,6],[338,7,5],[400,7,7],[431,60,4],[493,-46,5],[524,7,4]].map(([x,y,r]) =>
-              <circle key={x} className={styles.atom} cx={x} cy={y} r={r} style={{animationDelay: -x / 80 + "s"}} />
+              <circle key={x} className={styles.atom} cx={x} cy={y} r={r * 1.22} style={{animationDelay: -x / 80 + "s"}} />
             )}
+          </g>
+        ))}
+      </g>
+      <g className={styles.values}>
+        {[
+          ["Trust", "M-17 0L-5 12 18 -12"],
+          ["Clarity", "M-22 0Q0 -29 22 0Q0 29 -22 0ZM7 0A7 7 0 1 1 -7 0A7 7 0 1 1 7 0"],
+          ["Care", "M0 17L-17 0C-30 -16 -8 -24 0 -12C8 -24 30 -16 17 0Z"],
+        ].map(([word, symbol], index) => (
+          <g key={word} className={styles.value} style={{ animationDelay: index * 4.2 + "s" }}>
+            <text x="-276" y="15" textAnchor="middle">{word}</text>
+            <path transform="translate(276 7)" d={symbol} />
+          </g>
+        ))}
+      </g>
+      <g transform="translate(0 -39)">
+        {[-24, 24].map(angle => (
+          <g key={angle} transform={`rotate(${angle})`}>
+            <ellipse className={styles.shell} rx="88" ry="22" />
+            <g transform="scale(1 .25)">
+              <g className={styles.electron} style={{animationDirection: angle > 0 ? "reverse" : "normal"}}>
+                <g transform="translate(88 0)">
+                  <g className={styles.electron} style={{animationDirection: angle > 0 ? "normal" : "reverse"}}>
+                    <circle r="6" fill="url(#cv-pearl)" transform="scale(1 4)" />
+                  </g>
+                </g>
+              </g>
+            </g>
           </g>
         ))}
       </g>
