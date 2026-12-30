@@ -1,5 +1,6 @@
 // One-time project and implementation fees in Nepalese rupees.
 export const BASE_PRICE = 30000;
+export const MANAGEMENT_BASE = 45000;
 export const money = value => `NPR ${value.toLocaleString("en-US")}`;
 
 function feature(id, name, price, group, detail) {
@@ -27,33 +28,61 @@ const profiles = [
   [/mobile|app development/i, ["Core application screens", "Navigation", "Device testing"], [accounts, payments, mail]],
 ];
 const webSpecialties = [
+  { id: "hotel", name: "Hotel", included: ["Room and rate listings", "Amenities and photo gallery", "Stay enquiry form and responsive pages"], extras: [{ ...booking, name: "Online room reservations", detail: "Let guests reserve an available room for their stay." }, payments, language, mail] },
   { id: "travel-agency", name: "Travel agency", included: ["Tour package listings and destinations", "Package enquiry form", "Responsive pages and basic SEO"], extras: [{ ...booking, name: "Tour reservations", detail: "Accept bookings for a selected package and travel date." }, payments, language, mail] },
   { id: "trekking", name: "Trekking", included: ["Trek listings with difficulty and duration", "Day-by-day itineraries", "Trip enquiries and mobile-friendly pages"], extras: [{ ...booking, name: "Group departure booking", detail: "Reserve places on a scheduled trek." }, payments, language, mail] },
   { id: "vehicle-rental", name: "Vehicle rental", included: ["Fleet listings with rates and specifications", "Pickup and return enquiry form", "Responsive vehicle detail pages"], extras: [{ ...booking, name: "Fleet availability and reservations", detail: "Reserve a vehicle for a date range and block overlapping bookings." }, payments, mail, reports] },
 ];
 const softwareSpecialties = [
-  { id: "crm", name: "CRM", included: ["Customer and contact records", "Lead pipeline and deal stages", "Sales activities and team access"], extras: [mail, reports, approvals] },
+  { id: "crm", name: "CRM", included: ["Customer and contact records", "Activity history", "Team access"], extras: [mail, approvals] },
   { id: "custom-software", name: "Custom software", included: ["Requirements review for one core workflow", "Record entry and status tracking", "Testing and team handover"], extras: [approvals, reports, mail, accounts] },
 ];
+const managementModules = [
+  feature("invoicing", "Invoicing and billing", 8000, "Management modules", "Create itemized invoices, record payments and track balances."),
+  feature("sales-reports", "Sales reporting", 10000, "Management modules", "Track sales by period, compare performance and export summaries."),
+  feature("leads", "Lead tracking", 7000, "Management modules", "Assign enquiries, schedule follow-ups and move deals through a pipeline."),
+];
+const industryRecords = {
+  hotel: "Room and guest records",
+  "travel-agency": "Trip and traveller records",
+  trekking: "Departure, guide and group records",
+  "vehicle-rental": "Fleet and renter records",
+};
+const industrySystems = webSpecialties.map(({ id, name }) => ({
+  id, name, included: [industryRecords[id], "Staff dashboard and activity counts", "Role-based team access"], extras: [mail, approvals],
+}));
 export function specialtiesFor(service) {
   if (/web.development|website|web.design/i.test(service)) return webSpecialties;
-  if (/management/i.test(service)) return softwareSpecialties;
+  if (/management/i.test(service)) return [...industrySystems, ...softwareSpecialties];
   return [];
 }
-export function projectFor(service, specialty = "") {
+export function projectFor(service, specialty = "", withWebsite = false) {
   const option = specialtiesFor(service).find(item => item.id === specialty);
-  if (option) return { name: service + " / " + option.name, base: BASE_PRICE, included: option.included, extras: option.extras };
   const match = profiles.find(([pattern]) => pattern.test(service));
-  return { name: service, base: BASE_PRICE, included: match?.[1] || ["Requirements review", "Core workflow design", "Testing and handover"], extras: match?.[2] || [booking, payments, accounts, mail, reports] };
+  const management = /management/i.test(service);
+  const name = option ? service + " / " + option.name : service;
+  const included = option?.included || match?.[1] || ["Requirements review", "Core workflow design", "Testing and handover"];
+  const extras = option?.extras || match?.[2] || [booking, payments, accounts, mail, reports];
+  const fees = [{ id: "base", name: management ? "Management system setup" : "Base project", price: management ? MANAGEMENT_BASE : BASE_PRICE }];
+  const project = { name, included, fees, base: fees[0].price, extras: management ? [...managementModules, ...extras.filter(item => item.id !== "reports")] : extras };
+  if (management && withWebsite) {
+    const website = projectFor("Web Development", specialty);
+    fees.push({ id: "website", name: "Basic website", price: website.base });
+    project.name += " + website";
+    project.base += website.base;
+    project.included = [...included, ...website.included];
+    project.extras = [...project.extras, ...website.extras.filter(item => !project.extras.some(existing => existing.id === item.id))];
+  }
+  return project;
 }
-export function buildQuote(service, ids, notes = "", specialty = "") {
-  const project = projectFor(service, specialty);
+export function buildQuote(service, ids, notes = "", specialty = "", withWebsite = false) {
+  const project = projectFor(service, specialty, withWebsite);
   const items = project.extras.filter(item => ids.includes(item.id));
   const total = items.reduce((sum, item) => sum + item.price, project.base);
   const message = [
     "Hello CodeVerse! I'd like to discuss this project quote.",
     `Service: ${project.name}`,
-    `Included: ${project.included.join(", ")}`, `Base project: ${money(project.base)}`,
+    `Included: ${project.included.join(", ")}`, ...project.fees.map(fee => `${fee.name}: ${money(fee.price)}`),
     ...items.map(item => `${item.name}: ${money(item.price)}`),
     `Estimated total: ${money(total)}`, notes.trim() && `Project notes: ${notes.trim()}`,
   ].filter(Boolean).join("\n");

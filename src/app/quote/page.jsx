@@ -18,6 +18,7 @@ export default async function QuotePage({ searchParams }) {
   const { service, addons, specialty } = await searchParams;
   const initial = services.find(option => option.value === service) || services[0];
   const requested = new Set(typeof addons === "string" ? addons.split(",") : []);
+  if (initial.value === "business-management" && requested.has("reports")) requested.add("sales-reports");
   const variant = specialtiesFor(initial.label).find(item => item.id === specialty)?.id || "";
   const selected = projectFor(initial.label, variant).extras.filter(item => requested.has(item.id)).map(item => item.id);
   return <QuoteBuilder key={[initial.value, variant, ...selected].join(":")} services={services} initial={initial.value} initialSpecialty={variant} initialSelected={selected} />;

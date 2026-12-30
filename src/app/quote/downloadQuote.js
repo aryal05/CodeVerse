@@ -91,7 +91,7 @@ async function renderQuote({ project, items, total, notes, goal, budget }) {
   section("Project scope");
   project.included.forEach(item => line("- " + item, 10));
   section("One-time project fees");
-  priceRow("Base project", project.base);
+  project.fees.forEach(fee => priceRow(fee.name, fee.price));
   items.forEach(item => priceRow(item.name, item.price));
   space(19);
   pdf.setFillColor(37, 40, 78);

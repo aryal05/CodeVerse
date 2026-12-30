@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check, Download } from "lucide-react";
-import { BASE_PRICE, buildQuote, money, specialtiesFor } from "@/lib/quote.mjs";
+import { BASE_PRICE, MANAGEMENT_BASE, buildQuote, money, specialtiesFor } from "@/lib/quote.mjs";
 import { whatsAppUrl } from "@/lib/contact";
 import { downloadQuote } from "./downloadQuote";
 import ShareQuote from "./ShareQuote";
@@ -10,16 +10,20 @@ import styles from "./Estimate.module.css";
 
 export default function QuoteBuilder({ services, initial, initialSelected = [], initialSpecialty = "" }) {
   const [service, setService] = useState(initial);
+  const [includeSite, setIncludeSite] = useState(false);
   const [specialties, setSpecialties] = useState({ [initial]: initialSpecialty });
   const [choices, setChoices] = useState(() => ({ [initial + ":" + initialSpecialty]: initialSelected }));
   const [notes, setNotes] = useState("");
   const [downloadState, setDownloadState] = useState("");
   const label = services.find(option => option.value === service)?.label;
   const variants = specialtiesFor(label);
+  const web = services.find(option => option.value === "web-development");
+  const system = services.find(option => option.value === "business-management");
+  const isSystem = service === system?.value;
   const specialty = specialties[service] || "";
   const key = service + ":" + specialty;
   const selected = choices[key] || [];
-  const { project, items, total, message } = buildQuote(label, selected, notes, specialty);
+  const { project, items, total, message } = buildQuote(label, selected, notes, specialty, includeSite && isSystem);
   const groups = [...new Set(project.extras.map(item => item.group))];
   async function savePdf() {
     setDownloadState("Preparing PDF…");
@@ -61,6 +65,23 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
               {variants.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
             </select>
           </label>}
+          {web && system && (isSystem || service === web.value) && <fieldset className="mt-5 border-t pt-4">
+            <legend className="px-1 font-semibold">What do you need built?</legend>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {[
+                { name: "Website only", target: web, both: false, price: BASE_PRICE },
+                { name: "Management system only", target: system, both: false, price: MANAGEMENT_BASE },
+                { name: "Website + management system", target: system, both: true, price: BASE_PRICE + MANAGEMENT_BASE },
+              ].map(({ name, target, both, price }) => <label key={name} className="flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-sm has-[:checked]:border-indigo-600">
+                <input type="radio" name="scope" checked={target.value === service && (isSystem ? includeSite === both : true)} onChange={() => {
+                  if (target.value !== service) setSpecialties(previous => ({ ...previous, [target.value]: specialtiesFor(target.label).some(item => item.id === specialty) ? specialty : "" }));
+                  setService(target.value);
+                  setIncludeSite(both);
+                }} className="mt-1 accent-indigo-700" />
+                <span><strong className="block">{name}</strong>{money(price)}</span>
+              </label>)}
+            </div>
+          </fieldset>}
         </div>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
           <div className="rounded-3xl border bg-white p-6 md:p-8">
@@ -82,7 +103,7 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
           <aside id="quote-total" className={`${styles.card} scroll-mt-28 lg:sticky lg:top-28`}>
             <header className={styles.header}><h2>Your estimate</h2><p>{project.name}</p></header>
             <dl className="mt-6 space-y-3 text-sm">
-              {[{ id: "base", name: "Base project", price: project.base }, ...items].map(item => (
+              {[...project.fees, ...items].map(item => (
                 <div key={item.id} className="flex justify-between gap-4"><dt>{item.name}</dt><dd className="whitespace-nowrap">{money(item.price)}</dd></div>
               ))}
             </dl>
