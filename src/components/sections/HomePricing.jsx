@@ -13,7 +13,8 @@ const examples = [
   { title: "Hotel", specialty: "hotel", extras: modules },
 ];
 
-export default function HomePricing() {
+export default function HomePricing({ standalone = false }) {
+  const Heading = standalone ? "h1" : "h2";
   const [example, setExample] = useState(examples[0]);
   const [choices, setChoices] = useState({});
   const { specialty, extras } = example;
@@ -33,7 +34,7 @@ export default function HomePricing() {
     <section id="pricing" className="bg-slate-50 px-5 py-16 md:py-24">
       <div className="mx-auto max-w-5xl">
         <p className="text-sm font-bold uppercase tracking-widest text-indigo-700">Transparent pricing</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">See what each feature costs</h2>
+        <Heading className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">{standalone ? "What will your project cost?" : "See what each feature costs"}</Heading>
         <p className="mt-4 text-slate-600">Choose an example and adjust the extras to see your one-time project estimate in Nepali rupees.</p>
         <div className="my-6 flex gap-1 rounded-2xl border bg-white p-1 sm:w-fit" role="group" aria-label="Pricing example">
           {examples.map(option => (
@@ -73,13 +74,14 @@ export default function HomePricing() {
             </fieldset>
             <div className="mt-4 border-t border-slate-300 pt-5" aria-live="polite">
               <span className="text-sm text-slate-600">Estimated total</span>
-              <strong className="mt-1 block text-3xl tabular-nums">{money(total)}</strong>
+              <strong key={total} className="mt-1 block text-3xl tabular-nums">{money(total)}</strong>
             </div>
             <Link href={"/quote?" + params} prefetch={false} className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-indigo-700 p-3 font-semibold text-white shadow-md transition-colors hover:bg-indigo-800">
               Get my quote <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </SnowPanel>
         </div>
+        {standalone && <Link href="/quote" className="mt-6 inline-flex items-center gap-2 font-semibold text-indigo-700">Explore all five project types <ArrowUpRight size={18} /></Link>}
         <p className="mt-4 text-sm text-slate-600">Hosting, domain registration and third-party provider fees are separate.</p>
       </div>
     </section>

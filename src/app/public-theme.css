@@ -383,3 +383,20 @@ html:has(#site-menu[open]) { overflow: hidden; }
   }
   nav.mobile-bottom-nav .mobile-quote-link svg { width: 23px; height: 23px; }
 }
+
+.public-site-main, .site-nav, #site-menu, .mobile-bottom-nav, .public-site-main ~ footer {
+  font-family: "Geist Variable", "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+}
+.public-site-main :is(h1,h2) { text-wrap: balance; }
+.public-site-main :is(h1,h2):not([class]) { letter-spacing: -.045em; }
+@media (prefers-reduced-motion:no-preference) {
+  .site-nav .nav-cta, .site-nav__links a { transition: background-color .17s, color .17s, transform .17s; }
+  .site-nav .nav-cta:hover { transform: translateY(-2px); }
+  .public-site-main :is(.home-service-card,.service-modern-card,.pricing-reference-card) { transition-duration:.22s; }
+  .public-site-main #pricing strong { animation: cv-price-in .18s ease-out; }
+  @keyframes cv-price-in { from { transform:translateY(5px); opacity:.4; } }
+}
+@media (min-width:1025px) and (max-width:1120px) {
+  .site-nav .site-nav__links a { font-size:13px; padding-inline:8px; }
+}

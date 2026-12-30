@@ -56,6 +56,7 @@ export default function Hero({ projects = [] }) {
   // Give each selected card and its matching word a full three seconds.
   // Manual selection restarts the countdown without stopping the loop.
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setTimeout(() => {
       setActiveLayer(current => (current + 1) % projectTypes.length);
     }, 3000);
@@ -160,7 +161,7 @@ export default function Hero({ projects = [] }) {
                 {projectTypes.map(project => <span key={project.word} className={styles.wordMeasure}><span>{project.prefix}</span><span className={styles.wordSwitch} /><span className={styles.wordSuffix}>{project.suffix}<span className={styles.wordPeriod}>.</span></span></span>)}
               </span>
             </h1>
-            <p className={styles.description}>Websites start at <strong>{money(BASE_PRICE)}</strong>. Pick your features and see your price instantly. No sign-up needed.</p>
+            <p className={styles.description}>Websites, online stores and software built for your business. <strong>From {money(BASE_PRICE)}.</strong> Get an instant estimate without signing up.</p>
             <div className={styles.actions}>
               <Link href="/quote" className={styles.primary}>Get my quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
@@ -168,6 +169,12 @@ export default function Hero({ projects = [] }) {
             <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>
           </div>
           <div ref={sceneRef} className={styles.orbitScene} data-layer={activeLayer}>
+            <svg className={styles.network} viewBox="0 0 600 520" aria-hidden="true">
+              <path d="M12 160 118 55 224 89 356 17 490 86 586 48M24 433 112 384 262 483 379 421 540 495"/>
+              {[[12,160],[118,55],[224,89],[356,17],[490,86],[586,48],[24,433],[112,384],[262,483],[379,421],[540,495]].map(([x,y],index) =>
+                <circle key={x} cx={x} cy={y} r={index % 3 ? 2.5 : 4} style={{animationDelay: -index * .55 + "s"}} />
+              )}
+            </svg>
             <div className={styles.orbitArtwork} aria-hidden="true">
               <div className={styles.orbitTrack} aria-hidden="true" /><div className={styles.orbitFineLine} aria-hidden="true" />
               {approach.map(({ Icon, label, angle }, index) => (

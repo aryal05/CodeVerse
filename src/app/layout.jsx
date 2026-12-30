@@ -1,3 +1,4 @@
+import '@fontsource-variable/geist';
 import './globals.css';
 import './public-theme.css';
 import ClientLayout from '@/components/layout/ClientLayout';

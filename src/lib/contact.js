@@ -14,3 +14,7 @@ export function announceWhatsAppOpen() {
     window.dispatchEvent(new Event("codeverse:whatsapp-opened"));
   }
 }
+
+export const OFFICE_ADDRESS = "Bogati Marg, Kathmandu 44600";
+export const OFFICE_POINT = [27.690566, 85.332987];
+export const OFFICE_DIRECTIONS = "https://google.com/maps?rlz=1C1CHBF_enNP1116NP1116&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIICAEQABgNGB4yBwgCEAAY7wUyCggDEAAYogQYiQUyCggEEAAYgAQYogQyBwgFEAAY7wUyBggGEEUYPNIBCDQ3MzJqMGo3qAIAsAIA&um=1&ie=UTF-8&fb=1&gl=np&sa=X&geocode=KTGGfH4iPeqgMb2WU4RHSXTD&daddr=Bogati+Marg,+Kathmandu,+Bagmati+Province+44600";

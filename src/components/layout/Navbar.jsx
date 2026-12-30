@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import DesktopNav from "./DesktopNav";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -118,13 +119,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="site-nav__links" aria-label="Main navigation">
-            {links.map(({ href, label }) => (
-              <Link key={href} href={href} aria-current={isCurrentRoute(pathname, href) ? "page" : undefined} className={isCurrentRoute(pathname, href) ? "active" : ""}>
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <DesktopNav key={pathname} links={links} pathname={pathname} />
 
           <div className="site-nav__actions">
             <Link href="/quote" className="nav-cta" aria-current={pathname === "/quote" ? "page" : undefined}>

@@ -1,5 +1,7 @@
 'use client';
 
+import OfficeMap from '@/components/sections/OfficeMap';
+import { OFFICE_ADDRESS, OFFICE_DIRECTIONS } from '@/lib/contact';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
 import PageHeader from '@/components/ui/PageHeader';
@@ -29,8 +31,8 @@ const ContactPage = () => {
     {
       icon: MapPin,
       title: 'Visit Us',
-      value: 'Kathmandu, Nepal',
-      link: '#'
+      value: OFFICE_ADDRESS,
+      link: OFFICE_DIRECTIONS
     },
     {
       icon: Clock,
@@ -141,6 +143,7 @@ const ContactPage = () => {
           </div>
         </div>
       </section>
+      <OfficeMap />
 
 
     </div>

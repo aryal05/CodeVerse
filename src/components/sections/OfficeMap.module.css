@@ -1,0 +1,13 @@
+.studio { padding: clamp(36px,6vw,86px) 0; scroll-margin-top: 74px; }
+.info { width: min(1190px,90%); margin: 0 auto 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.info h2 { font-size:clamp(1.85rem,3.6vw,3.4rem); line-height:1.12; letter-spacing:-.055em; font-weight:580; }
+.info p { margin-top:10px; color:#52576a; }
+.info a { display:flex; align-items:center; gap:12px; background:#4338ca; color:white; border-radius:40px; padding:14px 24px; font-weight:600; }
+.frame { position:relative; isolation:isolate; background:#f1f5f9; }
+.map { height:clamp(350px,53svh,560px); width:100%; z-index:0; }
+.frame > button { position:absolute; top:90px; right:10px; background:white; padding:10px; border-radius:12px; box-shadow:0 4px 15px #17255426; }
+.pin { display:flex; align-items:center; flex-direction:column; justify-content:flex-end; }
+.pin strong { color:white; background:#4338ca; padding:6px 14px; font:600 14px/1.3 "Geist Variable",sans-serif; border-radius:20px; box-shadow:0 5px 18px #4338ca36; }
+.pin span { width:70px; height:46px; border-radius:14px; background:white url(/logo_company.png) -43px -26px /156px auto no-repeat; box-shadow:0 6px 20px #18233838; }
+.pin::after { content:""; border:8px solid transparent; border-top-color:white; border-bottom:0; }
+.error { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); background:white; padding:8px; font-size:13px; width:max-content; border-radius:12px; }

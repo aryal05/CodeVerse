@@ -22,7 +22,7 @@ export default function ClientLayout({ children }) {
         {children}
       </main>
       <Footer />
-      <WhatsAppFloat />
+      {pathname !== "/quote" && <WhatsAppFloat />}
     </MotionConfig>
   );
 }

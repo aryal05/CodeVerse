@@ -1,5 +1,6 @@
 "use client";
 
+import { OFFICE_ADDRESS, OFFICE_DIRECTIONS } from "@/lib/contact";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -48,7 +49,7 @@ const contactItems = [
     value: "+977 982-855-6757",
     href: "https://wa.me/9779828556757",
   },
-  { icon: MapPin, label: "Studio", value: "Kathmandu, Nepal" },
+  { icon: MapPin, label: "Studio", value: OFFICE_ADDRESS, href: OFFICE_DIRECTIONS },
 ];
 
 export default function Footer() {
