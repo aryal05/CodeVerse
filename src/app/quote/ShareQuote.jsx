@@ -52,10 +52,10 @@ export default function ShareQuote({ quote, message, onDownload, downloading }) 
     }
   }
 
-  const button = "mt-3 block w-full rounded-xl bg-white p-3 text-center font-semibold text-slate-900";
+  const button = "mt-3 block w-full rounded-xl bg-slate-900 p-3 text-center font-semibold text-white hover:bg-slate-800";
   return <><div ref={panel} className="mt-6 scroll-mt-24">
     {!file ? <button type="button" onClick={prepare} disabled={busy} className={button}><Share2 size={17} className="mr-2 inline" />Share quote on WhatsApp</button>
-      : <div className="rounded-xl border border-slate-500 p-4">
+      : <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
         <h3 className="font-semibold">Share your branded PDF</h3>
         {native ? <>
           <p className="mt-2 text-sm">Choose WhatsApp, select CodeVerse Build (+977 9828556757), then review and send.</p>

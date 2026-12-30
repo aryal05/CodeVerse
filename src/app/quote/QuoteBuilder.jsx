@@ -6,6 +6,7 @@ import { BASE_PRICE, buildQuote, money } from "@/lib/quote.mjs";
 import { whatsAppUrl } from "@/lib/contact";
 import { downloadQuote } from "./downloadQuote";
 import ShareQuote from "./ShareQuote";
+import styles from "./Estimate.module.css";
 
 export default function QuoteBuilder({ services, initial, initialSelected = [] }) {
   const [service, setService] = useState(initial);
@@ -69,23 +70,22 @@ export default function QuoteBuilder({ services, initial, initialSelected = [] }
             <label htmlFor="notes" className="mt-6 block font-semibold">Project notes (optional)</label>
             <textarea id="notes" value={notes} onChange={e => setNotes(e.target.value)} maxLength={700} rows={3} placeholder="Anything else we should know?" className="mt-2 w-full rounded-xl border p-3" />
           </div>
-          <aside id="quote-total" className="scroll-mt-28 rounded-3xl bg-slate-900 p-7 text-white lg:sticky lg:top-28">
-            <h2 className="text-2xl font-semibold">Your estimate</h2>
-            <p className="mt-2 text-slate-300">{project.name}</p>
+          <aside id="quote-total" className={`${styles.card} scroll-mt-28 lg:sticky lg:top-28`}>
+            <header className={styles.header}><h2>Your estimate</h2><p>{project.name}</p></header>
             <dl className="mt-6 space-y-3 text-sm">
               {[{ id: "base", name: "Base project", price: project.base }, ...items].map(item => (
                 <div key={item.id} className="flex justify-between gap-4"><dt>{item.name}</dt><dd className="whitespace-nowrap">{money(item.price)}</dd></div>
               ))}
             </dl>
-            <div className="mt-6 border-t border-slate-600 pt-5" aria-live="polite" aria-atomic="true">
+            <div className={styles.total} aria-live="polite" aria-atomic="true">
               <span>Estimated total</span><strong className="mt-1 block text-3xl">{money(total)}</strong>
             </div>
-            <p className="mt-4 text-sm text-slate-300">One-time project estimate. Hosting, domain and provider fees are separate. We’ll confirm the scope with you.</p>
+            <p className="mt-3 text-sm text-slate-600">One-time project estimate. Hosting, domain and provider fees are separate. We’ll confirm the scope with you.</p>
             <ShareQuote key={message} quote={{ project, items, total, notes }} message={message} onDownload={savePdf} downloading={downloadState === "Preparing PDF…"} />
-            {label ? <a href={whatsAppUrl(message)} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-500 p-3 font-semibold">Share text only <ArrowUpRight size={18} /></a>
-              : <button disabled className="mt-6 w-full rounded-xl bg-slate-700 p-3 text-slate-300">Continue to WhatsApp</button>}
-            <p className="mt-3 text-sm text-slate-300">Review the itemized quote in WhatsApp and tap Send to share it with CodeVerse.</p>
-            <button type="button" onClick={savePdf} disabled={downloadState === "Preparing PDF…"} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-500 p-3 font-semibold"><Download size={18} /> Download quote PDF</button>
+            <div className={styles.actions}>
+              <a href={whatsAppUrl(message)} target="_blank" rel="noopener noreferrer">Share text only <ArrowUpRight size={15} /></a>
+              <button type="button" onClick={savePdf} disabled={downloadState === "Preparing PDF�"}><Download size={15} /> Download PDF</button>
+            </div>
             <span role="status" className="text-sm">{downloadState}</span>
           </aside>
         </div>

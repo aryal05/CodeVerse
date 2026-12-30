@@ -1,0 +1,44 @@
+.card {
+  position: relative;
+  border: 1px solid #d8dfe6;
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  background: #fff;
+  color: #182736;
+  box-shadow: 0 8px 30px rgb(31 49 66 / 5%);
+}
+.header {
+  position: relative;
+  isolation: isolate;
+  padding: 6px 80px 22px 0;
+  border-bottom: 1px solid #dbe2e8;
+}
+.header::before, .header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.header::before {
+  inset: -12px -12px 0 0;
+  background-image: linear-gradient(#dbe4ed 1px, transparent 1px), linear-gradient(90deg,#dbe4ed 1px,transparent 1px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(100deg,transparent 22%, #000 100%);
+}
+.header::after {
+  width: 74px;
+  height: 43px;
+  top: 3px;
+  right: 1px;
+  /* Crop the symbol above the wordmark from the original 568 × 439 brand asset. */
+  background: url("/logo_company.png") -60px -39px / 196px auto no-repeat;
+  opacity: .36;
+}
+.card .header h2 { color: #152738; font-size: 1.45rem; line-height: 1.25; font-weight: 650; letter-spacing: -.035em; }
+.header p { margin-top: 6px; color: #455767; font-size: .9rem; }
+.total { border-top: 1px solid #dbe2e8; padding-top: 18px; margin-top: 18px; font-variant-numeric: tabular-nums; }
+.total > span { color: #455767; font-size: .85rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 4px; }
+.actions :is(button,a) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #334c60; font-size: .85rem; font-weight: 600; }
+.actions :is(button,a):hover { text-decoration: underline; }
+@media (min-width:1024px) { .card { position: sticky; } }
