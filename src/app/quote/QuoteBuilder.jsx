@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check, Download } from "lucide-react";
-import { BASE_PRICE, MANAGEMENT_BASE, buildQuote, money, specialtiesFor } from "@/lib/quote.mjs";
+import { BASE_PRICE, managementBaseFor, buildQuote, money, specialtiesFor } from "@/lib/quote.mjs";
 import { whatsAppUrl } from "@/lib/contact";
 import { downloadQuote } from "./downloadQuote";
 import ShareQuote from "./ShareQuote";
@@ -21,6 +21,7 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
   const system = services.find(option => option.value === "business-management");
   const isSystem = service === system?.value;
   const specialty = specialties[service] || "";
+  const managementBase = managementBaseFor(specialty);
   const key = service + ":" + specialty;
   const selected = choices[key] || [];
   const { project, items, total, message } = buildQuote(label, selected, notes, specialty, includeSite && isSystem);
@@ -70,8 +71,8 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
             <div className="grid gap-2 sm:grid-cols-3">
               {[
                 { name: "Website only", target: web, both: false, price: BASE_PRICE },
-                { name: "Management system only", target: system, both: false, price: MANAGEMENT_BASE },
-                { name: "Website + management system", target: system, both: true, price: BASE_PRICE + MANAGEMENT_BASE },
+                { name: "Management system only", target: system, both: false, price: managementBase },
+                { name: "Website + management system", target: system, both: true, price: BASE_PRICE + managementBase },
               ].map(({ name, target, both, price }) => <label key={name} className="flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-sm has-[:checked]:border-indigo-600">
                 <input type="radio" name="scope" checked={target.value === service && (isSystem ? includeSite === both : true)} onChange={() => {
                   if (target.value !== service) setSpecialties(previous => ({ ...previous, [target.value]: specialtiesFor(target.label).some(item => item.id === specialty) ? specialty : "" }));

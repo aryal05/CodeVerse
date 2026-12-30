@@ -1,6 +1,8 @@
 // One-time project and implementation fees in Nepalese rupees.
 export const BASE_PRICE = 30000;
-export const MANAGEMENT_BASE = 45000;
+export function managementBaseFor(specialty) {
+  return specialty === "travel-agency" ? 35000 : 45000;
+}
 export const money = value => `NPR ${value.toLocaleString("en-US")}`;
 
 function feature(id, name, price, group, detail) {
@@ -63,7 +65,7 @@ export function projectFor(service, specialty = "", withWebsite = false) {
   const name = option ? service + " / " + option.name : service;
   const included = option?.included || match?.[1] || ["Requirements review", "Core workflow design", "Testing and handover"];
   const extras = option?.extras || match?.[2] || [booking, payments, accounts, mail, reports];
-  const fees = [{ id: "base", name: management ? "Management system setup" : "Base project", price: management ? MANAGEMENT_BASE : BASE_PRICE }];
+  const fees = [{ id: "base", name: management ? "Management system setup" : "Base project", price: management ? managementBaseFor(specialty) : BASE_PRICE }];
   const project = { name, included, fees, base: fees[0].price, extras: management ? [...managementModules, ...extras.filter(item => item.id !== "reports")] : extras };
   if (management && withWebsite) {
     const website = projectFor("Web Development", specialty);
