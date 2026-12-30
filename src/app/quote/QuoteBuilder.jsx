@@ -84,7 +84,7 @@ export default function QuoteBuilder({ services, initial, initialSelected = [] }
             <ShareQuote key={message} quote={{ project, items, total, notes }} message={message} onDownload={savePdf} downloading={downloadState === "Preparing PDF…"} />
             <div className={styles.actions}>
               <a href={whatsAppUrl(message)} target="_blank" rel="noopener noreferrer">Share text only <ArrowUpRight size={15} /></a>
-              <button type="button" onClick={savePdf} disabled={downloadState === "Preparing PDF�"}><Download size={15} /> Download PDF</button>
+              <button type="button" onClick={savePdf} disabled={downloadState === "Preparing PDF…"}><Download size={15} /> Download PDF</button>
             </div>
             <span role="status" className="text-sm">{downloadState}</span>
           </aside>
