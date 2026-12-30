@@ -156,7 +156,7 @@ export default function Hero({ projects = [] }) {
             </h1>
             <p className={styles.description}>We turn your next big idea into websites, apps, and software your business can build on.</p>
             <div className={styles.actions}>
-              <Link href="/contact" className={styles.primary}>Start a project <ArrowUpRight size={18} aria-hidden="true" /></Link>
+              <Link href="/quote" className={styles.primary}>Start a project <ArrowUpRight size={18} aria-hidden="true" /></Link>
               <Link href="/portfolio" className={styles.secondary}>Explore our work <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <ul className={styles.capabilities} aria-label="Our approach">{approach.map(({ label }) => <li key={label}>{label}</li>)}</ul>

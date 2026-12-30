@@ -194,6 +194,9 @@ const ServicesPage = ({ initialServices = null }) => {
                       >
                         Explore this service <ArrowRight aria-hidden="true" />
                       </Link>
+                      <Link href={`/quote?service=${encodeURIComponent(service.slug)}`} className="service-modern-card__action">
+                        Build your quote <ArrowRight aria-hidden="true" />
+                      </Link>
                     </motion.article>
                   );
                 })}
@@ -209,6 +212,7 @@ const ServicesPage = ({ initialServices = null }) => {
         highlight="fits your next move?"
         description="Tell us where you are and where you want to go. We’ll shape the right scope, team, and technical approach around your goals."
         primaryLabel="Get a free quote"
+        primaryHref="/quote"
         secondaryLabel="View pricing"
         secondaryHref="/pricing"
         accent="167, 139, 250"

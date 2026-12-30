@@ -70,11 +70,11 @@ export default function Services({ services = [] }) {
                     <i><Icon aria-hidden="true" /></i>
                   </div>
                   <div className="home-service-card__body">
-                    <h3>{service.title}</h3>
+                    <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
                     <p>{service.short_description || service.description}</p>
                   </div>
-                  <Link href={`/services/${service.slug}`} className="home-service-card__action" aria-label={`Explore ${service.title}`}>
-                    Explore service <ArrowRight aria-hidden="true" />
+                  <Link href={`/quote?service=${encodeURIComponent(service.slug)}`} className="home-service-card__action" aria-label={`Build a quote for ${service.title}`}>
+                    Build your quote <ArrowRight aria-hidden="true" />
                   </Link>
                 </motion.article>
               );

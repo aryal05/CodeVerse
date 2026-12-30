@@ -632,6 +632,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .site-nav__actions { display:flex; align-items:center; gap:9px; }
 .nav-cta { display:flex; align-items:center; gap:7px; padding:10px 16px; border-radius:999px; background:#101218; color:white; font-size:12px; font-weight:650; }
 .mobile-call-button,.mobile-bottom-nav { display:none; }
+.mobile-bottom-nav a.mobile-quote-link { background:#4338ca; color:white; }
 
 /* Shadcn-inspired admin system */
 .admin-workspace { min-height:100vh; display:flex; background:#f6f7f9; color:#17181d; }

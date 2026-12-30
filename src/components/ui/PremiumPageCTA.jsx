@@ -10,6 +10,7 @@ export default function PremiumPageCTA({
   highlight,
   description,
   primaryLabel,
+  primaryHref = "/contact",
   secondaryLabel,
   secondaryHref,
   accent = '96, 165, 250',
@@ -35,7 +36,7 @@ export default function PremiumPageCTA({
             </div>
 
             <div className="page-closing-cta__actions">
-              <Link href="/contact" className="page-closing-cta__primary">
+              <Link href={primaryHref} className="page-closing-cta__primary">
                 {primaryLabel} <ArrowRight aria-hidden="true" />
               </Link>
               <Link href={secondaryHref} className="page-closing-cta__secondary">

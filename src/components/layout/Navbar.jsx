@@ -11,6 +11,7 @@ import {
   Building2,
   Home,
   Layers3,
+  FileText,
   PhoneCall,
 } from "lucide-react";
 
@@ -97,7 +98,7 @@ export default function Navbar() {
           </nav>
 
           <div className="site-nav__actions">
-            <Link href="/contact" className="nav-cta">
+            <Link href="/quote" className="nav-cta">
               Start a project
             </Link>
             <a href="tel:+9779828556757" className="mobile-call-button" aria-label="Call CodeVerse at 9828556757">
@@ -108,7 +109,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+      {pathname !== "/quote" && <nav className="mobile-bottom-nav" aria-label="Mobile navigation" style={{gridTemplateColumns:"repeat(7,minmax(0,1fr))"}}>
         {links.map(({ href, label, icon: Icon }) => {
           const active = isCurrentRoute(pathname, href);
           return (
@@ -118,7 +119,11 @@ export default function Navbar() {
             </Link>
           );
         })}
-      </nav>
+        <Link href="/quote" className="mobile-quote-link">
+          <span className="mobile-bottom-nav__icon"><FileText aria-hidden="true" /></span>
+          <span>Quote</span>
+        </Link>
+      </nav>}
     </>
   );
 }

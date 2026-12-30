@@ -137,6 +137,9 @@ const ServiceDetail = ({ initialService }) => {
             <p className="text-lg text-gray-600 leading-relaxed">
               {serviceDescription}
             </p>
+            <Link href={`/quote?service=${encodeURIComponent(service.slug)}`} className="mt-6 inline-flex rounded-full bg-indigo-700 px-6 py-3 font-semibold text-white">
+              Build your project quote
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -243,7 +246,8 @@ const ServiceDetail = ({ initialService }) => {
         title={`Ready to invest in ${serviceName}`}
         highlight="that performs?"
         description={`Let's shape a focused ${serviceName.toLowerCase()} engagement around your goals, users, and growth.`}
-        primaryLabel="Start your project"
+        primaryLabel="Build your quote"
+        primaryHref={`/quote?service=${encodeURIComponent(service.slug)}`}
         secondaryLabel="Explore our work"
         secondaryHref="/portfolio"
         accent="167, 139, 250"

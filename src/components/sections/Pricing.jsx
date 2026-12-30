@@ -145,8 +145,8 @@ const Pricing = ({ plans = [] }) => {
             <h3>Let&apos;s scope a custom build.</h3>
             <p>We&apos;ll shape the technology, timeline and investment around your requirements.</p>
           </div>
-          <Link href="/contact">
-            Request a custom quote <ArrowRight aria-hidden="true" />
+          <Link href="/quote">
+            Build your quote <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       </div>
