@@ -2,13 +2,30 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, Globe2, Layers3, LayoutDashboard, Palette, ShoppingBag, Store } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Layers3, Palette } from "lucide-react";
 import styles from "./Hero.module.css";
 
-const projectTypes = [
-  { Icon: Globe2, label: "Website", message: "Your website represents your business. We design it to show what sets you apart.", word: "evolve", prefix: "ev", suffix: "lve", detail: "A home for your next big idea", preview: "website" },
-  { Icon: Store, label: "POS", message: "From the first order to the receipt, we make checkout feel like your brand.", word: "grow", prefix: "gr", suffix: "w", detail: "Every sale. Everything in sync.", preview: "pos" },
-  { Icon: LayoutDashboard, label: "Management", message: "We build software around the way your team serves your customers.", word: "organize", prefix: "", suffix: "rganize", detail: "Your business, working together", preview: "management" },
+const stories = [
+  {
+    label: "Vision", word: "connect", prefix: "c", suffix: "nnect",
+    message: "Your website should feel like meeting your team. We start with what makes customers choose you.",
+    symbol: "M-22 0Q0 -29 22 0Q0 29 -22 0ZM7 0A7 7 0 1 1 -7 0A7 7 0 1 1 7 0",
+  },
+  {
+    label: "Clarity", word: "focus", prefix: "f", suffix: "cus",
+    message: "Before we build, you see what’s included, what each feature costs and what can wait.",
+    symbol: "M-17 0L-5 12 18 -12",
+  },
+  {
+    label: "Solution", word: "solve", prefix: "s", suffix: "lve",
+    message: "We design around the tasks your team repeats, from taking bookings to sending invoices.",
+    symbol: "M-18 -8H3L12 0H20M-18 8H3L12 0M-18 -8V8",
+  },
+  {
+    label: "Value", word: "grow", prefix: "gr", suffix: "w",
+    message: "Start with what customers need today. Add new services as your business grows.",
+    symbol: "M-19 14L-4 -1 4 7 19 -12M4 -12H19V3",
+  },
 ];
 
 const approach = [
@@ -18,7 +35,7 @@ const approach = [
 ];
 
 // The shield tip anchors the pendulum. Mirror the bonds around the CV mark.
-function BrandMolecule() {
+function BrandMolecule({ story }) {
   return (
     <svg className={styles.molecule} viewBox="-600 -180 1200 360" aria-hidden="true" focusable="false">
       <defs>
@@ -49,16 +66,10 @@ function BrandMolecule() {
         ))}
       </g>
       <g className={styles.values}>
-        {[
-          ["Trust", "M-17 0L-5 12 18 -12"],
-          ["Clarity", "M-22 0Q0 -29 22 0Q0 29 -22 0ZM7 0A7 7 0 1 1 -7 0A7 7 0 1 1 7 0"],
-          ["Care", "M0 17L-17 0C-30 -16 -8 -24 0 -12C8 -24 30 -16 17 0Z"],
-        ].map(([word, symbol], index) => (
-          <g key={word} className={styles.value} style={{ animationDelay: index * 4.2 + "s" }}>
-            <text x="-276" y="15" textAnchor="middle">{word}</text>
-            <path transform="translate(276 7)" d={symbol} />
-          </g>
-        ))}
+        <g key={story.label} className={styles.value}>
+          <text x="-276" y="15" textAnchor="middle">{story.label}</text>
+          <path transform="translate(276 7)" d={story.symbol} />
+        </g>
       </g>
       <g transform="translate(0 -39)">
         {[-24, 24].map(angle => (
@@ -83,21 +94,6 @@ function BrandMolecule() {
   );
 }
 
-function ProjectPreview({ type }) {
-  return (
-    <span className={styles.projectPreview} data-preview={type} aria-hidden="true">
-      <span className={styles.previewBar}><i /><i /><i /><span /></span>
-      {type === "website" ? (
-        <span className={styles.websitePreview}><span><b /><i /><i /><em /></span><span className={styles.websiteArt}><Globe2 strokeWidth={1} /></span></span>
-      ) : type === "pos" ? (
-        <span className={styles.posPreview}><span className={styles.products}>{[0, 1, 2, 3].map(item => <span key={item}><ShoppingBag /><i /></span>)}</span><span className={styles.receipt}><i /><i /><i /><b /><em /></span></span>
-      ) : (
-        <span className={styles.managementPreview}><span className={styles.previewSidebar}><i /><i /><i /></span><span className={styles.dashboard}><span><i /><i /><i /></span><span className={styles.chart}>{[36, 58, 44, 72, 60, 90].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</span></span></span>
-      )}
-    </span>
-  );
-}
-
 export default function Hero({ projects = [] }) {
   const names = projects
     .filter(project => project.slug && project.client?.trim())
@@ -116,9 +112,8 @@ export default function Hero({ projects = [] }) {
   const [wordSizes, setWordSizes] = useState([]);
   const gridRef = useRef(null);
   const wordMeasureRef = useRef(null);
-  const activeProject = projectTypes[activeLayer];
-  const nextProject = () => setActiveLayer(current => (current + 1) % projectTypes.length);
-  const selectProject = index => setActiveLayer(index);
+  const story = stories[activeLayer];
+  const nextStory = () => setActiveLayer(current => (current + 1) % stories.length);
 
   // Measure the actual typeface so the same switch lands exactly in each "o" slot.
   useEffect(() => {
@@ -151,33 +146,33 @@ export default function Hero({ projects = [] }) {
         </div>
         <div ref={gridRef} className={styles.mainGrid}>
           <div className={styles.intro}>
-            <h1 id="hero-title" className={styles.title} aria-label={`Built to ${activeProject.word}.`}>
+            <h1 id="hero-title" className={styles.title} aria-label={`Built to ${story.word}.`}>
               <span className={styles.titleLead} aria-hidden="true">Built to</span>
               <button
                 type="button"
                 className={styles.word}
-                style={{ '--switch-step': activeLayer, '--prefix-width': wordSizes[activeLayer] ? `${wordSizes[activeLayer].prefix}px` : undefined, width: wordSizes[activeLayer]?.width }}
-                aria-label={`Built to ${activeProject.word}. Showing ${activeProject.label}. Click for ${projectTypes[(activeLayer + 1) % projectTypes.length].label}.`}
-                aria-controls="hero-layer-detail"
-                onClick={nextProject}
+                style={{ '--switch-step': activeLayer % 2 ? 2 : 0, '--prefix-width': wordSizes[activeLayer] ? `${wordSizes[activeLayer].prefix}px` : undefined, width: wordSizes[activeLayer]?.width }}
+                aria-label={`Built to ${story.word}. Showing ${story.label}. Click for ${stories[(activeLayer + 1) % stories.length].label}.`}
+                aria-controls="hero-message"
+                onClick={nextStory}
                 onKeyDown={event => {
                   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
                   event.preventDefault();
-                  setActiveLayer(current => event.key === 'Home' ? 0 : event.key === 'End' ? projectTypes.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : projectTypes.length - 1)) % projectTypes.length);
+                  setActiveLayer(current => event.key === 'Home' ? 0 : event.key === 'End' ? stories.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : stories.length - 1)) % stories.length);
                 }}
               >
-                <span className={styles.wordPrefix} aria-hidden="true"><span key={activeProject.word} className={styles.wordLetters}>{activeProject.prefix}</span></span>
+                <span className={styles.wordPrefix} aria-hidden="true"><span key={story.word} className={styles.wordLetters}>{story.prefix}</span></span>
                 <span className={styles.wordSwitch} aria-hidden="true"><i /></span>
-                <span className={styles.wordSuffix} aria-hidden="true"><span key={activeProject.word} className={styles.wordLetters}>{activeProject.suffix}<span className={styles.wordPeriod}>.</span></span></span>
+                <span className={styles.wordSuffix} aria-hidden="true"><span key={story.word} className={styles.wordLetters}>{story.suffix}<span className={styles.wordPeriod}>.</span></span></span>
               </button>
               <span ref={wordMeasureRef} className={styles.wordMeasurements} aria-hidden="true">
-                {projectTypes.map(project => <span key={project.word} className={styles.wordMeasure}><span>{project.prefix}</span><span className={styles.wordSwitch} /><span className={styles.wordSuffix}>{project.suffix}<span className={styles.wordPeriod}>.</span></span></span>)}
+                {stories.map(project => <span key={project.word} className={styles.wordMeasure}><span>{project.prefix}</span><span className={styles.wordSwitch} /><span className={styles.wordSuffix}>{project.suffix}<span className={styles.wordPeriod}>.</span></span></span>)}
               </span>
             </h1>
             <div className={styles.description}>
-              <span className={styles.storyLabel}>0{activeLayer + 1} / {activeProject.label}</span>
-              <div className={styles.messages}>
-                {projectTypes.map(({message, label}, index) => (
+              <span className={styles.storyLabel}>0{activeLayer + 1} / {story.label}</span>
+              <div className={styles.messages} id="hero-message">
+                {stories.map(({message, label}, index) => (
                   <p key={label} aria-hidden={index !== activeLayer}>{message}</p>
                 ))}
               </div>
@@ -197,22 +192,23 @@ export default function Hero({ projects = [] }) {
                 </div>
               ))}
             </div>
-            <BrandMolecule />
-            <div className={styles.layerStack} role="group" aria-label="Explore project previews"
+            <BrandMolecule story={story} />
+            <div className={styles.layerStack} aria-hidden="true"
               data-resting={!inView}
-              onAnimationIteration={event => { if (event.target === event.currentTarget) nextProject(); }}>
-              <svg className={styles.cords} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M3 100 50 0 97 100" fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
-              </svg>
-              <span className={styles.hinge} aria-hidden="true" />
-              {projectTypes.map(({ Icon, label, preview }, index) => <button key={label} type="button" className={styles.layerCard} style={{ '--stack-position': (index - activeLayer + projectTypes.length) % projectTypes.length }} data-active={activeLayer === index} aria-label={`Show ${label} preview`} aria-pressed={activeLayer === index} aria-controls="hero-layer-detail" onFocus={() => selectProject(index)} onClick={() => selectProject(index)}>
-                <span className={styles.layerNumber}>0{index + 1}</span>
-                <Icon className={styles.layerIcon} strokeWidth={1.4} aria-hidden="true" />
-                <span className={styles.layerLabel}>{label}</span>
-                <ProjectPreview type={preview} />
-              </button>)}
+              onAnimationIteration={event => { if (event.target === event.currentTarget) nextStory(); }}>
+              <span className={styles.cord} />
+              <span className={styles.hinge} />
+              <span className={styles.crystal}>
+                <span className={styles.light} key={story.label} />
+                <span className={styles.mark} />
+              </span>
             </div>
-            <div id="hero-layer-detail" className={styles.layerDetail} aria-live="off"><span>0{activeLayer + 1} / {projectTypes[activeLayer].label}</span><p>{projectTypes[activeLayer].detail}</p></div>
+            <div className={styles.signature}>
+              <strong>CodeVerse Build</strong>
+              <div className={styles.steps} aria-hidden="true">
+                {stories.map(({ label }, index) => <i key={label} data-current={index === activeLayer} />)}
+              </div>
+            </div>
 
           </div>
         </div>
