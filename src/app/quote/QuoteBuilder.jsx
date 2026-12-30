@@ -25,6 +25,10 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
   const key = service + ":" + specialty;
   const selected = choices[key] || [];
   const { project, items, total, message } = buildQuote(label, selected, notes, specialty, includeSite && isSystem);
+  const pdfParams = new URLSearchParams({ service });
+  if (specialty) pdfParams.set("specialty", specialty);
+  if (includeSite && isSystem) pdfParams.set("website", "1");
+  if (items.length) pdfParams.set("addons", items.map(item => item.id).join(","));
   const groups = [...new Set(project.extras.map(item => item.group))];
   async function savePdf() {
     setDownloadState("Preparing PDF…");
@@ -47,7 +51,7 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
     <section className="bg-slate-50 px-5 pb-24 pt-32 text-slate-900">
       <div className="mx-auto max-w-5xl">
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Build your project quote</h1>
-        <p className="mt-4 text-lg text-slate-600">Projects start at {money(BASE_PRICE)}. Choose a service and the extras you need.</p>
+        <p className="mt-4 text-lg text-slate-600">Your digital product should reflect what your company stands for, from a customer’s first impression to the way they book or buy. Choose the features that matter to your business and see what each adds to your price.</p>
         <div className="mt-8 rounded-3xl border bg-white p-6 md:p-8">
           <fieldset>
             <legend className="mb-4 text-xl font-semibold">Choose your project type</legend>
@@ -112,7 +116,7 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
               <span>Estimated total</span><strong className="mt-1 block text-3xl">{money(total)}</strong>
             </div>
             <p className="mt-3 text-sm text-slate-600">One-time project estimate. Hosting, domain and provider fees are separate. We’ll confirm the scope with you.</p>
-            <ShareQuote key={message} quote={{ project, items, total, notes }} message={message} onDownload={savePdf} downloading={downloadState === "Preparing PDF…"} />
+            <ShareQuote total={total} pdfPath={`/quote/pdf?${pdfParams}`} message={message} onDownload={savePdf} downloading={downloadState === "Preparing PDF…"} />
             <div className={styles.actions}>
               <a href={whatsAppUrl(message)} target="_blank" rel="noopener noreferrer">Share text only <ArrowUpRight size={15} /></a>
               <button type="button" onClick={savePdf} disabled={downloadState === "Preparing PDF…"}><Download size={15} /> Download PDF</button>

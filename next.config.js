@@ -8,6 +8,7 @@ const nextConfig = {
   },
   // Keep production tracing scoped to this app when a parent directory also has a lockfile.
   outputFileTracingRoot: __dirname,
+  outputFileTracingIncludes: { "/quote/pdf": ["./public/logo_company.png"] },
   // Keep Turbopack, Webpack previews, and production manifests separate.
   // Concurrent previews must also set a unique NEXT_DIST_DIR.
   distDir:
