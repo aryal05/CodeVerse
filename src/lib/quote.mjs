@@ -1,5 +1,7 @@
 // One-time project and implementation fees in Nepalese rupees.
-export const BASE_PRICE = 30000;
+const BASE_PRICE = 30000;
+export const WEBSITE_PRICE = 40000;
+export const WEBSITE_MANAGEMENT_PRICE = 60000;
 export function managementBaseFor(specialty) {
   return specialty === "travel-agency" ? 35000 : 45000;
 }
@@ -21,8 +23,10 @@ const shipping = feature("shipping", "Courier integration", 10000, "Fulfilment",
 const prototype = feature("prototype", "Interactive prototype", 5000, "Design deliverables", "Link key screens into a testable user journey.");
 const designSystem = feature("design-system", "Reusable component library", 12000, "Design deliverables", "Document component variants, interaction states and design tokens.");
 
+const contentAdmin = "Admin panel for website content updates only";
+const websitePattern = /web.development|website|web.design/i;
 const profiles = [
-  [/web.development|website|web.design/i, ["Home, company and service pages", "Contact form and FAQ", "Mobile-friendly layouts and basic SEO"], [booking, payments, accounts, language, assistant]],
+  [websitePattern, ["Home, company and service pages", "Contact form and FAQ", "Mobile-friendly layouts and basic SEO"], [booking, payments, accounts, language, assistant]],
   [/pos|point.of.sale/i, ["Billing and receipts", "Product inventory", "Staff access"], [branches, reports, payments]],
   [/management/i, ["Records dashboard", "Task tracking", "Team permissions"], [approvals, mail, reports]],
   [/commerce|online.store/i, ["Product catalogue", "Shopping cart", "Order enquiries"], [payments, shipping, mail, reports]],
@@ -54,7 +58,7 @@ const industrySystems = webSpecialties.map(({ id, name }) => ({
   id, name, included: [industryRecords[id], "Staff dashboard and activity counts", "Role-based team access"], extras: [mail, approvals],
 }));
 export function specialtiesFor(service) {
-  if (/web.development|website|web.design/i.test(service)) return webSpecialties;
+  if (websitePattern.test(service)) return webSpecialties;
   if (/management/i.test(service)) return [...industrySystems, ...softwareSpecialties];
   return [];
 }
@@ -65,27 +69,54 @@ export function projectFor(service, specialty = "", withWebsite = false) {
   const name = option ? service + " / " + option.name : service;
   const included = option?.included || match?.[1] || ["Requirements review", "Core workflow design", "Testing and handover"];
   const extras = option?.extras || match?.[2] || [booking, payments, accounts, mail, reports];
+  if (websitePattern.test(service)) {
+    return {
+      name, base: WEBSITE_PRICE,
+      fees: [{ id: "base", name: "Website with content admin panel", price: WEBSITE_PRICE }],
+      included: [...included, contentAdmin],
+      extras: extras.map(item => item.id === "payments" ? { ...item, price: 15000 } : item),
+    };
+  }
   const fees = [{ id: "base", name: management ? "Management system setup" : "Base project", price: management ? managementBaseFor(specialty) : BASE_PRICE }];
   const project = { name, included, fees, base: fees[0].price, extras: management ? [...managementModules, ...extras.filter(item => item.id !== "reports")] : extras };
   if (management && withWebsite) {
     const website = projectFor("Web Development", specialty);
-    fees.push({ id: "website", name: "Basic website", price: website.base });
+    project.fees = [
+      ...website.fees,
+      { id: "management", name: "Full management system (package rate)", price: WEBSITE_MANAGEMENT_PRICE - website.base },
+    ];
     project.name += " + website";
-    project.base += website.base;
-    project.included = [...included, ...website.included];
-    project.extras = [...project.extras, ...website.extras.filter(item => !project.extras.some(existing => existing.id === item.id))];
+    project.base = WEBSITE_MANAGEMENT_PRICE;
+    project.included = [
+      ...website.included.map(item => item === contentAdmin ? "Website content editing in the management dashboard" : item),
+      ...included.filter(item => !["Team permissions", "Role-based team access", "Team access"].includes(item)),
+      "Multiple staff users with role-based access",
+      "Invoicing and billing",
+    ];
+    project.extras = [
+      ...website.extras.filter(item => item.id !== "reports" && !project.extras.some(existing => existing.id === item.id)),
+      ...project.extras.filter(item => item.id !== "invoicing"),
+    ];
   }
   return project;
 }
 export function buildQuote(service, ids, notes = "", specialty = "", withWebsite = false) {
   const project = projectFor(service, specialty, withWebsite);
   const items = project.extras.filter(item => ids.includes(item.id));
+  const exclusions = [];
+  if (websitePattern.test(service)) exclusions.push("Management dashboard, staff accounts and invoicing");
+  if (/management/i.test(service) && !withWebsite) exclusions.push("Public website");
+  const unselected = project.extras.filter(item => !ids.includes(item.id));
+  if (unselected.length) exclusions.push(unselected.map(item => item.name).join(", "));
+  exclusions.push("Hosting, domain registration and third-party provider fees");
+  project.excluded = exclusions;
   const total = items.reduce((sum, item) => sum + item.price, project.base);
   const message = [
     "Hello CodeVerse! I'd like to discuss this project quote.",
     `Service: ${project.name}`,
     `Included: ${project.included.join(", ")}`, ...project.fees.map(fee => `${fee.name}: ${money(fee.price)}`),
     ...items.map(item => `${item.name}: ${money(item.price)}`),
+    `Not included: ${project.excluded.join(". ")}.`,
     `Estimated total: ${money(total)}`, notes.trim() && `Project notes: ${notes.trim()}`,
   ].filter(Boolean).join("\n");
   return { project, items, total, message };

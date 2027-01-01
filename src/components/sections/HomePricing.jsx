@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { buildQuote, money } from "@/lib/quote.mjs";
 
-const modules = ["invoicing", "sales-reports", "leads"];
+const modules = ["payments", "sales-reports", "leads"];
 const examples = [
   { title: "Website", specialty: "", extras: ["booking", "payments"] },
   { title: "Travel agency", specialty: "travel-agency", extras: modules },
@@ -18,7 +18,7 @@ export default function HomePricing({ standalone = false }) {
   const [example, setExample] = useState(examples[0]);
   const [choices, setChoices] = useState({});
   const { specialty, extras } = example;
-  const selected = choices[specialty] ?? extras;
+  const selected = choices[specialty] ?? [];
   const both = Boolean(specialty);
   const { project, total } = buildQuote(
     both ? "Business Management Systems" : "Web Development", selected, "", specialty, both
@@ -35,7 +35,7 @@ export default function HomePricing({ standalone = false }) {
       <div className="mx-auto max-w-5xl">
         <p className="text-sm font-bold uppercase tracking-widest text-indigo-700">Transparent pricing</p>
         <Heading className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">{standalone ? "What will your project cost?" : "See what each feature costs"}</Heading>
-        <p className="mt-4 text-slate-600">Choose an example and adjust the extras to see your one-time project estimate in Nepali rupees.</p>
+        <p className="mt-4 text-slate-600">Choose a website or explore a hotel or travel package with management, staff accounts and billing. Online payments are optional.</p>
         <div className="my-6 flex gap-1 rounded-2xl border bg-white p-1 sm:w-fit" role="group" aria-label="Pricing example">
           {examples.map(option => (
             <button key={option.title} type="button" aria-pressed={example === option} onClick={() => setExample(option)}
@@ -49,7 +49,7 @@ export default function HomePricing({ standalone = false }) {
             <h3 className="text-xl font-semibold">{both ? "Website + management system" : "Business website"}</h3>
             {project.fees.map(fee => (
               <div key={fee.id} className="mt-4 flex justify-between gap-2 text-sm font-semibold">
-                <span>{both ? fee.name : "Basic website"}</span>
+                <span>{fee.name}</span>
                 <span className="whitespace-nowrap">{money(fee.price)}</span>
               </div>
             ))}
@@ -58,6 +58,8 @@ export default function HomePricing({ standalone = false }) {
                 <Check size={17} aria-hidden="true" className="shrink-0 text-indigo-600" />{item}
               </li>)}
             </ul>
+            <h4 className="mt-5 border-t pt-4 text-sm font-semibold">Not included in this estimate</h4>
+            <p className="mt-2 text-sm text-slate-600">{project.excluded.join(". ")}.</p>
           </div>
           <SnowPanel>
             <fieldset>
@@ -82,7 +84,6 @@ export default function HomePricing({ standalone = false }) {
           </SnowPanel>
         </div>
         {standalone && <Link href="/quote" className="mt-6 inline-flex items-center gap-2 font-semibold text-indigo-700">Explore all five project types <ArrowUpRight size={18} /></Link>}
-        <p className="mt-4 text-sm text-slate-600">Hosting, domain registration and third-party provider fees are separate.</p>
       </div>
     </section>
   );

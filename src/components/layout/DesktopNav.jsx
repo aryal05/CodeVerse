@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Globe, Monitor, Layers, ShoppingBag, PenTool, Hotel, Plane, CalendarDays, MapPin, Newspaper, Building2 } from "lucide-react";
-import { BASE_PRICE, money } from "@/lib/quote.mjs";
+import { WEBSITE_PRICE, money } from "@/lib/quote.mjs";
 import styles from "./DesktopNav.module.css";
 
 const menus = {
@@ -81,7 +81,7 @@ export default function DesktopNav({ links, pathname }) {
               </div>
               <Link className={styles.start} href="/quote">
                 <span>Get a quote <ArrowUpRight size={17}/></span>
-                Websites from {money(BASE_PRICE)}
+                Websites from {money(WEBSITE_PRICE)}
               </Link>
             </div>
           </div>}

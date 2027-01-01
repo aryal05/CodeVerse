@@ -89,6 +89,8 @@ export async function renderQuote({ project, items, total }, logo) {
   line(project.name, 12);
   section("Included features");
   project.included.forEach(item => line("- " + item, 10));
+  section("Not included in this estimate");
+  project.excluded.forEach(item => line("- " + item, 10));
   space(40);
   section("One-time pricing");
   tableHeading();

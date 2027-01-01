@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check, Download, X } from "lucide-react";
-import { BASE_PRICE, managementBaseFor, buildQuote, money, specialtiesFor } from "@/lib/quote.mjs";
+import { WEBSITE_PRICE, WEBSITE_MANAGEMENT_PRICE, managementBaseFor, buildQuote, money, specialtiesFor } from "@/lib/quote.mjs";
 import { whatsAppUrl } from "@/lib/contact";
 import { downloadQuote } from "./downloadQuote";
 import ShareQuote from "./ShareQuote";
@@ -83,9 +83,9 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
             <legend className="px-1 font-semibold">Project scope</legend>
             <div className="grid gap-2 sm:grid-cols-3">
               {[
-                { name: "Website only", target: web, both: false, price: BASE_PRICE },
+                { name: "Website only", target: web, both: false, price: WEBSITE_PRICE },
                 { name: "Management system only", target: system, both: false, price: managementBase },
-                { name: "Website + management system", target: system, both: true, price: BASE_PRICE + managementBase },
+                { name: "Website + management system", target: system, both: true, price: WEBSITE_MANAGEMENT_PRICE },
               ].map(({ name, target, both, price }) => <label key={name} className="flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-sm has-[:checked]:border-indigo-600">
                 <input type="radio" name="scope" checked={target.value === service && (isSystem ? includeSite === both : true)} onChange={() => {
                   if (target.value !== service) setSpecialties(previous => ({ ...previous, [target.value]: specialtiesFor(target.label).some(item => item.id === specialty) ? specialty : "" }));
@@ -101,6 +101,10 @@ export default function QuoteBuilder({ services, initial, initialSelected = [], 
           <div className="rounded-3xl border bg-white p-4 sm:p-6 md:p-8">
             <h2 className="text-xl font-semibold">02 · Included in your base price</h2>
             <ul className="my-4 space-y-2 rounded-2xl bg-slate-50 p-4">{project.included.map(entry => <li key={entry} className="flex items-center gap-3 text-sm"><Check size={16} className="shrink-0 text-emerald-700" />{entry}</li>)}</ul>
+            <h3 className="font-semibold">Not included in this estimate</h3>
+            <ul className="mt-2 space-y-2 text-sm text-slate-600">{project.excluded.map(entry => (
+              <li key={entry} className="flex items-start gap-3"><X size={16} aria-hidden="true" className="mt-0.5 shrink-0" />{entry}</li>
+            ))}</ul>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-semibold">03 · Optional add-ons</h2>
               {items.length > 0 && <button type="button" className="text-sm font-semibold text-indigo-700"
